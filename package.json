@@ -1,0 +1,24 @@
+{
+  "name": "tafika-agency",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}
