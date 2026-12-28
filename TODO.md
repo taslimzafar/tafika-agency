@@ -35,8 +35,8 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 - [ ] The service texts (`src/data/services.ts`). Numbers in the pictures are made up and labelled "Sample data"
 - [ ] The 14 service pages: what is included, what the client gives, what they get, and three questions each
       (`details` in `src/data/services.ts`). Remove anything you do not do
-- [ ] About page (`src/data/about.ts`): the story and the four beliefs are drafts. Year and
-      people are [PLACEHOLDER]. The story says research, creative and ads people work side by side: true for you?
+- [ ] About page (`src/data/about.ts`): the story and the four beliefs are drafts. The names and
+      roles of the four people are a [PLACEHOLDER]. The story says research, creative and ads people work side by side: true for you?
 - [ ] "How we work" page (`src/data/work.ts`): six steps, and a promise that the client can stop at any of them
 - [ ] Work to show: `cases` in the same file is empty, and the page says so. When it has real work, the hero
       button can say "See our work" again (`Hero.astro`, `Header.astro`)
