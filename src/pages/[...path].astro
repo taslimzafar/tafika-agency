@@ -1,0 +1,23 @@
+---
+/** Temporary: gives every planned link a page until stages 3 and 4 replace it. */
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { plannedPages } from '../data/nav';
+
+export function getStaticPaths() {
+  return plannedPages.map((p) => ({ params: { path: p.href.slice(1) }, props: { label: p.label } }));
+}
+const { label } = Astro.props;
+---
+<Base title={`${label} | Tafika`} description={`${label} at Tafika. This page is being built.`} noindex>
+  <section class="wrap soon">
+    <p class="eyebrow">Being built</p>
+    <h1>{label}</h1>
+    <p>This page comes in a later stage of the build.</p>
+    <a class="btn btn--dark" href="/">Back to home <Icon name="arrow" /></a>
+  </section>
+</Base>
+<style>
+  .soon { min-height: 78vh; padding-top: calc(var(--header) + 96px); padding-bottom: 96px; }
+  h1 { margin: 18px 0 20px; } p + a { margin-top: 32px; } .soon > p:not(.eyebrow) { color: var(--body); }
+</style>

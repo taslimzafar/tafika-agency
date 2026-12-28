@@ -1,24 +1,17 @@
 {
-  "name": "tafika-agency",
-  "version": "1.0.0",
-  "description": "",
-  "scripts": {
-    "test": "node --test test.mjs",
-    "build": "vite build",
-    "dev": "vite"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "UNLICENSED",
+  "name": "tafika",
   "type": "module",
-  "dependencies": {
-    "@fontsource-variable/manrope": "^6.0.0",
-    "three": "^0.188.0"
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 4331",
+    "build": "astro build",
+    "preview": "astro preview --port 4332"
   },
-  "devDependencies": {
-    "playwright-core": "^1.66.1",
-    "prettier": "^3.10.3",
-    "vite": "^8.4.6",
-    "wrangler": "^4.177.0"
+  "dependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.1",
+    "astro": "^7.5.3"
   }
 }

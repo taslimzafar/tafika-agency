@@ -1,0 +1,54 @@
+:root {
+  /* Type */
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --h1: clamp(2.5rem, 5.83vw, 5.25rem);
+  --h2: clamp(2rem, 3.6vw, 3.25rem);
+
+  /* Surfaces and text */
+  --paper: #f7f6f2;
+  --raised: #fbfaf9;
+  --card: #ffffff;
+  --ink: #101323;
+  --body: #575a6b;
+  --muted: #66697a;
+  --border: #d9dbe2;
+  --primary: #5048e5;
+  --saffron: #f5a524;
+  --on-dark: #c9cad3;
+
+  /* Tinted tiles: background / ink */
+  --indigo: #dddbff;  --indigo-ink: #282489;
+  --lilac: #eedbff;   --lilac-ink: #5a2687;
+  --mint: #cbf0dd;    --mint-ink: #10603b;
+  --butter: #ffebb3;  --butter-ink: #754c00;
+  --coral: #ffdcd1;   --coral-ink: #973321;
+  --sky: #cce7ff;     --sky-ink: #0a4985;
+
+  /* Collage accents, used only inside artwork */
+  --lime: #b2fb3c;
+  --magenta: #ff0f9b;
+  --navy: #1f1450;
+  --blue: #2456f0;
+
+  /* Shape */
+  --r-card: 20px;
+  --r-float: 14px;
+  --r-table: 12px;
+  --r-tile: 3px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --wrap: 1400px;
+  --pad: 32px;
+  --section: 112px;
+  --header: 80px;
+
+  /* Motion */
+  --t: 260ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (max-width: 1023px) {
+  :root { --pad: 24px; --section: 80px; --header: 72px; }
+}

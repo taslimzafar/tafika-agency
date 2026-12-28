@@ -1,7 +1,0 @@
-{
-  "name": "tafika-agency",
-  "main": "worker.js",
-  "compatibility_date": "2026-01-01",
-  "assets": { "directory": "dist" },
-  "kv_namespaces": [{ "binding": "INBOX" }]
-}

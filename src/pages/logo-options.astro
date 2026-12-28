@@ -1,0 +1,39 @@
+---
+/** Review page for stage 1. Delete once the owner has chosen a logo. */
+import Logo from '../components/Logo.astro';
+import Base from '../layouts/Base.astro';
+const options = [
+  { id: 'reach', n: 1, name: 'Reach', text: 'The f leans over and gives the i its dot. One letter helping the next.' },
+  { id: 'petal', n: 2, name: 'Petal', text: 'The k opens into two quarter circles, like the cut paper in the hero pictures.' },
+  { id: 'bridge', n: 3, name: 'Bridge', text: 'One bar runs from the t, across the a, into the f. Separate parts, joined.' },
+] as const;
+---
+<Base title="Logo options | Tafika" description="Three tafika wordmark options for review." noindex>
+  <section class="wrap page">
+    <h1>Pick a logo</h1>
+    <p class="lead">Option 1 is on the site for now. Each row shows the logo large, at header size, and on dark.</p>
+    {options.map((o) => (
+      <article>
+        <div class="big"><Logo option={o.id} height={120} /></div>
+        <div class="side">
+          <div class="cell"><Logo option={o.id} height={34} /></div>
+          <div class="cell dark"><Logo option={o.id} height={34} /></div>
+        </div>
+        <h2>{o.n}. {o.name}</h2><p>{o.text}</p>
+      </article>
+    ))}
+    <h2 class="fav">Favicon</h2>
+    <p class="icons"><img src="/favicon.svg" width="96" height="96" alt="Favicon, large" /><img src="/favicon.svg" width="32" height="32" alt="Favicon, 32 pixels" /><img src="/favicon.svg" width="16" height="16" alt="Favicon, 16 pixels" /></p>
+  </section>
+</Base>
+<style>
+  .page { padding-block: calc(var(--header) + 64px) 96px; } .lead { margin-top: 16px; color: var(--body); }
+  article { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 48px; }
+  .big, .cell { display: grid; place-items: center; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-card); }
+  .big { padding: 56px 32px; } .big :global(svg) { height: auto; max-height: 120px; }
+  .side { display: grid; gap: 16px; } .cell { min-height: 96px; }
+  .dark { --logo-accent: var(--saffron); background: var(--ink); color: #fff; }
+  article h2, article p { grid-column: 1 / -1; } h2 { font-size: 1.75rem; } article p { margin-top: -10px; color: var(--body); }
+  .fav { margin-top: 64px; } .icons { display: flex; align-items: flex-end; gap: 24px; margin-top: 16px; }
+  @media (max-width: 767px) { article { grid-template-columns: 1fr; } }
+</style>

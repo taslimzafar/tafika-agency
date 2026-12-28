@@ -1,0 +1,27 @@
+---
+/** Small collages for the industry cards. */
+interface Props { name: string }
+const { name } = Astro.props;
+---
+<svg viewBox="0 0 220 137" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  {name === 'retail' && <>
+    <path d="M52 30H150V137H52Z" fill="var(--lime)" /><path d="M52 30H150V137H52Z" fill="url(#grid-navy)" /><path d="M150 100H188V137H150Z" fill="var(--navy)" />
+    <path d="M84 62V52a22 22 0 0 1 44 0v10" fill="none" stroke="var(--navy)" stroke-width="6" /><path d="M70 60H142L150 137H62Z" fill="var(--magenta)" stroke="#fff" stroke-width="4" /><circle cx="106" cy="96" r="13" fill="#fff" />
+    <path d="m150 44 32-14 12 28-32 14Z" fill="#fff" /><circle cx="160" cy="48" r="3.500" fill="var(--navy)" />
+  </>}
+  {name === 'food' && <>
+    <path d="M74 26H170V137H74Z" fill="var(--blue)" /><path d="M74 26H170V137H74Z" fill="url(#grid-white)" /><path d="M30 137A40 40 0 0 1 74 98V137Z" fill="var(--saffron)" />
+    <path d="M62 86H176A57 51 0 0 1 119 137A57 51 0 0 1 62 86Z" fill="var(--magenta)" stroke="#fff" stroke-width="4" /><path d="M80 86a18 18 0 0 1 36 0Z" fill="var(--lime)" /><path d="M112 86a20 20 0 0 1 40 0Z" fill="var(--saffron)" />
+    <path d="M100 56c-8-9 8-13 0-24M124 52c-8-9 8-13 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+  </>}
+  {name === 'education' && <>
+    <path d="M44 40H140V137H44Z" fill="var(--magenta)" /><path d="M44 40H140V137H44Z" fill="url(#grid-white)" /><path d="M172 137V92l36 45Z" fill="var(--blue)" />
+    <path d="M110 74C92 60 70 60 52 68V126c18-8 40-8 58 6 18-14 40-14 58-6V68c-18-8-40-8-58 6Z" fill="#fff" /><path d="M110 74V132" stroke="var(--navy)" stroke-width="3" /><path d="M66 82h30M66 94h30M124 82h30M124 94h20" stroke="var(--navy)" stroke-width="4" stroke-opacity=".3" />
+    <path d="m110 18 46 17-46 17-46-17Z" fill="var(--navy)" /><path d="M150 37v20" stroke="var(--saffron)" stroke-width="4" /><circle cx="150" cy="59" r="5" fill="var(--saffron)" />
+  </>}
+  {name === 'health' && <>
+    <path d="M60 28H164V137H60Z" fill="var(--navy)" /><path d="M60 28H164V137H60Z" fill="url(#grid-white)" /><path d="M24 104H60V137H24Z" fill="var(--lime)" />
+    <path d="M97 48H127V70H149V100H127V122H97V100H75V70H97Z" fill="var(--lime)" stroke="#fff" stroke-width="5" stroke-linejoin="round" />
+    <path d="M150 122a15 15 0 0 1 26-14 15 15 0 0 1 26 14c-4 9-26 23-26 23s-22-14-26-23Z" fill="var(--magenta)" />
+  </>}
+</svg>

@@ -1,0 +1,27 @@
+---
+/** Small line drawings for the three service groups. */
+import type { GroupId } from '../data/services';
+interface Props { name: GroupId }
+const { name } = Astro.props;
+---
+<svg viewBox="0 0 282 112" fill="none" stroke="currentColor" stroke-width="1.5" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  {name === 'see' && <>
+    <rect x="58" y="25" width="166" height="62" fill="currentColor" fill-opacity=".08" />
+    <path d="M72 43h58M72 56h82M72 69h44" stroke-width="5" stroke-opacity=".35" />
+    <path d="M72 56h40" stroke-width="5" />
+    <circle cx="180" cy="54" r="25" fill="var(--tile)" /><circle cx="180" cy="54" r="25" fill="currentColor" fill-opacity=".16" />
+    <path d="M168 54h24M180 42v24" stroke-opacity=".6" /><path d="m198 72 20 20" stroke-width="6" />
+  </>}
+  {name === 'make' && <>
+    <path d="M62 86C92 14 150 14 141 56s46 44 79-26" stroke-width="2" />
+    <path d="M62 86 88 24M220 30l-34 60" stroke-dasharray="3 4" stroke-opacity=".7" />
+    <circle cx="88" cy="24" r="4" fill="currentColor" /><circle cx="186" cy="90" r="4" fill="currentColor" />
+    <g fill="var(--tile)"><rect x="57" y="81" width="10" height="10" /><rect x="136" y="51" width="10" height="10" /><rect x="215" y="25" width="10" height="10" /></g>
+  </>}
+  {name === 'run' && <>
+    <path d="M64 30h154M64 56h154M64 82h154" stroke-opacity=".45" />
+    <path d="M64 30h98M64 56h52M64 82h122" stroke-width="5" />
+    <g fill="var(--tile)" stroke-width="2"><circle cx="162" cy="30" r="9" /><circle cx="116" cy="56" r="9" /><circle cx="186" cy="82" r="9" /></g>
+    <g fill="currentColor" stroke="none"><circle cx="162" cy="30" r="3" /><circle cx="116" cy="56" r="3" /><circle cx="186" cy="82" r="3" /></g>
+  </>}
+</svg>

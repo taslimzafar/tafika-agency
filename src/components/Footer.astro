@@ -1,0 +1,70 @@
+---
+import Logo from './Logo.astro';
+import Ph from './Ph.astro';
+import { footerColumns } from '../data/nav';
+import { site } from '../data/site';
+---
+<footer class="on-dark">
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand">
+        <a href="/" aria-label="Tafika, home"><Logo height={34} /></a>
+        <p class="line">{site.oneLine ?? <Ph what="what Tafika does, in one line" />}</p>
+        {site.socials.length
+          ? <ul class="social">{site.socials.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}</ul>
+          : <p class="line"><Ph what="social links" /></p>}
+      </div>
+      {footerColumns.map((c) => (
+        <nav aria-label={c.title}>
+          <p class="head">{c.title}</p>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="where">
+      <div class="wherehead">
+        <div><p class="eyebrow">Where we work</p><h2>Come and find us.</h2></div>
+        {site.email ? <a class="mail" href={`mailto:${site.email}`}>{site.email}</a> : <Ph what="contact email" />}
+      </div>
+      <ul class="offices">
+        {site.offices.map((o) => (
+          <li><p class="country">{o.country}</p><h3>{o.city}</h3>{o.note && <p class="tiny">{o.note}</p>}<p class="addr">{o.lines.map((x) => <>{x}<br /></>)}</p></li>
+        ))}
+        {!site.offices.length && <li class="empty"><Ph what="city and office address" /></li>}
+      </ul>
+    </div>
+
+    <div class="legal">
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { --logo-accent: var(--saffron); background: var(--ink); color: #fff; }
+  .wrap { padding-block: 64px 40px; padding-inline: 24px; }
+  .cols { display: grid; grid-template-columns: 1.9fr repeat(4, 1fr); gap: 32px; }
+  .line { max-width: 34ch; margin-top: 22px; font-size: .9375rem; color: var(--on-dark); }
+  .social { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; font-size: .875rem; }
+  .head { font: 500 .75rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+  .cols nav ul { margin-top: 14px; }
+  .cols nav a { display: inline-block; padding: 6.500px 0; font-size: .875rem; line-height: 1.6; color: var(--on-dark); }
+  a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .where { margin-top: 64px; padding-top: 40px; border-top: 1px solid rgb(255 255 255 / .16); }
+  .wherehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .where h2 { margin-top: 10px; font-size: 1.625rem; line-height: 1.2; }
+  .mail { font: 400 .8125rem/1.4 var(--mono); color: var(--on-dark); }
+  .offices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .offices li { min-height: 184px; padding: 20px; border: 1px solid rgb(255 255 255 / .16); border-radius: var(--r-card); }
+  .offices .empty { display: grid; place-items: center; border-style: dashed; border-color: rgb(255 255 255 / .34); color: var(--on-dark); text-align: center; }
+  .country { font: 400 .6875rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark); }
+  .tiny { font-size: .75rem; color: var(--on-dark); } .addr { margin-top: 12px; font-size: .875rem; color: var(--on-dark); }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .16); font-size: .8125rem; color: var(--on-dark); }
+  .legal a + a { margin-left: 24px; }
+  @media (max-width: 1023px) {
+    .cols { grid-template-columns: 1fr 1fr; gap: 44px 24px; } .brand { grid-column: 1 / -1; }
+    .offices { grid-template-columns: 1fr; }
+  }
+</style>

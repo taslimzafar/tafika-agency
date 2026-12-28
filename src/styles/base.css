@@ -1,0 +1,86 @@
+@font-face {
+  font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2');
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Newsreader's display cut at every size. !important because the `font` shorthand resets it. */
+* { font-variation-settings: 'opsz' 72 !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 16px); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: 1; letter-spacing: -.026em; }
+h2 { font-size: var(--h2); line-height: 1.08; letter-spacing: -.018em; }
+h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 3px; }
+.on-dark :focus-visible { outline-color: var(--saffron); }
+::selection { background: var(--indigo); color: var(--indigo-ink); }
+
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+.accent { color: var(--primary); }
+.eyebrow {
+  font: 500 .75rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.on-dark .eyebrow { color: var(--saffron); }
+
+/* The 25px grid, drawn in the surrounding text colour */
+.grid25 { position: relative; isolation: isolate; }
+.grid25::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: var(--grid-o, .12); pointer-events: none;
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 22px; border-radius: var(--r-pill); border: 1px solid transparent;
+  font: 500 .9375rem/1 var(--sans); white-space: nowrap;
+  transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+.btn svg { transition: transform var(--t) var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn--dark { background: var(--ink); color: #fff; }
+.btn--dark:hover { background: #2a2e47; }
+.btn--line { border-color: #c3c6d0; }
+.btn--line:hover { border-color: var(--ink); background: #fff; }
+.btn--square { height: 44px; padding: 0 20px; border-radius: var(--r-tile); }
+
+/* Anything the owner still has to supply */
+.ph {
+  display: inline-block; padding: 1px 7px; border: 1px dashed currentColor; border-radius: 3px;
+  font: 400 .8125rem/1.5 var(--mono); letter-spacing: 0; text-transform: none;
+}
+
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip {
+  position: fixed; left: 16px; top: -60px; z-index: 100; padding: 12px 18px;
+  background: var(--ink); color: #fff; border-radius: var(--r-tile);
+}
+.skip:focus { top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+  }
+}
