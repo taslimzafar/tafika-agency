@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-The site opens at http://localhost:4331.
+The site opens at http://localhost:4331](https://tafika.tafikatech.workers.dev/.
 
 ## Where things are
 
