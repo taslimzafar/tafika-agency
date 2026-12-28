@@ -57,7 +57,7 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 
 # Before going live
 
-- [ ] No [PLACEHOLDER] left: `grep -rn PLACEHOLDER dist --include=*.html -l`
+- [x] No [PLACEHOLDER] left: `grep -rn PLACEHOLDER dist --include=*.html -l`
 - [ ] Privacy and Terms approved, then `noindex` removed and both added to `src/pages/[map].xml.ts`
 - [ ] `/logo-options` deleted
 - [ ] A test message sent through the real form, and it arrived
