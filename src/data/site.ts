@@ -8,12 +8,15 @@ export const site = {
   name: 'Tafika',
   /** What Tafika does, in one line. */
   oneLine: null as Maybe,
-  email: null as Maybe,
-  phone: null as Maybe,
-  whatsapp: null as Maybe,
-  /** Real addresses only. */
-  offices: [] as { country: string; city: string; note?: string; lines: string[] }[],
-  socials: [] as { label: string; href: string }[],
+  email: 'tafikatech@gmail.com' as Maybe,
+  phone: '+91 87870 29209' as Maybe,
+  whatsapp: '+91 87870 29209' as Maybe,
+  /** Real addresses only. `lines` is the street address; leave it empty to show just the city. */
+  offices: [{ country: 'India', city: 'Greater Noida', lines: [] }] as { country: string; city: string; note?: string; lines: string[] }[],
+  socials: [
+    { label: 'Instagram', href: 'https://www.instagram.com/tafikatech/' },
+    { label: 'X', href: 'https://x.com/tafika_tech' },
+  ] as { label: string; href: string }[],
   /** Only the name, such as 'example.com'. Setting it turns on the sitemap, page addresses and the link preview picture. */
   domain: null as Maybe,
   /**

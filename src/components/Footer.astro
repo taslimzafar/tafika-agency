@@ -3,6 +3,7 @@ import Logo from './Logo.astro';
 import Ph from './Ph.astro';
 import { footerColumns } from '../data/nav';
 import { site } from '../data/site';
+const visit = site.offices.some((o) => o.lines.length);
 ---
 <footer class="on-dark">
   <div class="wrap">
@@ -24,12 +25,15 @@ import { site } from '../data/site';
 
     <div class="where">
       <div class="wherehead">
-        <div><p class="eyebrow">Where we work</p><h2>Come and find us.</h2></div>
-        {site.email ? <a class="mail" href={`mailto:${site.email}`}>{site.email}</a> : <Ph what="contact email" />}
+        <div><p class="eyebrow">Where we work</p><h2>{visit ? 'Come and find us.' : 'Get in touch.'}</h2></div>
+        <p class="direct">
+          {site.email ? <a class="mail" href={`mailto:${site.email}`}>{site.email}</a> : <Ph what="contact email" />}
+          {site.phone && <a class="mail" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a>}
+        </p>
       </div>
       <ul class="offices">
         {site.offices.map((o) => (
-          <li><p class="country">{o.country}</p><h3>{o.city}</h3>{o.note && <p class="tiny">{o.note}</p>}<p class="addr">{o.lines.map((x) => <>{x}<br /></>)}</p></li>
+          <li><p class="country">{o.country}</p><h3>{o.city}</h3>{o.note && <p class="tiny">{o.note}</p>}{o.lines.length > 0 && <p class="addr">{o.lines.map((x) => <>{x}<br /></>)}</p>}</li>
         ))}
         {!site.offices.length && <li class="empty"><Ph what="city and office address" /></li>}
       </ul>
@@ -47,7 +51,8 @@ import { site } from '../data/site';
   .wrap { padding-block: 64px 40px; padding-inline: 24px; }
   .cols { display: grid; grid-template-columns: 1.9fr repeat(4, 1fr); gap: 32px; }
   .line { max-width: 34ch; margin-top: 22px; font-size: .9375rem; color: var(--on-dark); }
-  .social { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; font-size: .875rem; }
+  .social { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 0 -10px; font-size: .875rem; }
+  .social a { display: grid; place-items: center; min-width: 32px; min-height: 36px; padding: 0 10px; }
   .head { font: 500 .75rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #fff; }
   .cols nav ul { margin-top: 14px; }
   .cols nav a { display: inline-block; padding: 6.500px 0; font-size: .875rem; line-height: 1.6; color: var(--on-dark); }
@@ -56,8 +61,10 @@ import { site } from '../data/site';
   .wherehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
   .where h2 { margin-top: 10px; font-size: 1.625rem; line-height: 1.2; }
   .mail { font: 400 .8125rem/1.4 var(--mono); color: var(--on-dark); }
+  .direct { display: flex; flex-wrap: wrap; gap: 4px 24px; } .direct a { padding: 4px 0; }
   .offices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-  .offices li { min-height: 184px; padding: 20px; border: 1px solid rgb(255 255 255 / .16); border-radius: var(--r-card); }
+  .offices li:has(.addr), .offices .empty { min-height: 184px; }
+  .offices li { padding: 20px; border: 1px solid rgb(255 255 255 / .16); border-radius: var(--r-card); }
   .offices .empty { display: grid; place-items: center; border-style: dashed; border-color: rgb(255 255 255 / .34); color: var(--on-dark); text-align: center; }
   .country { font: 400 .6875rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark); }
   .tiny { font-size: .75rem; color: var(--on-dark); } .addr { margin-top: 12px; font-size: .875rem; color: var(--on-dark); }

@@ -12,11 +12,12 @@ const steps = [
   { title: 'You get a plan and a price', tag: 'In writing', text: 'What we would do, in what order and what it costs. Change it, take it or leave it.' },
 ];
 const digits = (x: string) => x.replace(/[^+\d]/g, '');
+const office = site.offices[0];
 const ways = [
   { name: 'Email', what: 'email address', value: site.email, href: site.email && `mailto:${site.email}` },
   { name: 'Phone', what: 'phone number', value: site.phone, href: site.phone && `tel:${digits(site.phone)}` },
   { name: 'WhatsApp', what: 'WhatsApp number', value: site.whatsapp, href: site.whatsapp && `https://wa.me/${digits(site.whatsapp).replace('+', '')}` },
-  { name: 'Office', what: 'address', value: site.offices[0]?.lines.join(', ') ?? null, href: null },
+  { name: office?.lines.length ? 'Office' : 'Based in', what: 'address', value: office ? [...office.lines, office.city, office.country].join(', ') : null, href: null },
 ];
 ---
 <Base title="Contact: tell us what you need" description="Write a few lines about what you are trying to do. We talk once, look at where you stand, then send you a plan and a price in writing.">

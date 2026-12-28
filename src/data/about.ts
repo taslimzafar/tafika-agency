@@ -1,7 +1,7 @@
 /** About page. `null` and empty lists show a [PLACEHOLDER]. The texts are DRAFTS: only the owner knows the real story. */
 export const about = {
   started: null as string | null,
-  city: null as string | null,
+  city: 'Greater Noida' as string | null,
   team: null as string | null,
   /** Real people only, with their agreement. */
   people: [] as { name: string; role: string }[],
