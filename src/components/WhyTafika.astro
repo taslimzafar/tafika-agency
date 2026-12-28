@@ -1,0 +1,34 @@
+---
+import SectionHead from './SectionHead.astro';
+import { options } from '../data/home';
+---
+<section class="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <SectionHead eyebrow="Why Tafika" id="why-title" title="There are other good ways" accent="to get this done."
+      text="Sometimes one of them is the better choice. Here is what each is good at, and what it asks of you." />
+    <ul>
+      {options.map((o) => (
+        <li style={`--c:var(--${o.tint}-ink)`}>
+          <p class="tiny">{o.best}</p>
+          <h3>{o.name}</h3>
+          <p class="tiny gist">{o.gist}</p>
+          <p class="text">{o.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="end">If you want search, creative and ads to pull in the same direction without managing it yourself, <strong>that is what Tafika is for.</strong></p>
+  </div>
+</section>
+<style>
+  .why { padding-block: var(--section); background: var(--raised); border-block: 1px solid #efeee9; }
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 48px; }
+  li { padding-top: 24px; border-top: 2px solid var(--c); }
+  .tiny { font: 400 .75rem/1.5 var(--mono); color: var(--muted); }
+  h3 { margin-top: 8px; }
+  .gist { margin-top: 6px; color: var(--c); }
+  .text { margin-top: 16px; font-size: .9375rem; line-height: 1.65; color: var(--body); }
+  .end { max-width: 42em; margin-top: 48px; font-size: 1.125rem; line-height: 1.55; color: var(--body); }
+  strong { font-weight: 500; color: var(--ink); }
+  @media (max-width: 1023px) { ul { gap: 28px; } }
+  @media (max-width: 767px) { ul { grid-template-columns: 1fr; gap: 40px; margin-top: 36px; } }
+</style>

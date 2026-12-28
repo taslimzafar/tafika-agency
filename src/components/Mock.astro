@@ -1,0 +1,97 @@
+---
+/** Two overlapping example windows. Drawn in the group's tint; all data is a sample. */
+import type { Mock, Shape } from '../data/services';
+interface Props { mock: Mock }
+const { mock: m } = Astro.props;
+const shapes: Shape[] = m.board ?? [];
+const shades = [1, .62, .34];
+---
+<div class="mock" role="img" aria-label={`Example screen, “${m.title}”, filled with sample data`}>
+  <div class="win main grid0">
+    <div class="bar"><b>{m.title}</b><span>Sample data</span></div>
+    <div class="in">
+      <p class="lab">{m.label}</p>
+      {m.score && <div class="score">
+        <svg viewBox="0 0 66 66" width="66" height="66" fill="none" stroke="currentColor" stroke-width="9">
+          <circle cx="33" cy="33" r="28" stroke-opacity=".2" />
+          <circle class="sweep" cx="33" cy="33" r="28" pathLength="100" stroke-dasharray={`${m.score.value} 100`} transform="rotate(-90 33 33)" />
+        </svg>
+        <div><p class="num"><span data-count>{m.score.value}</span>%</p><p class="tiny">{m.score.note}</p></div>
+      </div>}
+      {m.board && <div class="board">
+        {shapes.map((s) => (
+          <svg viewBox="0 0 72 62" fill="currentColor">
+            <rect width="72" height="62" fill-opacity=".13" />
+            {s === 'mark' && <><path d="M18 31a18 18 0 0 1 18-18v18Z" /><path d="M54 31a18 18 0 0 1-18 18V31Z" fill-opacity=".55" /></>}
+            {s === 'letter' && <text x="36" y="44" text-anchor="middle" font-size="38" font-family="var(--serif)">Aa</text>}
+            {s === 'swatch' && <><path d="M12 12h12v38H12z" /><path d="M24 12h12v38H24z" fill-opacity=".7" /><path d="M36 12h12v38H36z" fill-opacity=".45" /><path d="M48 12h12v38H48z" fill-opacity=".25" /></>}
+            {s === 'poster' && <><circle cx="36" cy="25" r="13" /><path d="M16 46h40v4H16z" /><path d="M16 53h24v3H16z" fill-opacity=".5" /></>}
+            {s === 'photo' && <><circle cx="36" cy="24" r="10" /><path d="M16 62a20 22 0 0 1 40 0Z" fill-opacity=".6" /></>}
+            {s === 'play' && <><rect x="12" y="14" width="48" height="34" fill-opacity=".35" /><path d="m30 22 16 9-16 9z" /></>}
+            {s === 'chat' && <><path d="M13 14h34v20H27l-8 7v-7h-6z" /><path d="M32 39h27v13H32z" fill-opacity=".45" /></>}
+            {s === 'frame' && <><path d="M14 12h44v38H14z" fill="none" stroke="currentColor" stroke-width="2" /><path d="M22 20h16v3H22zM22 28h28v2H22zM22 33h28v2H22zM22 38h18v2H22z" /></>}
+          </svg>
+        ))}
+      </div>}
+      {m.split && <div class="split">
+        <div class="stack">{m.split.map(([, v], i) => <i style={`flex:${v};opacity:${shades[i]}`}></i>)}</div>
+        <ul>{m.split.map(([n, v], i) => <li><i style={`opacity:${shades[i]}`}></i>{n} <b><span data-count>{v}</span>%</b></li>)}</ul>
+      </div>}
+      <p class="lab rule">{m.rowsLabel}</p>
+      <ul class="rows">
+        {m.rows.map(([n, v], i) => <li><span>{n}</span><b><span data-count>{v}</span>%</b><em><i class="grow" style={`width:${v}%;--i:${i}`}></i></em></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="win side grid0">
+    <div class="bar"><b>{m.side.title}</b><span>Sample data</span></div>
+    <div class="in">
+      <p class="quote">{m.side.text}</p>
+      <p class="chips"><span class="solid">{m.side.chips[0]}</span><span>{m.side.chips[1]}</span></p>
+      <p class="fake"><i class="grow" style="width:92%"></i><i class="grow" style="width:74%"></i></p>
+    </div>
+  </div>
+</div>
+<style>
+  .mock { position: relative; width: 100%; max-width: 560px; height: 376px; margin-inline: auto; }
+  .win { position: absolute; background: var(--bg); border: 1px solid color-mix(in srgb, var(--fg) 42%, transparent); }
+  .main { top: 0; left: 0; width: 66.500%; }
+  .side { right: 0; bottom: 0; width: 58%; box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--fg) 45%, transparent); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 36px; padding: 0 14px; background: color-mix(in srgb, var(--fg) 8%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--fg) 42%, transparent); }
+  .bar b { font: 600 .8125rem/1 var(--sans); letter-spacing: -.01em; white-space: nowrap; }
+  .bar span, .lab { font: 400 .6875rem/1.3 var(--mono); letter-spacing: .03em; white-space: nowrap; }
+  .in { padding: 14px; }
+  .score { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
+  .score svg { flex: none; }
+  .num { font: 600 1.875rem/1 var(--sans); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  .tiny { margin-top: 6px; font: 400 .6875rem/1.3 var(--mono); }
+  .rule { margin-top: 14px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .board svg { width: 100%; }
+  .stack { display: flex; gap: 2px; height: 34px; margin-top: 10px; transform-origin: left; }
+  .stack i, .split li i { background: var(--fg); }
+  .split ul { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font: 400 .6875rem/1.3 var(--mono); }
+  .split li { display: flex; align-items: center; gap: 5px; } .split li i { width: 7px; height: 7px; }
+  .rows { margin-top: 8px; }
+  .rows li { display: grid; grid-template-columns: 74px 36px 1fr; align-items: center; height: 25px; font: 400 .6875rem/1 var(--mono); }
+  .rows span { white-space: nowrap; } b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .rows em { height: 6px; background: color-mix(in srgb, var(--fg) 14%, transparent); }
+  .rows i { display: block; height: 100%; background: var(--fg); }
+  .side .in { padding: 14px 14px 18px; }
+  .quote { font-size: .8125rem; line-height: 1.4; min-height: 2.8em; }
+  .chips { display: flex; gap: 6px; margin-top: 8px; font: 400 .6875rem/1.3 var(--mono); white-space: nowrap; }
+  .chips span { padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--fg) 42%, transparent); }
+  .chips .solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .fake { display: grid; gap: 7px; margin-top: 12px; } .fake i { height: 6px; background: var(--fg); opacity: .36; }
+
+  /* Bars grow and the donut sweeps each time a picture is chosen */
+  :global([data-pic][data-on]) .grow, :global([data-pic][data-on]) .stack { animation: bar .9s var(--ease) both var(--play, running); animation-delay: calc(var(--i, 0) * 60ms); transform-origin: left; }
+  :global([data-pic][data-on]) .sweep { animation: sweep 1.1s var(--ease) both var(--play, running); }
+  @keyframes bar { from { transform: scaleX(0); } }
+  @keyframes sweep { from { stroke-dasharray: 0 100; } }
+
+  @media (max-width: 479px) {
+    .mock { height: auto; }
+    .win { position: relative; } .main { width: 100%; } .side { width: 88%; margin: -12px 0 0 auto; right: -8px; }
+  }
+</style>

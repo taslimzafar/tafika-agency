@@ -1,27 +1,47 @@
 ---
 /** Small line drawings for the three service groups. */
 import type { GroupId } from '../data/services';
-interface Props { name: GroupId }
-const { name } = Astro.props;
+interface Props { name: GroupId; live?: boolean }
+const { name, live = false } = Astro.props;
 ---
-<svg viewBox="0 0 282 112" fill="none" stroke="currentColor" stroke-width="1.5" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<svg class:list={[live && 'live']} viewBox="0 0 282 112" fill="none" stroke="currentColor" stroke-width="1.5" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
   {name === 'see' && <>
     <rect x="58" y="25" width="166" height="62" fill="currentColor" fill-opacity=".08" />
     <path d="M72 43h58M72 56h82M72 69h44" stroke-width="5" stroke-opacity=".35" />
-    <path d="M72 56h40" stroke-width="5" />
+    <path class="grow" d="M72 56h40" stroke-width="5" />
+    <g class="lens">
     <circle cx="180" cy="54" r="25" fill="var(--tile)" /><circle cx="180" cy="54" r="25" fill="currentColor" fill-opacity=".16" />
-    <path d="M168 54h24M180 42v24" stroke-opacity=".6" /><path d="m198 72 20 20" stroke-width="6" />
+    <path d="M168 54h24M180 42v24" stroke-opacity=".6" /><path d="m198 72 20 20" stroke-width="6" /></g>
   </>}
   {name === 'make' && <>
-    <path d="M62 86C92 14 150 14 141 56s46 44 79-26" stroke-width="2" />
+    <path class="draw" pathLength="1" d="M62 86C92 14 150 14 141 56s46 44 79-26" stroke-width="2" />
     <path d="M62 86 88 24M220 30l-34 60" stroke-dasharray="3 4" stroke-opacity=".7" />
     <circle cx="88" cy="24" r="4" fill="currentColor" /><circle cx="186" cy="90" r="4" fill="currentColor" />
     <g fill="var(--tile)"><rect x="57" y="81" width="10" height="10" /><rect x="136" y="51" width="10" height="10" /><rect x="215" y="25" width="10" height="10" /></g>
   </>}
   {name === 'run' && <>
     <path d="M64 30h154M64 56h154M64 82h154" stroke-opacity=".45" />
-    <path d="M64 30h98M64 56h52M64 82h122" stroke-width="5" />
-    <g fill="var(--tile)" stroke-width="2"><circle cx="162" cy="30" r="9" /><circle cx="116" cy="56" r="9" /><circle cx="186" cy="82" r="9" /></g>
-    <g fill="currentColor" stroke="none"><circle cx="162" cy="30" r="3" /><circle cx="116" cy="56" r="3" /><circle cx="186" cy="82" r="3" /></g>
+    <path class="k1" d="M64 30h98" stroke-width="5" /><path class="k2" d="M64 56h52" stroke-width="5" /><path class="k3" d="M64 82h122" stroke-width="5" />
+    {[[162, 30], [116, 56], [186, 82]].map(([x, y], i) => <g class={`n${i + 1}`}><circle cx={x} cy={y} r="9" fill="var(--tile)" stroke-width="2" /><circle cx={x} cy={y} r="3" fill="currentColor" stroke="none" /></g>)}
   </>}
 </svg>
+
+<style>
+  /* Moves only on the chosen tile; `--play` is set by the services explorer */
+  .live :is(.lens, .grow, .draw, .k1, .k2, .k3, .n1, .n2, .n3) { animation: 6s var(--ease) infinite var(--play, paused); }
+  .live :is(.grow, .k1, .k2, .k3) { transform-box: fill-box; transform-origin: left center; }
+  .live .lens { animation-name: lens; } .live .grow { animation-name: grow; }
+  .live .draw { stroke-dasharray: 1; animation-name: draw; }
+  .live .k1 { animation-name: k1; } .live .k2 { animation-name: k2; } .live .k3 { animation-name: k3; }
+  .live .n1 { animation-name: n1; } .live .n2 { animation-name: n2; } .live .n3 { animation-name: n3; }
+  @keyframes lens { 0%, 100% { transform: none; } 35%, 60% { transform: translate(-72px, 6px); } }
+  @keyframes grow { 0%, 100% { transform: none; } 35%, 60% { transform: scaleX(1.75); } }
+  /* Starts whole, so a paused tile still shows the curve */
+  @keyframes draw { 0%, 6% { stroke-dashoffset: 0; } 6.01% { stroke-dashoffset: 1; } 52%, 100% { stroke-dashoffset: 0; } }
+  @keyframes k1 { 0%, 100% { transform: none; } 30%, 65% { transform: scaleX(.6); } }
+  @keyframes n1 { 0%, 100% { transform: none; } 30%, 65% { transform: translateX(-39.2px); } }
+  @keyframes k2 { 0%, 100% { transform: none; } 40%, 70% { transform: scaleX(2); } }
+  @keyframes n2 { 0%, 100% { transform: none; } 40%, 70% { transform: translateX(52px); } }
+  @keyframes k3 { 0%, 100% { transform: none; } 50%, 75% { transform: scaleX(.65); } }
+  @keyframes n3 { 0%, 100% { transform: none; } 50%, 75% { transform: translateX(-42.7px); } }
+</style>
