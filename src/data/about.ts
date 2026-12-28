@@ -1,4 +1,4 @@
-/** About page. `null` and empty lists show a [PLACEHOLDER]. The texts are DRAFTS: only the owner knows the real story. */
+/** About page. `null` shows a [PLACEHOLDER]. The team section is hidden while `people` is empty. The texts are DRAFTS: only the owner knows the real story. */
 export const about = {
   started: '2026' as string | null,
   city: 'Greater Noida' as string | null,

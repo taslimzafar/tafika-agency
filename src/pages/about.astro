@@ -30,13 +30,14 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <section class="narrow" aria-labelledby="people">
-    <p class="eyebrow">People</p>
-    <h2 id="people">Who you will <span class="accent">work with.</span></h2>
-    {about.people.length
-      ? <ul class="people">{about.people.map((p) => <li><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
-      : <div class="none"><Ph what="names, roles and real photos of the team" /></div>}
-  </section>
+  {/* Shown once src/data/about.ts names real people. */}
+  {about.people.length > 0 && (
+    <section class="narrow" aria-labelledby="people">
+      <p class="eyebrow">People</p>
+      <h2 id="people">Who you will <span class="accent">work with.</span></h2>
+      <ul class="people">{about.people.map((p) => <li><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+    </section>
+  )}
   <ClosingCta />
 </Base>
 <style>
@@ -51,7 +52,6 @@ import Base from '../layouts/Base.astro';
   .hold ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
   .hold li { padding: 24px; background: var(--card); border: 1px solid var(--border); border-top: 2px solid var(--c); border-radius: var(--r-tile); }
   h3 { font-size: 1.25rem; } .hold li p { margin-top: 8px; font-size: .9375rem; line-height: 1.6; color: var(--body); }
-  .none { display: grid; place-items: center; min-height: 180px; margin-top: 32px; padding: 20px; border: 1px dashed #9a9dab; border-radius: var(--r-card); color: var(--body); text-align: center; }
   .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
   @media (max-width: 767px) { .narrow { padding-block: 64px; } dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } dl div { padding: 16px 14px; } .hold ul, .people { grid-template-columns: 1fr; gap: 16px; } }
 </style>
