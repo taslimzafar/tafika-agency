@@ -10,7 +10,8 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 - [ ] Street address (`lines` in `offices`), only if clients may visit
 - [x] Social links (`socials`): Instagram and X
 - [ ] Domain (`domain`), such as `example.com`. Setting it switches on `/sitemap.xml`, page addresses, the link
-      preview picture and the data for search engines. All are built and tested, and off until then
+      preview picture and the data for search engines. All are built and tested, and off until then.
+      Without it every page also asks search engines to stay away, so a trial address never competes with the real one
 - [ ] Prices: "Price on request" is used until given
 - [ ] Real clients or results that may be shown; none are shown now
 

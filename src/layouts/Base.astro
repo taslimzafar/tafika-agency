@@ -25,7 +25,8 @@ const graph = live && data ? JSON.stringify({ '@context': 'https://schema.org', 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {/* Without a domain this is a trial copy: search engines should wait for the real address. */}
+    {!live && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#f7f6f2" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
