@@ -6,9 +6,12 @@ import LogoStrip from '../components/LogoStrip.astro';
 import Pricing from '../components/Pricing.astro';
 import ServicesExplorer from '../components/ServicesExplorer.astro';
 import WhyTafika from '../components/WhyTafika.astro';
+import { organisation } from '../data/schema';
+import { site } from '../data/site';
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Tafika | Search, creative and ads from one agency" description="Tafika is one agency for search, creative and ads: we research, make and run your marketing.">
+<Base title="Tafika | One agency for search, creative and ads" description="Tafika researches what your buyers look for, makes the brand, pages and ads they see, and runs the campaigns. One team, one plan, a clear price first."
+  data={(abs) => [organisation(abs), { '@type': 'WebSite', name: site.name, url: abs('/'), publisher: { '@id': abs('/#business') } }]}>
   <Hero />
   <LogoStrip />
   <ServicesExplorer />
@@ -17,3 +20,9 @@ import Base from '../layouts/Base.astro';
   <Pricing />
   <ClosingCta pricing="#pricing" />
 </Base>
+<style is:global>
+  /* Sections far below are drawn only when the visitor comes near. The lengths are their usual heights, so the scrollbar stays honest. */
+  main > section:nth-of-type(n + 3) { content-visibility: auto; contain-intrinsic-block-size: auto var(--tall, 1300px); }
+  main > .work { --tall: 1000px; } main > .why { --tall: 720px; } main > .pricing { --tall: 1730px; } main > .closing { --tall: 760px; }
+  @media (max-width: 899px) { main > .explorer { --tall: 2300px; } main > .work { --tall: 1500px; } main > .why { --tall: 1000px; } main > .pricing { --tall: 2550px; } main > .closing { --tall: 850px; } }
+</style>

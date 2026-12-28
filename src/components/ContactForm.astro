@@ -9,7 +9,7 @@ const { prefix, full = false, cta } = Astro.props;
 const mode = site.formEndpoint ? 'send' : site.email ? 'mail' : 'off';
 const id = (x: string) => `${prefix}-${x}`;
 ---
-<form class:list={['form', full && 'full']} method="post" action={site.formEndpoint ?? undefined} data-contact data-mode={mode} data-email={site.email}>
+<form aria-label="Contact" class:list={['form', full && 'full']} method="post" action={site.formEndpoint ?? undefined} data-contact data-mode={mode} data-email={site.email}>
   {full && <input type="hidden" name="Plan" data-topic />}
   <div class="field">
     <label for={id('name')} class:list={[!full && 'sr']}>Your name</label>

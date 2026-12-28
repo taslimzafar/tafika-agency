@@ -104,8 +104,8 @@ const Title = page ? 'h1' : 'h2', Sub = page ? 'h2' : 'h3';
     background: var(--ink); color: #fff; font: 500 .6875rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase;
   }
   .name { font: 500 .875rem/1.4 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: var(--body); }
-  .price { margin-top: 12px; font: 500 3rem/3rem var(--serif); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
-  .price.ask { font-size: 2.25rem; }
+  .price { margin-top: 12px; font: 500 3rem/3rem var(--serif); letter-spacing: -.02em; color: var(--ink); }
+  .price.ask { font-size: min(2.25rem, calc((100vw - 110px) / 7.1)); }
   .price small { margin-left: 6px; font: 400 .875rem/1 var(--sans); letter-spacing: 0; color: var(--body); }
   .text { min-height: 4.8em; margin: 16px 0 24px; font-size: .875rem; line-height: 1.6; color: var(--body); }
   .plan .btn { width: 100%; height: 46px; }

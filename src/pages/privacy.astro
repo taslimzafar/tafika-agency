@@ -4,7 +4,7 @@ import Ph from '../components/Ph.astro';
 import { site } from '../data/site';
 import Legal from '../layouts/Legal.astro';
 ---
-<Legal title="Privacy" description="What this website collects, why, and how to ask about it."
+<Legal title="Privacy" description="What the Tafika website collects, why, how long it is kept and how to ask about your own data. The site has no trackers and sets no cookies."
   intro="Short version: this site has no trackers and sets no cookies. We only get what you choose to send us.">
   <h2>Who is responsible</h2>
   <p>{site.name}, <Ph what="registered business name and address" />. For anything about your data, write to {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Ph what="contact email" />}.</p>

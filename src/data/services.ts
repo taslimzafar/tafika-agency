@@ -192,6 +192,8 @@ export const serviceHref = (s: Pick<Service, 'slug'>) => `/services/${s.slug}`;
 
 /** The rest of each service's own page. DRAFT wording, like the list above. */
 export interface Detail {
+  /** For search results and shared links. The title gets “| Tafika” after it. */
+  title: string; description: string;
   intro: string;
   /** What the service includes: a short title and one sentence. */
   does: [string, string][];
@@ -203,6 +205,8 @@ export interface Detail {
 
 export const details: Record<string, Detail> = {
   'seo': {
+    title: 'SEO: pages that answer what buyers search',
+    description: 'We check what stops your pages being found, find the words your buyers type, then fix or write the pages that should answer them. By Tafika.',
     intro: 'People tell a search box what they need in their own words. We find those words, check whether your site answers them, and fix or write the pages that should.',
     does: [
       ['Site check', 'We look for what stops pages from being found: slow loading, broken links, missing titles and pages nobody links to.'],
@@ -221,6 +225,8 @@ export const details: Record<string, Detail> = {
     pairs: ['websites', 'ai-search-visibility', 'reporting'],
   },
   'ai-search-visibility': {
+    title: 'AI search visibility: be in the answer',
+    description: 'See what AI assistants say about you when a buyer asks for advice, what they get wrong, and what to publish so that the answer can include you.',
     intro: 'More buyers now ask an assistant before they ask a search box. We check what those answers say about you, where they get it from, and what would give them something better to say.',
     does: [
       ['Question list', 'The things your buyers would really ask, from “best near me” to “is it worth the price”.'],
@@ -239,6 +245,8 @@ export const details: Record<string, Detail> = {
     pairs: ['seo', 'brand-research', 'websites'],
   },
   'competitor-research': {
+    title: 'Competitor research before you commit',
+    description: 'What others in your market offer, say and spend their effort on, seen the way a buyer sees it. Useful before a new price, launch or website.',
     intro: 'You know your rivals by name. We look at them the way a buyer does: the offer, the price, the page, the ad and what customers say afterwards.',
     does: [
       ['Offer and price', 'What each one sells, what they charge where it is public, and what they leave unclear.'],
@@ -257,6 +265,8 @@ export const details: Record<string, Detail> = {
     pairs: ['brand-research', 'ad-creatives', 'seo'],
   },
   'brand-research': {
+    title: 'Brand research: what people really think',
+    description: 'Hear what people already think of you, in their own words, before you change your name, look or message. A clear summary, not a pile of charts.',
     intro: 'What you mean to say and what people hear are often different. We ask buyers, read what they write and bring back their words, not our opinion.',
     does: [
       ['Conversations', 'One-to-one talks with people who bought from you, and with some who did not.'],
@@ -275,6 +285,8 @@ export const details: Record<string, Detail> = {
     pairs: ['brand-identity', 'competitor-research', 'ad-creatives'],
   },
   'brand-identity': {
+    title: 'Brand identity: logo, colours and type',
+    description: 'A logo, colours, type and the short set of rules that keeps them together, tested on the real things you use: a sign, a phone and a plain bill.',
     intro: 'A brand is what people recognise before they read your name. We draw the parts, test them in real places and write down how to use them.',
     does: [
       ['Logo', 'A few real directions, shown on the things you will actually print, not only on a white page.'],
@@ -293,6 +305,8 @@ export const details: Record<string, Detail> = {
     pairs: ['brand-research', 'websites', 'ad-creatives'],
   },
   'ad-creatives': {
+    title: 'Ad creatives: compare before you spend',
+    description: 'Several ideas for one message, drawn and written so you can compare them on paper before any money goes into showing them. Made by Tafika.',
     intro: 'The picture and the words decide whether anyone stops. We make several routes for one message, so you choose between real ideas and not shades of one.',
     does: [
       ['One clear message', 'We agree the single thing the ad must say before anyone opens a design tool.'],
@@ -311,6 +325,8 @@ export const details: Record<string, Detail> = {
     pairs: ['paid-ads', 'video', 'brand-identity'],
   },
   'video': {
+    title: 'Video: short films for where people watch',
+    description: 'Short films planned around the first few seconds and the place people will see them, from script and storyboard to a cut for each channel.',
     intro: 'Most videos lose people before the point. We start from the first few seconds and the place it will be watched, then plan the filming around that.',
     does: [
       ['Script and storyboard', 'You see the video on paper, scene by scene, before we film anything.'],
@@ -329,6 +345,8 @@ export const details: Record<string, Detail> = {
     pairs: ['ad-creatives', 'social-media', 'creator-campaigns'],
   },
   'creator-campaigns': {
+    title: 'Creator campaigns, briefed and labelled',
+    description: 'We help you find people your buyers already trust, agree a fair brief with them, and make sure that paid posts are labelled as paid posts.',
     intro: 'A recommendation works when the person means it and their followers could really buy. We find those people, agree the terms and keep it honest.',
     does: [
       ['Shortlist', 'Creators whose followers live where you sell and care about what you make.'],
@@ -347,6 +365,8 @@ export const details: Record<string, Detail> = {
     pairs: ['video', 'social-media', 'e-commerce'],
   },
   'paid-ads': {
+    title: 'Paid ads: search, social and video',
+    description: 'Search, social and video ads looked after by a person, in an account that stays in your name, with spending moved towards what is working.',
     intro: 'Ads are easy to start and easy to waste. We set them up in your own account, watch what they bring and move the money when something is not working.',
     does: [
       ['A clean set-up', 'The account in your name, the right goals, and tracking that respects what visitors agreed to.'],
@@ -365,6 +385,8 @@ export const details: Record<string, Detail> = {
     pairs: ['ad-creatives', 'websites', 'reporting'],
   },
   'social-media': {
+    title: 'Social media: a plan, posts and replies',
+    description: 'A plan, the posts and the replies, on the channels that suit you. For places and products with something to show and no time to show it.',
     intro: 'Posting every day is a job, and the ideas run out by the second week. We plan ahead, make the posts and answer people, so your page looks alive without eating your day.',
     does: [
       ['A calendar', 'What goes out, where and when. You approve it before anything is posted.'],
@@ -383,6 +405,8 @@ export const details: Record<string, Detail> = {
     pairs: ['video', 'ad-creatives', 'creator-campaigns'],
   },
   'websites': {
+    title: 'Websites and landing pages that load fast',
+    description: 'Fast pages with one clear next step, written with you and easy to edit later. For sites that are slow, out of date or not bringing in calls.',
     intro: 'A good page answers one question and offers one next step. We write it first, design it second, and build it so that it loads fast and you can change it yourself.',
     does: [
       ['Words first', 'What the page must say, in the order a visitor needs it, before any design.'],
@@ -401,6 +425,8 @@ export const details: Record<string, Detail> = {
     pairs: ['seo', 'brand-identity', 'paid-ads'],
   },
   'e-commerce': {
+    title: 'E-commerce: product pages that help people buy',
+    description: 'Product pages, listings and offers that settle a buyer’s doubts before the basket. For shops with plenty of visitors but too few orders.',
     intro: 'People leave a product page because of a small doubt: the size, the delivery, the return. We find those doubts and answer them before the basket.',
     does: [
       ['Product pages', 'Better photos, clear details, honest sizes and the delivery cost in plain sight.'],
@@ -419,6 +445,8 @@ export const details: Record<string, Detail> = {
     pairs: ['paid-ads', 'email', 'seo'],
   },
   'email': {
+    title: 'Email marketing people asked for',
+    description: 'Messages that people asked for, sent when they are useful: a welcome, a reminder, a reason to come back. For businesses people buy from twice.',
     intro: 'The people who gave you their address already like you a little. We write to them when there is a reason, and leave them alone when there is not.',
     does: [
       ['Welcome', 'A first message that says who you are and what they can expect from you.'],
@@ -437,6 +465,8 @@ export const details: Record<string, Detail> = {
     pairs: ['e-commerce', 'websites', 'reporting'],
   },
   'reporting': {
+    title: 'Marketing reports in plain words',
+    description: 'What we did, what changed and what we suggest next, in words you can pass on. For owners who get plenty of numbers and too few answers.',
     intro: 'Most reports are long because nobody decided what matters. We agree a few questions with you, answer them every month and say what we would do next.',
     does: [
       ['The right questions', 'What you want to know, and which number answers it. The rest is left out.'],

@@ -12,7 +12,7 @@ const parts = [
   { id: 'by-industry', title: 'By industry', text: 'What tends to matter in your trade.', items: industries },
 ];
 ---
-<Base title="Solutions | Tafika" description="Where Tafika would start for founders, marketing leads, shop owners and content teams, and for four industries.">
+<Base title="Solutions by role and industry" description="Founder, marketing lead, shop owner or content team; retail, food, education or health. See which three Tafika services we would start with for you.">
   <TintHero tint="mint" eyebrow="Solutions" title="Start from your job, not our list." scene={3} view="462 0 850 514"
     text="The same services, put in the order that suits the work you do and the people you sell to.">
     <ul class="jump" aria-label="On this page">{parts.flatMap((p) => p.items).map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}</ul>

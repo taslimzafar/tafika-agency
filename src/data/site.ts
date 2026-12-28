@@ -14,6 +14,7 @@ export const site = {
   /** Real addresses only. */
   offices: [] as { country: string; city: string; note?: string; lines: string[] }[],
   socials: [] as { label: string; href: string }[],
+  /** Only the name, such as 'example.com'. Setting it turns on the sitemap, page addresses and the link preview picture. */
   domain: null as Maybe,
   /**
    * Where forms are sent: a URL that accepts a POST and answers with a 2xx status when it has the message.

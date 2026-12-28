@@ -1,0 +1,29 @@
+---
+/** Source of public/preview.jpg. Copy to src/pages, open at 1200x630, take a picture, remove it again. */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import ArtDefs from '../components/ArtDefs.astro';
+import Logo from '../components/Logo.astro';
+import Scene from '../components/Scene.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Preview card</title><meta name="robots" content="noindex" /></head>
+  <body>
+    <ArtDefs />
+    <div class="card">
+      <Logo height={46} />
+      <p>One agency for <span>search, creative and ads</span></p>
+      <div class="art"><Scene n={1} view="430 0 900 514" /></div>
+    </div>
+  </body>
+</html>
+<style>
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--paper) linear-gradient(#1013230d 1px, transparent 1px) 0 0/56px 56px; background-image: linear-gradient(#1013230d 1px, transparent 1px), linear-gradient(90deg, #1013230d 1px, transparent 1px); }
+  .card > :global(.logo) { position: absolute; left: 64px; top: 64px; }
+  p { position: absolute; left: 62px; bottom: 60px; width: 560px; font: 500 76px/1 var(--serif); letter-spacing: -.026em; color: var(--ink); }
+  p span { color: var(--primary); }
+  .art { position: absolute; right: -96px; bottom: 0; width: 740px; }
+  .art :global(svg) { height: auto; }
+  .art :global(.caret) { animation: none; }
+</style>

@@ -8,7 +8,8 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 - [ ] Phone and WhatsApp (`phone`, `whatsapp`)
 - [ ] City and office address (`offices`)
 - [ ] Social links (`socials`)
-- [ ] Domain (`domain`), needed for the sitemap and link preview
+- [ ] Domain (`domain`), such as `example.com`. Setting it switches on `/sitemap.xml`, page addresses, the link
+      preview picture and the data for search engines. All are built and tested, and off until then
 - [ ] Prices: "Price on request" is used until given
 - [ ] Real clients or results that may be shown; none are shown now
 
@@ -43,10 +44,23 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
       search. A lawyer should check them. Fill in the legal name, hosting company, how long data is kept,
       payment terms, governing law. Then remove the draft note and `noindex` in `src/layouts/Legal.astro`
 
+- [ ] Titles and descriptions for search results: in each page file, and `title` / `description` for the services
+      in `src/data/services.ts`
+- [ ] Link preview picture (`public/preview.jpg`), made from `art/preview-card.astro`. Make it and the icons again if
+      the headline or the logo changes
+
+# Before going live
+
+- [ ] No [PLACEHOLDER] left: `grep -rn PLACEHOLDER dist --include=*.html -l`
+- [ ] Privacy and Terms approved, then `noindex` removed and both added to `src/pages/[map].xml.ts`
+- [ ] `/logo-options` deleted
+- [ ] A test message sent through the real form, and it arrived
+- [ ] Looked at on a real iPhone and Android phone, in Safari and Firefox, and once with a screen reader
+
 # Build stages
 
 - [x] 1. Tokens, logo options, header with menus, hero, footer
 - [x] 2. Services explorer, work, why Tafika (and the logo strip)
 - [x] 3. Pricing, FAQ, closing CTA, contact dialog, full mobile pass
 - [x] 4. All other pages: services, solutions, pricing, work, about, contact, privacy, terms, 404
-- [ ] 5. Titles, link preview, sitemap, speed, accessibility, final check
+- [x] 5. Titles, link preview, sitemap, speed, accessibility, final check
