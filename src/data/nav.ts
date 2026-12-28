@@ -47,16 +47,3 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     { label: 'Terms', href: '/terms' },
   ] },
 ];
-
-/** Pages planned for stages 3 and 4. Each shows a short "not built yet" page until then. */
-export const plannedPages: NavLink[] = [
-  { label: 'Services', href: '/services' },
-  ...groups.flatMap((g) => g.services.map((s) => ({ label: s.name, href: serviceHref(s) }))),
-  { label: 'Solutions', href: '/solutions' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Work', href: '/work' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Privacy', href: '/privacy' },
-  { label: 'Terms', href: '/terms' },
-];

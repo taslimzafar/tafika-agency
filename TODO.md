@@ -31,11 +31,22 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 - [ ] The three steps in the contact dialog (`src/components/TalkDialog.astro`): they promise a look at the
       client's search, website and ads before the price
 - [ ] The service texts (`src/data/services.ts`). Numbers in the pictures are made up and labelled "Sample data"
+- [ ] The 14 service pages: what is included, what the client gives, what they get, and three questions each
+      (`details` in `src/data/services.ts`). Remove anything you do not do
+- [ ] About page (`src/data/about.ts`): the story and the four beliefs are drafts. Year, city, team size and
+      people are [PLACEHOLDER]. The story says research, creative and ads people work side by side: true for you?
+- [ ] "How we work" page (`src/data/work.ts`): six steps, and a promise that the client can stop at any of them
+- [ ] Work to show: `cases` in the same file is empty, and the page says so. When it has real work, the hero
+      button can say "See our work" again (`Hero.astro`, `Header.astro`)
+- [ ] Contact page (`src/pages/contact.astro`): the four steps
+- [ ] Privacy and Terms (`src/pages/privacy.astro`, `terms.astro`): drafts, marked as such and kept out of
+      search. A lawyer should check them. Fill in the legal name, hosting company, how long data is kept,
+      payment terms, governing law. Then remove the draft note and `noindex` in `src/layouts/Legal.astro`
 
 # Build stages
 
 - [x] 1. Tokens, logo options, header with menus, hero, footer
 - [x] 2. Services explorer, work, why Tafika (and the logo strip)
 - [x] 3. Pricing, FAQ, closing CTA, contact dialog, full mobile pass
-- [ ] 4. All other pages (replaces `src/pages/[...path].astro`)
+- [x] 4. All other pages: services, solutions, pricing, work, about, contact, privacy, terms, 404
 - [ ] 5. Titles, link preview, sitemap, speed, accessibility, final check

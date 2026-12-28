@@ -1,0 +1,65 @@
+---
+import ClosingCta from '../components/ClosingCta.astro';
+import Icon from '../components/Icon.astro';
+import MiniArt from '../components/MiniArt.astro';
+import Scene from '../components/Scene.astro';
+import TintHero from '../components/TintHero.astro';
+import { findService, serviceHref } from '../data/services';
+import { industries, roles } from '../data/solutions';
+import Base from '../layouts/Base.astro';
+const parts = [
+  { id: 'by-role', title: 'By role', text: 'What you are asked to deliver.', items: roles },
+  { id: 'by-industry', title: 'By industry', text: 'What tends to matter in your trade.', items: industries },
+];
+---
+<Base title="Solutions | Tafika" description="Where Tafika would start for founders, marketing leads, shop owners and content teams, and for four industries.">
+  <TintHero tint="mint" eyebrow="Solutions" title="Start from your job, not our list." scene={3} view="462 0 850 514"
+    text="The same services, put in the order that suits the work you do and the people you sell to.">
+    <ul class="jump" aria-label="On this page">{parts.flatMap((p) => p.items).map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}</ul>
+  </TintHero>
+  {parts.map((p) => (
+    <section class="wrap part" aria-labelledby={p.id}>
+      <div class="phead"><h2 id={p.id}>{p.title}</h2><p>{p.text}</p></div>
+      {p.items.map((s) => (
+        <article id={s.id}>
+          <div class="pic">{s.art.startsWith('scene-') ? <Scene n={Number(s.art.slice(6)) as 1} view="330 0 780 514" fit="slice" /> : <MiniArt name={s.art} />}</div>
+          <div class="body">
+            <p class="eyebrow">{s.name}</p>
+            <h3>{s.head}</h3>
+            <p class="text">{s.text}</p>
+          </div>
+          <div class="start">
+            <p class="lab">Where we would start</p>
+            <ol>{s.start.map(findService).map((x) => <li><a href={serviceHref(x)}><span>{x.name}</span><Icon name="arrow" /></a></li>)}</ol>
+          </div>
+        </article>
+      ))}
+    </section>
+  ))}
+  <ClosingCta />
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump a { display: block; padding: 7px 14px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--r-pill); font: 500 .875rem/1.4 var(--sans); transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+  .jump a:hover { background: var(--mint-ink); color: #fff; }
+  .part { padding-top: 88px; }
+  .phead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 28px; }
+  .phead p { color: var(--body); }
+  h2 { font-size: clamp(2rem, 2.8vw, 2.5rem); }
+  article { display: grid; grid-template-columns: 300px 1.5fr 1fr; gap: 40px; align-items: center; padding-block: 28px; border-top: 1px solid var(--border); }
+  article:target h3 { color: var(--primary); }
+  .pic { height: 210px; background: var(--sky); border-radius: var(--r-tile); overflow: hidden; }
+  .pic :global(svg) { width: 100%; height: 100%; }
+  h3 { margin: 8px 0 12px; font-size: 1.625rem; }
+  .text { max-width: 36em; font-size: .9375rem; line-height: 1.65; color: var(--body); text-wrap: pretty; }
+  .lab { font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
+  ol { counter-reset: n; margin-top: 8px; }
+  .start li { counter-increment: n; }
+  .start a { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--border); font: 500 .9375rem/1.4 var(--sans); }
+  .start li:last-child a { border: 0; }
+  .start a::before { content: counter(n); font: 400 .75rem/1 var(--mono); color: var(--muted); }
+  .start a span { flex: 1; } .start :global(svg) { flex: none; color: var(--muted); transition: transform var(--t) var(--ease); }
+  .start a:hover { color: var(--primary); } .start a:hover :global(svg) { transform: translateX(3px); color: var(--primary); }
+  @media (max-width: 1199px) { article { grid-template-columns: 240px 1fr; align-items: start; gap: 28px; } .start { grid-column: 2; } }
+  @media (max-width: 767px) { .part { padding-top: 64px; } article { grid-template-columns: minmax(0, 1fr); gap: 20px; } .start { grid-column: auto; } .pic { height: 215px; } }
+</style>

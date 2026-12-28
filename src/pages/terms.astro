@@ -1,0 +1,37 @@
+---
+import Ph from '../components/Ph.astro';
+import { site } from '../data/site';
+import Legal from '../layouts/Legal.astro';
+---
+<Legal title="Terms" description="The terms for using this website, and how agreements for work are made."
+  intro="These terms cover this website. Paid work is covered by the written plan that you and we both agree to.">
+  <h2>Who we are</h2>
+  <p>This site belongs to {site.name}, <Ph what="registered business name, number and address" />.</p>
+
+  <h2>Using this site</h2>
+  <p>You may read, share and link to any page. Please do not copy the site’s text or artwork as your own, try to break it, or use the forms to send advertising.</p>
+
+  <h2>What you read here</h2>
+  <p>We try to keep these pages correct, but they are general information and not advice for your case. Pictures marked “Sample data” show made-up numbers and are not results for any client.</p>
+
+  <h2>Prices and plans</h2>
+  <p>Nothing on this site is a binding offer. Work begins only when we have both agreed to a written plan that says what will be done, what it costs, when it is paid and how either of us can end it.</p>
+  <ul>
+    <li>Payment terms: <Ph what="when invoices are due" /></li>
+    <li>Minimum term and notice: <Ph what="term and notice period" /></li>
+    <li>Taxes: <Ph what="whether prices include tax" /></li>
+  </ul>
+
+  <h2>Ownership of the work</h2>
+  <p>Final files belong to you once they have been paid for. Fonts, photos, music and software made by others keep their own licences, and we tell you about those before we use them. Accounts opened for you are in your name.</p>
+
+  <h2>Links to other sites</h2>
+  <p>If we link to another site, we do not control what it says or how it handles your data.</p>
+
+  <h2>Responsibility</h2>
+  <p><Ph what="limits of liability, to be written by a lawyer" /></p>
+
+  <h2>Law</h2>
+  <p>These terms follow the laws of <Ph what="country or state" />, and disputes go to the courts of <Ph what="city" />.</p>
+  <p>Last updated: <Ph what="date of approval" />.</p>
+</Legal>

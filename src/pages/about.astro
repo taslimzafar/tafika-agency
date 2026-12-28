@@ -1,0 +1,57 @@
+---
+import ClosingCta from '../components/ClosingCta.astro';
+import Ph from '../components/Ph.astro';
+import TintHero from '../components/TintHero.astro';
+import { about } from '../data/about';
+import { allServices } from '../data/services';
+import Base from '../layouts/Base.astro';
+---
+<Base title="About | Tafika" description="Tafika is one agency for search, creative and ads. Why it is set up that way, and what you can hold us to.">
+  <TintHero tint="indigo" eyebrow="About Tafika" title="One team for the whole job." scene={6} view="446 0 744 514"
+    text="We research, make and run marketing under one roof, so that what you learn, what you say and where you say it belong together." />
+
+  <section class="narrow" aria-labelledby="story">
+    <p class="eyebrow">Why we work this way</p>
+    <h2 id="story">Marketing is often bought <span class="accent">in pieces.</span></h2>
+    {about.story.map((p) => <p class="text">{p}</p>)}
+    <dl>
+      <div><dt>Started</dt><dd>{about.started ?? <Ph what="year" />}</dd></div>
+      <div><dt>Based in</dt><dd>{about.city ?? <Ph what="city" />}</dd></div>
+      <div><dt>Team</dt><dd>{about.team ?? <Ph what="size" />}</dd></div>
+      <div><dt>Services</dt><dd>{allServices.length}</dd></div>
+    </dl>
+  </section>
+
+  <section class="hold" aria-labelledby="hold">
+    <div class="narrow">
+      <p class="eyebrow">What we believe</p>
+      <h2 id="hold">Four things <span class="accent">you can hold us to.</span></h2>
+      <ul>{about.beliefs.map((b) => <li style={`--c:var(--${b.tint}-ink)`}><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="narrow" aria-labelledby="people">
+    <p class="eyebrow">People</p>
+    <h2 id="people">Who you will <span class="accent">work with.</span></h2>
+    {about.people.length
+      ? <ul class="people">{about.people.map((p) => <li><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+      : <div class="none"><Ph what="names, roles and real photos of the team" /></div>}
+  </section>
+  <ClosingCta />
+</Base>
+<style>
+  .narrow { max-width: 944px; margin-inline: auto; padding: 96px var(--pad); }
+  h2 { margin-top: 14px; font-size: clamp(1.875rem, 2.6vw, 2.25rem); }
+  .text { max-width: 44em; margin-top: 20px; font-size: 1.0625rem; line-height: 1.7; color: var(--body); text-wrap: pretty; }
+  dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  dl div { padding: 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-table); }
+  dt { font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
+  dd { margin: 10px 0 0; font: 500 1.75rem/1.2 var(--serif); }
+  .hold { background: var(--raised); border-block: 1px solid #ecebe6; }
+  .hold ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+  .hold li { padding: 24px; background: var(--card); border: 1px solid var(--border); border-top: 2px solid var(--c); border-radius: var(--r-tile); }
+  h3 { font-size: 1.25rem; } .hold li p { margin-top: 8px; font-size: .9375rem; line-height: 1.6; color: var(--body); }
+  .none { display: grid; place-items: center; min-height: 180px; margin-top: 32px; padding: 20px; border: 1px dashed #9a9dab; border-radius: var(--r-card); color: var(--body); text-align: center; }
+  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+  @media (max-width: 767px) { .narrow { padding-block: 64px; } dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } dl div { padding: 16px 14px; } .hold ul, .people { grid-template-columns: 1fr; gap: 16px; } }
+</style>

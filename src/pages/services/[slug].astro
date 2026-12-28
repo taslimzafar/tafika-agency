@@ -1,0 +1,135 @@
+---
+import Band from '../../components/Band.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Mock from '../../components/Mock.astro';
+import { allServices, details, findService, serviceHref } from '../../data/services';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return allServices.map((s) => {
+    if (!details[s.slug]) throw new Error(`Add "${s.slug}" to details in src/data/services.ts`);
+    return { params: { slug: s.slug }, props: { slug: s.slug } };
+  });
+}
+const s = findService(Astro.props.slug), d = details[s.slug], g = s.group;
+const more = g.services.filter((x) => x.slug !== s.slug);
+---
+<Base title={`${s.name} | Tafika`} description={s.line}>
+  <section class="wrap top">
+    <Crumbs trail={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }]} here={s.name} />
+    <div class="hero">
+      <div class="words">
+        <p class="eyebrow">{g.title} · <span class="accent">{g.verb}</span></p>
+        <h1>{s.name}</h1>
+        <p class="sub">{s.head}</p>
+        <p class="intro">{d.intro}</p>
+        <div class="go">
+          <a class="btn btn--dark btn--square" href="/contact" data-talk data-service={s.name}>Talk to us <Icon name="arrow" /></a>
+          <a class="all" href="/services">All {allServices.length} services <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="art grid25" data-pic data-on style={`--bg:var(--${g.tint});--fg:var(--${g.tint}-ink)`}><Mock mock={s.mock} /></div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="does">
+    <h2 id="does">What is included</h2>
+    <ul class="does">{d.does.map(([t, x]) => (
+      <li><span class="tick"><Icon name="check" size={12} /></span><div><h3>{t}</h3><p>{x}</p></div></li>
+    ))}</ul>
+  </section>
+
+  <section class="facts" aria-label="Good to know">
+    <div class="wrap three">
+      <div><h2 class="eyebrow">Good for</h2><p>{d.good}</p></div>
+      <div><h2 class="eyebrow">What we need from you</h2><ul>{d.needs.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2 class="eyebrow">What you get</h2><ul>{d.gets.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </section>
+
+  <section class="wrap block faq" aria-labelledby="asked">
+    <h2 id="asked">Questions people ask</h2>
+    <div>{d.faq.map(([q, a]) => <div class="qa"><h3>{q}</h3><p>{a}</p></div>)}</div>
+  </section>
+
+  <section class="with" aria-labelledby="with">
+    <div class="wrap">
+      <h2 id="with">Goes well with</h2>
+      <p class="lead">Each service works on its own. These three often make this one more useful.</p>
+      <ul class="cards">{d.pairs.map(findService).map((p) => (
+        <li><a href={serviceHref(p)}>
+          <span class="eyebrow">{p.group.title}</span>
+          <b>{p.name}<Icon name="arrow" /></b>
+          <span class="line">{p.line}</span>
+        </a></li>
+      ))}</ul>
+    </div>
+  </section>
+
+  <section class="wrap block more" aria-labelledby="more">
+    <h2 id="more">More in {g.title}</h2>
+    <ul>{more.map((x) => <li><a href={serviceHref(x)}>{x.name}<Icon name="arrow" /></a></li>)}</ul>
+  </section>
+
+  <Band title="Not sure this is the right place to start?" text="Tell us what is bothering you. If another service would help more, or none of them would, we will say so." service={s.name} />
+</Base>
+
+<style>
+  .top { padding-top: calc(var(--header) + 44px); padding-bottom: 72px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 48px; margin-top: 28px; }
+  .words { padding-top: 4px; }
+  h1 { margin: 10px 0 16px; font-size: clamp(2.5rem, 3.7vw, 3.25rem); line-height: 1.05; }
+  .sub { font: 500 1.625rem/1.25 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+  .intro { max-width: 36em; margin-top: 20px; font-size: 1.0625rem; line-height: 1.65; color: var(--body); text-wrap: pretty; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
+  .all { display: inline-flex; align-items: center; gap: 9px; height: 44px; font: 500 .9375rem/1 var(--sans); }
+  .all:hover { color: var(--primary); }
+  .art { --grid-o: .1; display: grid; align-items: center; min-height: 434px; padding: 28px; background: var(--bg); color: var(--fg); border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); border-radius: var(--r-card); overflow: hidden; }
+
+  h2:not(.eyebrow) { font-size: clamp(1.75rem, 2.6vw, 2.25rem); }
+  .block { padding-block: 72px; }
+  .does { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; margin-top: 32px; }
+  .does li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; }
+  .tick { display: grid; place-items: center; width: 20px; height: 20px; margin-top: 2px; background: var(--indigo); color: var(--primary); border-radius: 4px; }
+  .does h3 { font: 500 1rem/1.5 var(--sans); letter-spacing: 0; }
+  .does p { max-width: 38em; margin-top: 4px; font-size: .9375rem; line-height: 1.6; color: var(--body); }
+
+  .facts { border-block: 1px solid var(--border); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-block: 56px; }
+  .three p, .three li { font-size: .9375rem; line-height: 1.6; color: var(--body); }
+  .three p, .three ul { margin-top: 14px; }
+  .three li { position: relative; padding-left: 16px; } .three li + li { margin-top: 8px; }
+  .three li::before { content: ''; position: absolute; left: 1px; top: .68em; width: 5px; height: 5px; background: var(--primary); border-radius: 50%; }
+
+  .faq { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; }
+  .qa + .qa { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .qa h3 { font-size: 1.1875rem; line-height: 1.35; }
+  .qa p { max-width: 42em; margin-top: 10px; font-size: .9375rem; line-height: 1.65; color: var(--body); text-wrap: pretty; }
+
+  .with { padding-block: 72px; background: var(--raised); border-block: 1px solid #ecebe6; }
+  .lead { margin-top: 10px; font-size: .9375rem; color: var(--body); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .cards a { display: block; height: 100%; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-tile); transition: border-color var(--t) var(--ease); }
+  .cards a:hover { border-color: var(--primary); }
+  .cards .eyebrow { display: block; font-size: .6875rem; }
+  .cards b { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; font: 500 1.0625rem/1.4 var(--sans); }
+  .cards :global(svg), .more :global(svg) { flex: none; color: var(--muted); transition: transform var(--t) var(--ease); }
+  .cards a:hover :global(svg), .more a:hover :global(svg), .all:hover :global(svg) { transform: translateX(3px); color: var(--primary); }
+  .line { display: block; margin-top: 6px; font-size: .875rem; line-height: 1.55; color: var(--body); }
+
+  .more ul { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; margin-top: 20px; }
+  .more a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; border-top: 1px solid var(--border); font: 500 .9375rem/1.4 var(--sans); }
+  .more a:hover { color: var(--primary); }
+
+  @media (max-width: 1023px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; } .art { min-height: 0; }
+    .faq { grid-template-columns: 1fr; gap: 28px; }
+    .three { gap: 28px; }
+  }
+  @media (max-width: 767px) {
+    .top { padding-top: calc(var(--header) + 28px); padding-bottom: 48px; } .block, .with { padding-block: 56px; }
+    .does, .three, .cards, .more ul { grid-template-columns: 1fr; } .does { gap: 24px; } .three { padding-block: 44px; }
+    .art { padding: 16px; } .sub { font-size: 1.375rem; }
+  }
+</style>

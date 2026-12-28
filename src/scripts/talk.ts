@@ -4,8 +4,18 @@ const about = dialog.querySelector<HTMLElement>('[data-about]')!;
 const topic = dialog.querySelector<HTMLInputElement>('[data-topic]')!;
 let opener: HTMLElement | null = null;
 
+/** The contact page has the whole form on it, so there the buttons lead to that one. */
+const onPage = document.querySelector<HTMLElement>('[data-page-form]');
+
 function open(from: HTMLElement) {
+  if (onPage) {
+    onPage.scrollIntoView();
+    onPage.querySelector<HTMLElement>('input:not([type=hidden])')!.focus({ preventScroll: true });
+    return;
+  }
   opener = from;
+  // Buttons on a service page choose that service in the list. Others leave the visitor's own choice alone.
+  if (from.dataset.service) dialog.querySelector<HTMLSelectElement>('select')!.value = from.dataset.service;
   topic.value = from.dataset.talk ?? '';
   about.hidden = !topic.value;
   about.querySelector('b')!.textContent = topic.value;

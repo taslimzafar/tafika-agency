@@ -1,0 +1,40 @@
+---
+/** Describes what this site does today. Change it if a tracker, a form service or any outside script is ever added. */
+import Ph from '../components/Ph.astro';
+import { site } from '../data/site';
+import Legal from '../layouts/Legal.astro';
+---
+<Legal title="Privacy" description="What this website collects, why, and how to ask about it."
+  intro="Short version: this site has no trackers and sets no cookies. We only get what you choose to send us.">
+  <h2>Who is responsible</h2>
+  <p>{site.name}, <Ph what="registered business name and address" />. For anything about your data, write to {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Ph what="contact email" />}.</p>
+
+  <h2>When you just visit</h2>
+  <p>This site does not use analytics, advertising pixels or cookies, and it does not load fonts or scripts from other companies. The company that hosts the site may keep basic technical records, such as your IP address and the page you asked for, to keep the service running and safe: <Ph what="hosting company, and how long it keeps records" />.</p>
+
+  <h2>When you write to us</h2>
+  {site.formEndpoint
+    ? <p>The form sends us what you type: your name, email and, if you fill them in, your company, role, chosen service and message. It is handled by <Ph what="form service" />.</p>
+    : site.email
+      ? <p>The form does not send anything by itself. It opens your own email app with your message filled in, and we receive it only if you press send there.</p>
+      : <p>The form on this site is not connected yet, so what you type stays in your browser.</p>}
+  <p>We use your details to reply, to prepare a plan and a price, and to work with you if you go ahead. We do not sell them or add you to a mailing list because you asked a question.</p>
+
+  <h2>How long we keep it</h2>
+  <p>If we do not end up working together, we delete your messages after <Ph what="period" />. If we do, we keep what the work, tax and accounting rules require.</p>
+
+  <h2>Who else sees it</h2>
+  <p>The companies whose tools we use to run our email and files, and only for that purpose: <Ph what="list of tools" />. We share data with authorities only where the law requires it.</p>
+
+  <h2>What you can ask for</h2>
+  <ul>
+    <li>A copy of what we hold about you</li>
+    <li>A correction, if something is wrong</li>
+    <li>That we delete it, unless the law says we must keep it</li>
+    <li>That we stop contacting you</li>
+  </ul>
+  <p>You may also have the right to complain to a data protection authority. Which one depends on where you live: <Ph what="authority for the business's country" />.</p>
+
+  <h2>Changes</h2>
+  <p>If this page changes, the date here changes too. Last updated: <Ph what="date of approval" />.</p>
+</Legal>

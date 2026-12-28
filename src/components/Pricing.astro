@@ -1,14 +1,17 @@
 ---
-/** Plans, comparison table and questions. Used on the home page; the pricing page can reuse it. */
+/** Plans, comparison table and questions. `page` makes it the main content of /pricing: one level higher in the headings. */
 import Icon from './Icon.astro';
 import Ph from './Ph.astro';
 import { compare, plans, questions } from '../data/pricing';
+interface Props { page?: boolean }
+const { page = false } = Astro.props;
+const Title = page ? 'h1' : 'h2', Sub = page ? 'h2' : 'h3';
 ---
-<section class="pricing" id="pricing" aria-labelledby="pricing-title">
+<section class:list={['pricing', page && 'page']} id="pricing" aria-labelledby="pricing-title">
   <div class="wrap">
     <div class="intro">
       <p class="eyebrow">Pricing</p>
-      <h2 id="pricing-title">A clear price, <span class="accent">before any work starts.</span></h2>
+      <Title class="title" id="pricing-title">A clear price, <span class="accent">before any work starts.</span></Title>
       <p>Three ways to work with us. Tell us about the job and you get a price for it in writing. Nothing begins until you say yes.</p>
     </div>
 
@@ -16,7 +19,7 @@ import { compare, plans, questions } from '../data/pricing';
       {plans.map((p) => (
         <li class:list={['plan', p.recommended && 'pick grid25']}>
           {p.recommended && <p class="badge">Recommended</p>}
-          <h3>{p.name}</h3>
+          <Sub class="name">{p.name}</Sub>
           <p class:list={['price', !p.price && 'ask']}>{p.price ?? 'Price on request'}{p.price && p.per && <small>{p.per}</small>}</p>
           <p class="text">{p.text}</p>
           <a class:list={['btn', p.recommended ? 'btn--primary' : 'btn--line']} href="/contact" data-talk={p.name}>{p.cta} <Icon name="arrow" /></a>
@@ -62,7 +65,7 @@ import { compare, plans, questions } from '../data/pricing';
     </div>
 
     <div class="faq" id="faq">
-      <h3>Questions people ask first</h3>
+      <Sub class="ask-title">Questions people ask first</Sub>
       {questions.map((x) => (
         <details>
           <summary>{x.q} <Icon name="down" /></summary>
@@ -87,7 +90,9 @@ import { compare, plans, questions } from '../data/pricing';
 <style>
   .pricing { padding-block: var(--section); }
   .intro { max-width: 768px; margin-inline: auto; text-align: center; }
-  .intro h2 { max-width: 13em; margin: 16px auto 20px; }
+  .page { padding-top: calc(var(--header) + 64px); }
+  .title { max-width: 13em; margin: 16px auto 20px; font-size: var(--h2); line-height: 1.08; letter-spacing: -.018em; }
+  .page .title { font-size: clamp(2.5rem, 4.75vw, 4.25rem); line-height: 1.04; letter-spacing: -.026em; }
   .intro > p:last-child { max-width: 38em; margin-inline: auto; font-size: 1.125rem; line-height: 1.6; color: var(--body); text-wrap: pretty; }
 
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 328px)); justify-content: center; align-items: start; gap: 20px; margin-top: 56px; }
@@ -98,13 +103,13 @@ import { compare, plans, questions } from '../data/pricing';
     position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 5px 12px; border-radius: var(--r-pill);
     background: var(--ink); color: #fff; font: 500 .6875rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase;
   }
-  .plan h3 { font: 500 .875rem/1.4 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: var(--body); }
+  .name { font: 500 .875rem/1.4 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: var(--body); }
   .price { margin-top: 12px; font: 500 3rem/3rem var(--serif); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
   .price.ask { font-size: 2.25rem; }
   .price small { margin-left: 6px; font: 400 .875rem/1 var(--sans); letter-spacing: 0; color: var(--body); }
   .text { min-height: 4.8em; margin: 16px 0 24px; font-size: .875rem; line-height: 1.6; color: var(--body); }
   .plan .btn { width: 100%; height: 46px; }
-  .pick h3, .pick .text, .pick .points { color: #3f4152; }
+  .pick .name, .pick .text, .pick .points { color: #3f4152; }
   .points { display: grid; gap: 10px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); font-size: .875rem; line-height: 1.45; color: var(--body); }
   .pick .points { border-color: rgb(40 36 137 / .2); }
   .points li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; }
@@ -128,7 +133,7 @@ import { compare, plans, questions } from '../data/pricing';
   td :global(svg) { margin-inline: auto; color: var(--mint-ink); }
 
   .faq { max-width: 672px; margin: 72px auto 0; }
-  .faq h3 { margin-bottom: 28px; text-align: center; font-size: 2rem; letter-spacing: -.018em; }
+  .ask-title { margin-bottom: 28px; text-align: center; font-size: 2rem; line-height: 1.2; letter-spacing: -.018em; }
   details { margin-top: 8px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-table); transition: border-color var(--t) var(--ease); }
   details:hover { border-color: #b9bcc8; }
   details[open] { border-color: #8f89ee; }
@@ -159,6 +164,6 @@ import { compare, plans, questions } from '../data/pricing';
     tbody th:first-child { display: block; width: auto; margin-bottom: 8px; font-weight: 500; color: var(--ink); }
     td { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; text-align: right; }
     td::before { content: attr(data-plan); flex: none; font: 400 .8125rem/1.5 var(--sans); }
-    .faq { margin-top: 56px; } .faq h3 { font-size: 1.75rem; }
+    .faq { margin-top: 56px; } .ask-title { font-size: 1.75rem; }
   }
 </style>

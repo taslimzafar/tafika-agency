@@ -1,0 +1,79 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import TintHero from '../components/TintHero.astro';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+const steps = [
+  { title: 'You write to us', tag: 'A few lines', text: 'Your name, your email and what is bothering you. You do not need a brief, or the right words for it.' },
+  { title: 'We talk once', tag: 'One call', text: 'You tell us what you sell and what you want more of. We ask questions and mostly listen.' },
+  { title: 'We look at where you stand', tag: 'Our homework', text: 'Your search results, your website and your ads, as a customer would see them.' },
+  { title: 'You get a plan and a price', tag: 'In writing', text: 'What we would do, in what order and what it costs. Change it, take it or leave it.' },
+];
+const digits = (x: string) => x.replace(/[^+\d]/g, '');
+const ways = [
+  { name: 'Email', what: 'email address', value: site.email, href: site.email && `mailto:${site.email}` },
+  { name: 'Phone', what: 'phone number', value: site.phone, href: site.phone && `tel:${digits(site.phone)}` },
+  { name: 'WhatsApp', what: 'WhatsApp number', value: site.whatsapp, href: site.whatsapp && `https://wa.me/${digits(site.whatsapp).replace('+', '')}` },
+  { name: 'Office', what: 'address', value: site.offices[0]?.lines.join(', ') ?? null, href: null },
+];
+---
+<Base title="Contact | Tafika" description="Tell Tafika what you are trying to do. One call, a look at where you stand, then a plan and a price in writing.">
+  <TintHero tint="sky" eyebrow="Contact" title="Tell us what you are trying to do." scene={2} view="112 0 840 514"
+    text="Not what you think you need to buy: what you want to happen. We will work out the rest with you, and say so if we are not the right people.">
+    <a class="btn btn--dark" href="#write">Write to us <Icon name="arrow" /></a>
+  </TintHero>
+
+  <section class="wrap steps" aria-labelledby="next">
+    <div class="mid">
+      <p class="eyebrow">What happens next</p>
+      <h2 id="next">Four steps from here <span class="accent">to a clear plan.</span></h2>
+    </div>
+    <ol>{steps.map((s, i) => (
+      <li><span class="no" aria-hidden="true">0{i + 1}</span><div><h3>{s.title}</h3><p>{s.text}</p></div><span class="tag">{s.tag}</span></li>
+    ))}</ol>
+  </section>
+
+  <section class="write" id="write" aria-labelledby="write-title" data-hide-pill>
+    <div class="wrap">
+      <div class="mid">
+        <p class="eyebrow">Write to us</p>
+        <h2 id="write-title">A rough idea <span class="accent">is enough.</span></h2>
+      </div>
+      <div class="card" data-page-form><ContactForm prefix="contact" cta="Ask for a call" full /></div>
+    </div>
+  </section>
+
+  <section class="wrap ways" aria-labelledby="ways">
+    <h2 id="ways">Or reach us directly</h2>
+    <ul>{ways.map((w) => (
+      <li><h3>{w.name}</h3><p>{w.value ? (w.href ? <a href={w.href}>{w.value}</a> : w.value) : <Ph what={w.what} />}</p></li>
+    ))}</ul>
+  </section>
+</Base>
+<style>
+  .mid { text-align: center; }
+  h2 { margin-top: 14px; font-size: clamp(1.875rem, 2.8vw, 2.5rem); }
+  .steps { padding-block: 96px; }
+  ol { display: grid; gap: 16px; max-width: 896px; margin: 44px auto 0; }
+  ol li { display: grid; grid-template-columns: 48px 1fr auto; align-items: start; gap: 24px; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-table); }
+  .no { display: grid; place-items: center; width: 48px; height: 48px; background: var(--indigo); color: var(--indigo-ink); border-radius: var(--r-table); font: 500 .875rem/1 var(--mono); }
+  ol h3 { font-size: 1.25rem; } ol p { max-width: 40em; margin-top: 6px; font-size: .9375rem; line-height: 1.6; color: var(--body); }
+  .tag { padding: 4px 11px; background: #ecebf8; color: var(--indigo-ink); border-radius: var(--r-pill); font: 400 .75rem/1.5 var(--mono); white-space: nowrap; }
+  .write { padding-block: 96px; background: var(--raised); border-block: 1px solid #ecebe6; }
+  .card { max-width: 768px; margin: 40px auto 0; padding: 32px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-card); scroll-margin-top: calc(var(--header) + 24px); }
+  .ways { padding-block: 80px 96px; }
+  .ways h2 { font-size: clamp(1.75rem, 2.4vw, 2rem); }
+  .ways ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+  .ways li { padding: 22px; border: 1px solid var(--border); border-radius: var(--r-table); }
+  .ways h3 { font: 400 .75rem/1.4 var(--mono); letter-spacing: 0; color: var(--muted); }
+  .ways p { margin-top: 10px; font-weight: 500; overflow-wrap: anywhere; } .ways a { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 1023px) { .ways ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) {
+    .steps, .write { padding-block: 64px; } .ways { padding-block: 64px; }
+    ol li { grid-template-columns: 48px 1fr; gap: 14px 16px; padding: 20px; } .tag { grid-row: 1; grid-column: 2; justify-self: end; align-self: center; } ol li > div { grid-column: 1 / -1; }
+    .card { padding: 24px 20px; }
+  }
+  @media (max-width: 479px) { .ways ul { grid-template-columns: 1fr; } }
+</style>

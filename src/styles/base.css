@@ -70,7 +70,7 @@ img, svg { display: block; max-width: 100%; }
 /* Anything the owner still has to supply */
 .ph {
   display: inline-block; padding: 1px 7px; border: 1px dashed currentColor; border-radius: 3px;
-  font: 400 .8125rem/1.5 var(--mono); letter-spacing: 0; text-transform: none;
+  font: 400 .8125rem/1.5 var(--mono); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere;
 }
 
 .sr {
