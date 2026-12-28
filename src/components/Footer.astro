@@ -76,4 +76,6 @@ const visit = site.offices.some((o) => o.lines.length);
     .offices { grid-template-columns: 1fr; }
     .wrap { padding-bottom: 88px; } /* keeps the last links clear of the floating button */
   }
+  /* Room for the floating button below the last links. */
+  @media (max-width: 767px) { .wrap { padding-bottom: 104px; } }
 </style>
