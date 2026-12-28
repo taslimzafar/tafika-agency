@@ -62,9 +62,11 @@ import { site } from '../data/site';
   .country { font: 400 .6875rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark); }
   .tiny { font-size: .75rem; color: var(--on-dark); } .addr { margin-top: 12px; font-size: .875rem; color: var(--on-dark); }
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .16); font-size: .8125rem; color: var(--on-dark); }
+  .legal a { display: inline-block; padding: 8px 0; margin-block: -8px; }
   .legal a + a { margin-left: 24px; }
   @media (max-width: 1023px) {
     .cols { grid-template-columns: 1fr 1fr; gap: 44px 24px; } .brand { grid-column: 1 / -1; }
     .offices { grid-template-columns: 1fr; }
+    .wrap { padding-bottom: 88px; } /* keeps the last links clear of the floating button */
   }
 </style>

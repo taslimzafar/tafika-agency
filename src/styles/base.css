@@ -61,6 +61,10 @@ img, svg { display: block; max-width: 100%; }
 .btn--dark:hover { background: #2a2e47; }
 .btn--line { border-color: #c3c6d0; }
 .btn--line:hover { border-color: var(--ink); background: #fff; }
+.btn--primary { background: var(--primary); color: #fff; }
+.btn--primary:hover { background: #3d35c9; }
+.btn--ghost { border-color: rgb(255 255 255 / .4); color: #fff; }
+.btn--ghost:hover { border-color: #fff; background: rgb(255 255 255 / .08); }
 .btn--square { height: 44px; padding: 0 20px; border-radius: var(--r-tile); }
 
 /* Anything the owner still has to supply */
@@ -83,4 +87,7 @@ img, svg { display: block; max-width: 100%; }
     animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
     transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
   }
+  /* `*` does not reach these two. @supports keeps the build from merging them: a browser that does not know one would drop both. */
+  ::backdrop { transition-duration: .01ms !important; }
+  @supports selector(::details-content) { ::details-content { transition-duration: .01ms !important; } }
 }

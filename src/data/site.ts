@@ -15,6 +15,12 @@ export const site = {
   offices: [] as { country: string; city: string; note?: string; lines: string[] }[],
   socials: [] as { label: string; href: string }[],
   domain: null as Maybe,
+  /**
+   * Where forms are sent: a URL that accepts a POST and answers with a 2xx status when it has the message.
+   * While this is null, forms open the visitor's email app addressed to `email`.
+   * While both are null, forms say plainly that they are not connected. They never claim to have sent anything.
+   */
+  formEndpoint: null as Maybe,
   /** 'reach' | 'petal' | 'bridge': see /logo-options */
   logo: 'reach' as 'reach' | 'petal' | 'bridge',
 };

@@ -1,0 +1,91 @@
+---
+/** The floating button and the contact dialog. Any link with `data-talk` opens it; without scripts that link goes to /contact. */
+import ContactForm from './ContactForm.astro';
+import Icon from './Icon.astro';
+import Ph from './Ph.astro';
+import { site } from '../data/site';
+const steps = [
+  { title: 'We talk once', text: 'You tell us what you sell and what you want more of. We mostly listen.' },
+  { title: 'We look at where you stand', text: 'Your search results, your website and your ads, as a customer would see them.' },
+  { title: 'You get a plan and a price', text: 'In writing. Change it, take it or leave it.' },
+];
+---
+<a class="pill" href="/contact" data-talk data-pill><Icon name="chat" /> Talk to us</a>
+
+<dialog class="talk" aria-labelledby="talk-title" data-dialog>
+  <button class="close" type="button" aria-label="Close" data-close><Icon name="close" /></button>
+  <div class="scroll" data-scroll>
+    <div class="left on-dark grid25">
+      <p class="eyebrow">Talk to us</p>
+      <h2 id="talk-title" tabindex="-1">Tell us what you want more of.</h2>
+      <ol>{steps.map((s, i) => (
+        <li><span class="no" aria-hidden="true">0{i + 1}</span><div><p class="step">{s.title}</p><p class="what">{s.text}</p></div></li>
+      ))}</ol>
+      <p class="call">Prefer to call? {site.phone ? <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a> : <Ph what="phone" />}</p>
+    </div>
+    <div class="right">
+      <p class="lead">A rough idea is enough. We will ask about the rest.</p>
+      <p class="about" data-about hidden>Plan you picked: <b></b></p>
+      <ContactForm prefix="talk" cta="Ask for a call" full />
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/talk';
+</script>
+
+<style>
+  .pill {
+    position: fixed; right: 28px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 20px 0 17px;
+    background: var(--ink); color: #fff; border: 1px solid rgb(255 255 255 / .22); border-radius: var(--r-pill);
+    font: 500 .875rem/1 var(--sans); box-shadow: 0 14px 32px -10px rgb(16 19 35 / .5);
+    transition: background-color var(--t) var(--ease), opacity var(--t) var(--ease), transform var(--t) var(--ease), visibility var(--t);
+  }
+  .pill:hover { background: #2a2e47; }
+  .pill[data-away] { opacity: 0; visibility: hidden; transform: translateY(12px); }
+
+  .talk {
+    width: min(1024px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; overflow: hidden;
+    background: var(--paper); color: var(--ink); border: 0; border-radius: 28px; box-shadow: 0 40px 100px -30px rgb(16 19 35 / .6);
+    opacity: 0; transform: translateY(12px);
+    transition: opacity var(--t) var(--ease), transform var(--t) var(--ease), overlay var(--t) allow-discrete, display var(--t) allow-discrete;
+  }
+  .talk[open] { display: flex; opacity: 1; transform: none; }
+  .talk::backdrop { background: rgb(16 19 35 / .55); backdrop-filter: blur(6px); opacity: 0; transition: opacity var(--t) var(--ease), overlay var(--t) allow-discrete, display var(--t) allow-discrete; }
+  .talk[open]::backdrop { opacity: 1; }
+  @starting-style { .talk[open] { opacity: 0; transform: translateY(12px); } .talk[open]::backdrop { opacity: 0; } }
+  :global(html:has(dialog[open])) { overflow: hidden; scrollbar-gutter: stable; background: #787980; /* the scrollbar's strip, as dim as the page */ }
+
+  .close {
+    position: absolute; top: 16px; right: 16px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px;
+    background: var(--paper); border: 1px solid #c3c6d0; border-radius: 50%; transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease);
+  }
+  .close:hover { background: #fff; border-color: var(--ink); }
+  .close:focus-visible { border-radius: 50%; }
+  .scroll { flex: 1; display: grid; grid-template-columns: 427fr 597fr; overflow-y: auto; overscroll-behavior: contain; }
+  .left { --grid-o: .05; display: flex; flex-direction: column; padding: 36px; background: var(--ink); color: #fff; border-radius: 28px 20px 20px 28px; }
+  h2 { margin-top: 16px; font-size: 2.5rem; line-height: 1.05; outline: none; }
+  ol { display: grid; gap: 22px; margin: 32px 0; }
+  li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; }
+  .no { padding-top: 4px; font: 500 .75rem/1.4 var(--mono); color: var(--saffron); }
+  .step { font: 500 .9375rem/1.6 var(--sans); }
+  .what { margin-top: 2px; font-size: .875rem; line-height: 1.6; color: var(--on-dark); }
+  .call { margin-top: auto; font-size: .875rem; color: var(--on-dark); }
+  .call a { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+  .right { padding: 36px; }
+  .lead { margin-bottom: 20px; padding-right: 48px; font-size: .875rem; color: var(--body); }
+  .about { margin: -8px 0 16px; font-size: .875rem; color: var(--body); }
+  .about b { font-weight: 500; color: var(--ink); }
+
+  @media (max-width: 767px) {
+    .pill { right: 20px; bottom: 16px; }
+    .talk { width: 100%; max-height: calc(100dvh - 24px); margin: auto 0 0; border-radius: 28px 28px 0 0; }
+    .scroll { grid-template-columns: minmax(0, 1fr); }
+    .left { padding: 28px 24px 24px; border-radius: 0 0 20px 20px; }
+    h2 { max-width: 8.5em; font-size: 2rem; }
+    /* Titles only, so the form is close by */
+    ol { gap: 8px; margin: 20px 0; } .what { display: none; }
+    .right { padding: 24px; } .lead { padding-right: 0; }
+  }
+</style>

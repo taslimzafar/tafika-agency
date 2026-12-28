@@ -1,0 +1,91 @@
+---
+/** One form in two sizes. `prefix` keeps ids unique when a page holds both. */
+import Icon from './Icon.astro';
+import Ph from './Ph.astro';
+import { groups } from '../data/services';
+import { site } from '../data/site';
+interface Props { prefix: string; full?: boolean; cta: string }
+const { prefix, full = false, cta } = Astro.props;
+const mode = site.formEndpoint ? 'send' : site.email ? 'mail' : 'off';
+const id = (x: string) => `${prefix}-${x}`;
+---
+<form class:list={['form', full && 'full']} method="post" action={site.formEndpoint ?? undefined} data-contact data-mode={mode} data-email={site.email}>
+  {full && <input type="hidden" name="Plan" data-topic />}
+  <div class="field">
+    <label for={id('name')} class:list={[!full && 'sr']}>Your name</label>
+    <input id={id('name')} name="Name" autocomplete="name" required placeholder={full ? undefined : 'Your name'} data-missing="Please tell us your name." aria-describedby={id('name-error')} />
+    <p class="error" id={id('name-error')} hidden></p>
+  </div>
+  <div class="field">
+    <label for={id('email')} class:list={[!full && 'sr']}>Work email</label>
+    <input id={id('email')} name="Email" type="email" autocomplete="email" required placeholder={full ? 'name@company.com' : 'Work email'} data-missing="We need an email to reply to." aria-describedby={id('email-error')} />
+    <p class="error" id={id('email-error')} hidden></p>
+  </div>
+  <div class="field">
+    <label for={id('company')} class:list={[!full && 'sr']}>Company <span class="opt">(optional)</span></label>
+    <input id={id('company')} name="Company" autocomplete="organization" placeholder={full ? undefined : 'Company (optional)'} />
+  </div>
+  {full && <>
+    <div class="field">
+      <label for={id('role')}>Your role <span class="opt">(optional)</span></label>
+      <input id={id('role')} name="Role" autocomplete="organization-title" />
+    </div>
+    <div class="field wide pickone">
+      <label for={id('service')}>Where would you like to start?</label>
+      <select id={id('service')} name="Service">
+        <option value="">Not sure yet</option>
+        {groups.map((g) => <optgroup label={g.title}>{g.services.map((s) => <option>{s.name}</option>)}</optgroup>)}
+      </select>
+      <Icon name="down" />
+    </div>
+    <div class="field wide">
+      <label for={id('message')}>What should we know? <span class="opt">(optional)</span></label>
+      <textarea id={id('message')} name="Message" rows="3" placeholder="What you sell, and what you want more of."></textarea>
+    </div>
+  </>}
+  {/* Turned on by the script. Without it, only a real endpoint can accept the form. */}
+  <button class="btn btn--primary wide" type="submit" disabled={mode !== 'send'}>{cta} <Icon name="arrow" /></button>
+  <p class="status wide" data-status role="status">
+    {mode === 'off' && <>This form is not connected yet, so nothing will be sent. <Ph what="contact email" /></>}
+    {mode === 'mail' && 'This opens your email app with your message filled in.'}
+  </p>
+  {full && <p class="small wide">We use these details only to reply to you. See our <a href="/privacy">privacy page</a>.</p>}
+</form>
+
+<script>
+  import '../scripts/forms';
+</script>
+
+<style>
+  .form { display: grid; gap: 16px; }
+  .full { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .full .wide { grid-column: 1 / -1; }
+  label { display: block; margin-bottom: 6px; font: 500 .8125rem/1.6 var(--sans); color: var(--body); }
+  .opt { font-weight: 400; }
+  input, select, textarea {
+    display: block; width: 100%; height: 44px; padding: 0 15px; appearance: none;
+    background: #fff; border: 1px solid #8f92a0; border-radius: var(--r-table); color: var(--ink);
+    font: 400 .9375rem/1.5 var(--sans); transition: border-color var(--t) var(--ease);
+  }
+  textarea { height: 96px; padding-block: 11px; resize: vertical; }
+  select { padding-right: 40px; cursor: pointer; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  input:hover, select:hover, textarea:hover { border-color: var(--ink); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 1px; outline-color: var(--primary); border-radius: var(--r-table); }
+  [aria-invalid] { border-color: var(--coral-ink); }
+  .error { margin-top: 5px; font-size: .8125rem; line-height: 1.4; color: var(--coral-ink); }
+  .pickone { position: relative; }
+  .pickone :global(svg) { position: absolute; right: 15px; bottom: 14px; pointer-events: none; color: var(--muted); }
+  .btn[disabled] { opacity: .55; cursor: default; }
+  .full .btn { margin-top: 4px; }
+  .status { min-height: 1.5em; font-size: .8125rem; line-height: 1.5; text-align: center; color: var(--body); }
+  .status[data-kind='bad'] { color: var(--coral-ink); }
+  .status[data-kind='good'] { color: var(--mint-ink); }
+  .status :global(a), .small a { text-decoration: underline; text-underline-offset: 3px; }
+  .small { font-size: .75rem; line-height: 1.6; text-align: center; color: var(--body); }
+  @media (max-width: 1023px) {
+    /* Below 16px, iPhones zoom the page when a field is tapped */
+    input, select, textarea { font-size: 1rem; }
+  }
+  @media (max-width: 767px) { .full { grid-template-columns: 1fr; } }
+</style>
