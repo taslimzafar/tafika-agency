@@ -48,7 +48,8 @@ const visit = site.offices.some((o) => o.lines.length);
 
 <style>
   footer { --logo-accent: var(--saffron); background: var(--ink); color: #fff; }
-  .wrap { padding-block: 64px 40px; padding-inline: 24px; }
+  /* The space at the bottom keeps the floating button off the last links. */
+  .wrap { padding-block: 64px 104px; padding-inline: 24px; }
   .cols { display: grid; grid-template-columns: 1.9fr repeat(4, 1fr); gap: 32px; }
   .line { max-width: 34ch; margin-top: 22px; font-size: .9375rem; color: var(--on-dark); }
   .social { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 0 -10px; font-size: .875rem; }
@@ -76,6 +77,4 @@ const visit = site.offices.some((o) => o.lines.length);
     .offices { grid-template-columns: 1fr; }
     .wrap { padding-bottom: 88px; } /* keeps the last links clear of the floating button */
   }
-  /* Room for the floating button below the last links. */
-  @media (max-width: 767px) { .wrap { padding-bottom: 104px; } }
 </style>
