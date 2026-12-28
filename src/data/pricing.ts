@@ -51,7 +51,7 @@ export const compare: { row: string; values: (string | boolean | null)[] }[] = [
   { row: 'Work carries on each month', values: [null, true, true] },
   { row: 'Reports', values: ['At the end', 'Every month', 'Every month, per brand'] },
   { row: 'Ad spend', values: ['Paid by you', 'Paid by you', 'Paid by you'] },
-  { row: 'Minimum term', values: [null, '?', '?'] },
+  { row: 'Minimum term', values: [null, 'None: 30 days’ notice', 'None: 30 days’ notice'] },
 ];
 
 export const questions = [

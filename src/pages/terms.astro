@@ -1,37 +1,60 @@
 ---
-import Ph from '../components/Ph.astro';
+/** Ordinary terms for a small, new agency, written for the owner. DRAFT until they have read them; see TODO.md for the choices made. */
 import { site } from '../data/site';
 import Legal from '../layouts/Legal.astro';
+const where = site.offices[0];
 ---
 <Legal title="Terms" description="The terms for using the Tafika website, how prices and written plans work, and who owns the finished files once a job has been paid for."
-  intro="These terms cover this website. Paid work is covered by the written plan that you and we both agree to.">
+  intro="These terms cover this website and the work we do. If the written plan for your job says something different, the plan comes first.">
   <h2>Who we are</h2>
-  <p>This site belongs to {site.name}, <Ph what="registered business name, number and address" />.</p>
+  <p>This site belongs to {site.name}, a marketing agency based in {where.city}, {where.country}. “We” means {site.name}, and “you” means the person or business we work for. Write to us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
   <h2>Using this site</h2>
   <p>You may read, share and link to any page. Please do not copy the site’s text or artwork as your own, try to break it, or use the forms to send advertising.</p>
-
-  <h2>What you read here</h2>
   <p>We try to keep these pages correct, but they are general information and not advice for your case. Pictures marked “Sample data” show made-up numbers and are not results for any client.</p>
 
-  <h2>Prices and plans</h2>
-  <p>Nothing on this site is a binding offer. Work begins only when we have both agreed to a written plan that says what will be done, what it costs, when it is paid and how either of us can end it.</p>
+  <h2>How a job begins</h2>
+  <p>Nothing on this site is a binding offer. Work begins when you accept our plan in writing; an email is enough. The plan says what will be done, by when and what it costs. If you ask for something outside it, we tell you the extra cost before we start on it.</p>
+
+  <h2>Payment</h2>
   <ul>
-    <li>Payment terms: <Ph what="when invoices are due" /></li>
-    <li>Minimum term and notice: <Ph what="term and notice period" /></li>
-    <li>Taxes: <Ph what="whether prices include tax" /></li>
+    <li>One project: half before we start, and half when the work is ready, before the final files are handed over.</li>
+    <li>Monthly work: at the start of each month.</li>
+    <li>Invoices are due within 7 days. If one is late, we may pause the work until it is paid, and we tell you first.</li>
+    <li>Prices do not include tax. If any tax applies, the plan and the invoice show it separately.</li>
+    <li>Ad spend, and paid tools, fonts, photos or hosting bought for you, are not part of our price unless the plan says so. You pay for ads directly to the platform.</li>
   </ul>
 
-  <h2>Ownership of the work</h2>
-  <p>Final files belong to you once they have been paid for. Fonts, photos, music and software made by others keep their own licences, and we tell you about those before we use them. Accounts opened for you are in your name.</p>
+  <h2>What we need from you</h2>
+  <p>Please give us the information, access and answers the job needs, and only material you have the right to use. If these arrive late, the dates in the plan move by the same time. Please check facts, prices and claims in every draft, because nothing goes out until you approve it.</p>
+
+  <h2>Stopping</h2>
+  <ul>
+    <li>Monthly work has no minimum term. Either of us can end it with 30 days’ notice by email.</li>
+    <li>You can stop a project at any time. You pay for the work done until that day, and if you have already paid more than that, we return the difference.</li>
+    <li>When we stop, we hand over your accounts and all the work you have paid for.</li>
+  </ul>
+
+  <h2>Who owns the work</h2>
+  <p>Final files belong to you once they have been paid for. Until then they remain ours. Drafts and ideas you did not choose stay with us. Fonts, photos, music and software made by others keep their own licences, and we tell you about those before we use them. Accounts opened for you are in your name.</p>
+  <p>We ask before showing your work or your name as an example of what we do.</p>
+
+  <h2>Keeping things private</h2>
+  <p>We keep what you tell us about your business to ourselves, and use it only for your job. Please do the same with our prices and plans. How we handle personal data is on the <a href="/privacy">privacy page</a>.</p>
+
+  <h2>Results</h2>
+  <p>We do the work with care, but we cannot promise a certain place in search results, or a number of visitors, enquiries or sales. Those depend on search engines, ad platforms, your market and your buyers. Platforms can also change their rules, or refuse an advert or an account, and we do not control that.</p>
+
+  <h2>If something goes wrong</h2>
+  <p>Tell us, and we will first try to put it right. If we have to pay for a loss that we caused, the most we pay is what you paid us for that job in the three months before it happened. We do not cover indirect losses, such as lost profit. Nothing here limits a responsibility that the law does not allow us to limit.</p>
+  <p>Neither of us is at fault for delays caused by events outside our control.</p>
 
   <h2>Links to other sites</h2>
   <p>If we link to another site, we do not control what it says or how it handles your data.</p>
 
-  <h2>Responsibility</h2>
-  <p><Ph what="limits of liability, to be written by a lawyer" /></p>
-
   <h2>Law</h2>
-  <p>These terms follow the laws of <Ph what="country or state" />, and disputes go to the courts of <Ph what="city" />.</p>
-  <p>Last updated: <Ph what="date of approval" />.</p>
+  <p>These terms follow the laws of India. If we cannot settle a disagreement by talking, it goes to the courts of Gautam Buddha Nagar, Uttar Pradesh.</p>
+
+  <h2>Changes</h2>
+  <p>We may update this page. A job that has already begun keeps the terms it began with, unless we both agree otherwise. Last updated: 28 December 2026.</p>
 </Legal>

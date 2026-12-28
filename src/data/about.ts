@@ -2,7 +2,7 @@
 export const about = {
   started: null as string | null,
   city: 'Greater Noida' as string | null,
-  team: null as string | null,
+  team: '4 people' as string | null,
   /** Real people only, with their agreement. */
   people: [] as { name: string; role: string }[],
   story: [

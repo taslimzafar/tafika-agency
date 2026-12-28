@@ -7,7 +7,7 @@ type Maybe = string | null;
 export const site = {
   name: 'Tafika',
   /** What Tafika does, in one line. */
-  oneLine: null as Maybe,
+  oneLine: 'Tafika is one agency for search, creative and ads.' as Maybe,
   email: 'tafikatech@gmail.com' as Maybe,
   phone: '+91 87870 29209' as Maybe,
   whatsapp: '+91 87870 29209' as Maybe,

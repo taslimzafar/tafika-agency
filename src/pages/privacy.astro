@@ -7,10 +7,10 @@ import Legal from '../layouts/Legal.astro';
 <Legal title="Privacy" description="What the Tafika website collects, why, how long it is kept and how to ask about your own data. The site has no trackers and sets no cookies."
   intro="Short version: this site has no trackers and sets no cookies. We only get what you choose to send us.">
   <h2>Who is responsible</h2>
-  <p>{site.name}, <Ph what="registered business name and address" />. For anything about your data, write to {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Ph what="contact email" />}.</p>
+  <p>{site.name}, a marketing agency based in {site.offices[0].city}, {site.offices[0].country}. For anything about your data, write to {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Ph what="contact email" />}.</p>
 
   <h2>When you just visit</h2>
-  <p>This site does not use analytics, advertising pixels or cookies, and it does not load fonts or scripts from other companies. The company that hosts the site may keep basic technical records, such as your IP address and the page you asked for, to keep the service running and safe: <Ph what="hosting company, and how long it keeps records" />.</p>
+  <p>This site does not use analytics, advertising pixels or cookies, and it does not load fonts or scripts from other companies. The company that hosts the site may keep basic technical records, such as your IP address and the page you asked for, for a short time to keep the service running and safe.</p>
 
   <h2>When you write to us</h2>
   {site.formEndpoint
@@ -21,10 +21,10 @@ import Legal from '../layouts/Legal.astro';
   <p>We use your details to reply, to prepare a plan and a price, and to work with you if you go ahead. We do not sell them or add you to a mailing list because you asked a question.</p>
 
   <h2>How long we keep it</h2>
-  <p>If we do not end up working together, we delete your messages after <Ph what="period" />. If we do, we keep what the work, tax and accounting rules require.</p>
+  <p>If we do not end up working together, we delete your messages within 12 months. If we do, we keep what the work, tax and accounting rules require.</p>
 
   <h2>Who else sees it</h2>
-  <p>The companies whose tools we use to run our email and files, and only for that purpose: <Ph what="list of tools" />. We share data with authorities only where the law requires it.</p>
+  <p>Our email runs on Gmail, so Google stores the messages you send us. If you write to us on WhatsApp, WhatsApp handles that message under its own rules. We share data with authorities only where the law requires it.</p>
 
   <h2>What you can ask for</h2>
   <ul>
@@ -33,8 +33,8 @@ import Legal from '../layouts/Legal.astro';
     <li>That we delete it, unless the law says we must keep it</li>
     <li>That we stop contacting you</li>
   </ul>
-  <p>You may also have the right to complain to a data protection authority. Which one depends on where you live: <Ph what="authority for the business's country" />.</p>
+  <p>You may also have the right to complain to a data protection authority. Which one depends on where you live. In India it is the Data Protection Board of India.</p>
 
   <h2>Changes</h2>
-  <p>If this page changes, the date here changes too. Last updated: <Ph what="date of approval" />.</p>
+  <p>If this page changes, the date here changes too. Last updated: 28 December 2026.</p>
 </Legal>

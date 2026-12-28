@@ -2,7 +2,7 @@
 
 Fill these in `src/data/site.ts` unless another file is named. Until then the site shows a visible [PLACEHOLDER].
 
-- [ ] What Tafika does, in one line (`oneLine`)
+- [x] What Tafika does, in one line (`oneLine`): "one agency for search, creative and ads". Change it if you prefer other words
 - [x] Contact email (`email`): set, so the forms open the visitor's email app
 - [ ] Form address (`formEndpoint`), only if messages should arrive without the visitor's email app
 - [x] Phone and WhatsApp (`phone`, `whatsapp`): one number for both, written with +91
@@ -28,23 +28,27 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
       - reports include what went badly
 - [ ] The comparison in "Why Tafika" (`src/data/home.ts`)
 - [ ] The three plans, the comparison table and the questions (`src/data/pricing.ts`)
-      - minimum term is a [PLACEHOLDER]; "Recommended" stays until "Most popular" is true
+      - no minimum term, 30 days' notice; "Recommended" stays until "Most popular" is true
       - says that clients pay for ads directly, from an account in their own name
 - [ ] The three steps in the contact dialog (`src/components/TalkDialog.astro`): they promise a look at the
       client's search, website and ads before the price
 - [ ] The service texts (`src/data/services.ts`). Numbers in the pictures are made up and labelled "Sample data"
 - [ ] The 14 service pages: what is included, what the client gives, what they get, and three questions each
       (`details` in `src/data/services.ts`). Remove anything you do not do
-- [ ] About page (`src/data/about.ts`): the story and the four beliefs are drafts. Year, team size and
+- [ ] About page (`src/data/about.ts`): the story and the four beliefs are drafts. Year and
       people are [PLACEHOLDER]. The story says research, creative and ads people work side by side: true for you?
 - [ ] "How we work" page (`src/data/work.ts`): six steps, and a promise that the client can stop at any of them
 - [ ] Work to show: `cases` in the same file is empty, and the page says so. When it has real work, the hero
       button can say "See our work" again (`Hero.astro`, `Header.astro`)
 - [ ] Contact page (`src/pages/contact.astro`): the four steps
-- [ ] Privacy and Terms (`src/pages/privacy.astro`, `terms.astro`): drafts, marked as such and kept out of
-      search. A lawyer should check them. Fill in the legal name, hosting company, how long data is kept,
-      payment terms, governing law. Then remove the draft note and `noindex` in `src/layouts/Legal.astro`
-
+- [ ] Privacy and Terms (`src/pages/privacy.astro`, `terms.astro`): written as ordinary terms for a new agency, still
+      marked as drafts and kept out of search. Say yes or change these choices:
+      - project: half before the start, half before the final files; monthly: at the start of the month; 7 days to pay
+      - no minimum term, 30 days' notice; a stopped project is paid up to that day and the rest is returned
+      - most we pay if we cause a loss: three months of that job's fees
+      - law of India, courts of Gautam Buddha Nagar; messages from people who do not become clients go within 12 months
+      Add the registered name and address once the business is registered, and the hosting company once it is chosen.
+      A lawyer should read both. Then remove the draft note and `noindex` in `src/layouts/Legal.astro`
 - [ ] Titles and descriptions for search results: in each page file, and `title` / `description` for the services
       in `src/data/services.ts`
 - [ ] Link preview picture (`public/preview.jpg`), made from `art/preview-card.astro`. Make it and the icons again if
