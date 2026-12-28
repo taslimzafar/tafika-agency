@@ -42,7 +42,7 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
       button can say "See our work" again (`Hero.astro`, `Header.astro`)
 - [ ] Contact page (`src/pages/contact.astro`): the four steps
 - [ ] Privacy and Terms (`src/pages/privacy.astro`, `terms.astro`): written as ordinary terms for a new agency, still
-      marked as drafts and kept out of search. Say yes or change these choices:
+      marked as drafts and kept out of search. The owner agreed to these choices on 28 December 2026:
       - project: half before the start, half before the final files; monthly: at the start of the month; 7 days to pay
       - no minimum term, 30 days' notice; a stopped project is paid up to that day and the rest is returned
       - most we pay if we cause a loss: three months of that job's fees
