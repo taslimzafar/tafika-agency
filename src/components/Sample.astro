@@ -1,0 +1,30 @@
+---
+/** A sample scene in its white frame: one for each service, by its slug, and three for the steps on /work. Pictures only: the words around it say the same. */
+import Ads from './make/Ads.astro';
+import Creators from './make/Creators.astro';
+import Film from './make/Film.astro';
+import Identity from './make/Identity.astro';
+import Mail from './run/Mail.astro';
+import Paid from './run/Paid.astro';
+import Report from './run/Report.astro';
+import Shop from './run/Shop.astro';
+import Site from './run/Site.astro';
+import Social from './run/Social.astro';
+import Answer from './see/Answer.astro';
+import Compare from './see/Compare.astro';
+import Results from './see/Results.astro';
+import Words from './see/Words.astro';
+import Draft from './work/Draft.astro';
+import Listen from './work/Listen.astro';
+import Plan from './work/Plan.astro';
+const scenes: Record<string, any> = {
+  'seo': Results, 'ai-search-visibility': Answer, 'competitor-research': Compare, 'brand-research': Words,
+  'brand-identity': Identity, 'ad-creatives': Ads, 'video': Film, 'creator-campaigns': Creators,
+  'paid-ads': Paid, 'social-media': Social, 'websites': Site, 'e-commerce': Shop, 'email': Mail, 'reporting': Report,
+  'listen': Listen, 'plan': Plan, 'draft': Draft,
+};
+interface Props { slug: string }
+const Scene = scenes[Astro.props.slug];
+if (!Scene) throw new Error(`Draw a scene for "${Astro.props.slug}" and add it in src/components/Sample.astro`);
+---
+<div class="frame on-white" aria-hidden="true"><Scene /><span class="sample">[Sample]</span></div>

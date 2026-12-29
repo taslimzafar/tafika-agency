@@ -1,8 +1,8 @@
 ---
 /** Six steps on one line. Choosing a step moves the dot; choosing a business changes the example. */
-import Icon from '../Icon.astro';
+import Icon from './Icon.astro';
 import Sign from './Sign.astro';
-import { examples, steps } from '../../data/work';
+import { examples, steps } from '../data/work';
 ---
 <section aria-labelledby="steps-title" data-steps>
   <div class="wrap">
@@ -46,7 +46,7 @@ import { examples, steps } from '../../data/work';
 </section>
 
 <script>
-  import '../../scripts/steps';
+  import '../scripts/steps';
 </script>
 
 <style>

@@ -1,57 +1,88 @@
 ---
-import ClosingCta from '../components/ClosingCta.astro';
 import Ph from '../components/Ph.astro';
-import TintHero from '../components/TintHero.astro';
 import { about } from '../data/about';
+import { organisation } from '../data/schema';
 import { allServices } from '../data/services';
-import Base from '../layouts/Old.astro';
+import Base from '../layouts/Base.astro';
+const pieces = [['What you learn', 'indigo'], ['What you say', 'lime'], ['Where you say it', 'coral']];
+const [size, ...unit] = (about.team ?? '').split(' ');
 ---
-<Base title="About us: one team for the whole job" description="Why Tafika keeps research, creative and ads in one team instead of three, and the four things you can hold us to when we work together.">
-  <TintHero tint="indigo" eyebrow="About Tafika" title="One team for the whole job." scene={6} view="446 0 744 514"
-    text="We research, make and run marketing under one roof, so that what you learn, what you say and where you say it belong together." />
-
-  <section class="narrow" aria-labelledby="story">
-    <p class="eyebrow">Why we work this way</p>
-    <h2 id="story">Marketing is often bought <span class="accent">in pieces.</span></h2>
-    {about.story.map((p) => <p class="text">{p}</p>)}
-    <dl>
-      <div><dt>Started</dt><dd>{about.started ?? <Ph what="year" />}</dd></div>
-      <div><dt>Based in</dt><dd>{about.city ?? <Ph what="city" />}</dd></div>
-      <div><dt>Team</dt><dd>{about.team ?? <Ph what="size" />}</dd></div>
-      <div><dt>Services</dt><dd>{allServices.length}</dd></div>
-    </dl>
+<Base tone="white" title="About us: one team for the whole job" description="Why Tafika keeps research, creative and ads in one team instead of three, and the four things you can hold us to when we work together." data={(abs) => [organisation(abs)]}>
+  <section class="open on-white">
+    <div class="wrap">
+      <h1 data-r="head" data-in="play">One team <span class="dim">for the whole job.</span></h1>
+      <p class="say" data-r="body" data-in="play">We research, make and run marketing under one roof, so that what you learn, what you say and where you say it belong together.</p>
+      <ul class="pieces">{pieces.map(([t, tone], i) => <li class={`on-${tone}`} style={`--n:${i}`}>{t}</li>)}</ul>
+    </div>
   </section>
 
-  <section class="hold" aria-labelledby="hold">
-    <div class="narrow">
-      <p class="eyebrow">What we believe</p>
-      <h2 id="hold">Four things <span class="accent">you can hold us to.</span></h2>
-      <ul>{about.beliefs.map((b) => <li style={`--c:var(--${b.tint}-ink)`}><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
+  <section class="story on-white wrap" aria-labelledby="story">
+    <h2 id="story" data-r="head">Marketing is often bought <span class="dim">in pieces.</span></h2>
+    <div>{about.story.map((p) => <p data-r="fade">{p}</p>)}</div>
+  </section>
+
+  <section class="facts on-indigo" aria-label="Facts">
+    <div class="wrap">
+      <dl>
+        <div><dt>Started</dt><dd data-r="head">{about.started ?? <Ph what="year" />}</dd></div>
+        <div><dt>{about.team ? unit.join(' ').replace(/^./, (x) => x.toUpperCase()) : 'Team'}</dt><dd data-r="head">{about.team ? size : <Ph what="size" />}</dd></div>
+        <div><dt>Services</dt><dd data-r="head">{allServices.length}</dd></div>
+        <div class="city"><dt>Based in</dt><dd data-r="head">{about.city ?? <Ph what="city" />}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="hold on-grey" aria-labelledby="hold">
+    <div class="wrap">
+      <h2 id="hold" data-r="head">Four things <span class="dim">you can hold us to.</span></h2>
+      <ul>{about.beliefs.map((b) => <li data-r="fade"><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
     </div>
   </section>
 
   {/* Shown once src/data/about.ts names real people. */}
   {about.people.length > 0 && (
-    <section class="narrow" aria-labelledby="people">
-      <p class="eyebrow">People</p>
-      <h2 id="people">Who you will <span class="accent">work with.</span></h2>
-      <ul class="people">{about.people.map((p) => <li><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+    <section class="people on-lime" aria-labelledby="people">
+      <div class="wrap">
+        <h2 id="people">Who you will work with</h2>
+        <ul>{about.people.map((p) => <li data-r="fade"><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+      </div>
     </section>
   )}
-  <ClosingCta />
 </Base>
+
 <style>
-  .narrow { max-width: 944px; margin-inline: auto; padding: 96px var(--pad); }
-  h2 { margin-top: 14px; font-size: clamp(1.875rem, 2.6vw, 2.25rem); }
-  .text { max-width: 44em; margin-top: 20px; font-size: 1.0625rem; line-height: 1.7; color: var(--body); text-wrap: pretty; }
-  dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
-  dl div { padding: 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-table); }
-  dt { font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
-  dd { margin: 10px 0 0; font: 500 1.75rem/1.2 var(--serif); }
-  .hold { background: var(--raised); border-block: 1px solid #ecebe6; }
-  .hold ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
-  .hold li { padding: 24px; background: var(--card); border: 1px solid var(--border); border-top: 2px solid var(--c); border-radius: var(--r-tile); }
-  h3 { font-size: 1.25rem; } .hold li p { margin-top: 8px; font-size: .9375rem; line-height: 1.6; color: var(--body); }
-  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
-  @media (max-width: 767px) { .narrow { padding-block: 64px; } dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } dl div { padding: 16px 14px; } .hold ul, .people { grid-template-columns: 1fr; gap: 16px; } }
+  .open { padding-top: calc(var(--header) + clamp(40px, 9vh, 112px)); overflow-x: clip; }
+  h1 { max-width: 7em; font-size: clamp(3.25rem, 11.8vw, 11.5rem); line-height: .88; letter-spacing: -.063em; }
+  .say { max-width: 27em; margin: clamp(32px, 5vh, 56px) 0 0 auto; font-size: 1.375rem; line-height: 1.875rem; letter-spacing: -.015em; text-wrap: pretty; }
+
+  /* ---------- Three pieces that fit: each has a round tab that sits in the next one ---------- */
+  .pieces { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(56px, 8vw, 112px); --tab: clamp(56px, 8vw, 116px); }
+  .pieces li { position: relative; z-index: calc(3 - var(--n)); display: flex; align-items: flex-end; min-height: clamp(260px, 30vw, 440px); padding: clamp(20px, 2.4vw, 36px); padding-left: clamp(20px, 2.4vw, 36px); font-size: clamp(2rem, 4.3vw, 4rem); line-height: .95; font-weight: 500; letter-spacing: -.06em; text-wrap: balance; }
+  .pieces li:first-child { border-radius: var(--r-panel) 0 0 var(--r-panel); } .pieces li:last-child { border-radius: 0 var(--r-panel) var(--r-panel) 0; }
+  .pieces li:not(:last-child)::after { content: ''; position: absolute; left: calc(100% - var(--tab) * .28); top: 32%; width: var(--tab); height: var(--tab); margin-top: calc(var(--tab) / -2); border-radius: 50%; background: inherit; }
+  :global(.motion) .pieces li { animation: meet 900ms var(--ease) .35s backwards; }
+  @keyframes meet { from { opacity: 0; transform: translate(calc((var(--n) - 1) * 90px), calc((1 - var(--n)) * 26px)) rotate(calc((var(--n) - 1) * 3deg)); } }
+
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; padding-block: var(--section) calc(var(--section) + var(--r-panel)); }
+  .story p { max-width: 31em; font-size: 1.25rem; line-height: 1.8125rem; text-wrap: pretty; } .story p + p { margin-top: 24px; }
+  @media (min-width: 1024px) { .story h2 { position: sticky; top: calc(var(--header) + 32px); align-self: start; } }
+
+  .facts, .hold, .people { position: relative; margin-top: calc(-1 * var(--r-panel)); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  .facts .wrap { padding-block: clamp(48px, 5vw, 80px) calc(clamp(48px, 6vw, 96px) + var(--r-panel)); }
+  dl { display: grid; grid-template-columns: 7fr 3fr 4fr; column-gap: 32px; } dl div { padding: 16px 0 clamp(24px, 3vw, 48px); border-top: 1px solid var(--rule); } .city { grid-column: 1 / -1; padding-bottom: 0; }
+  dt { font-size: 1.125rem; color: var(--quiet); } dd { margin: clamp(16px, 2.4vw, 40px) 0 0 -.04em; font-size: clamp(5rem, 18.5vw, 17rem); line-height: .8; font-weight: 500; letter-spacing: -.075em; } .city dd { margin-top: clamp(20px, 3vw, 48px); font-size: clamp(3.4rem, 14.8vw, 14.5rem); line-height: .86; white-space: nowrap; }
+
+  .hold .wrap, .people .wrap { padding-block: var(--section) calc(var(--section) + var(--r-panel)); }
+  .hold ul { margin-top: clamp(48px, 6vw, 88px); } .hold li { display: grid; grid-template-columns: 7fr 5fr; gap: 10px 40px; align-items: baseline; padding: clamp(24px, 2.6vw, 38px) 0; border-top: 1px solid var(--rule); } .hold li:last-child { border-bottom: 1px solid var(--rule); }
+  .hold h3 { font-size: clamp(2rem, 5vw, 4.5rem); line-height: .96; letter-spacing: -.06em; } .hold p { font-size: 1.25rem; line-height: 1.75rem; text-wrap: pretty; }
+  .people h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.035em; } .people ul { margin-top: clamp(28px, 3vw, 44px); } .people li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 32px; padding: clamp(14px, 1.6vw, 24px) 0; border-top: 1px solid var(--rule); } .people li:last-child { border-bottom: 1px solid var(--rule); }
+  .people h3 { margin-left: -.04em; font-size: clamp(3rem, 10vw, 9.5rem); line-height: .92; letter-spacing: -.068em; } .people li p { font-size: 1.25rem; }
+
+  @media (max-width: 767px) {
+    .say { font-size: 1.125rem; line-height: 1.6875rem; } .story, .hold li { grid-template-columns: 1fr; } .story p, .hold p { font-size: 1.125rem; line-height: 1.75rem; }
+    .pieces { grid-template-columns: 1fr; --tab: 72px; } .pieces li { min-height: 148px; font-size: 2.375rem; } .pieces li:first-child { border-radius: var(--r-panel) var(--r-panel) 0 0; } .pieces li:last-child { border-radius: 0 0 var(--r-panel) var(--r-panel); }
+    .pieces li:not(:last-child)::after { left: auto; right: 15%; top: calc(100% - var(--tab) * .28); margin: 0; }
+    dl { grid-template-columns: 1fr 1fr; } dl div:first-child { grid-column: 1 / -1; } dd { font-size: 27vw; } dl div:first-child dd { font-size: 39vw; } .city dd { font-size: 14.6vw; }
+    .people li { grid-template-columns: 1fr; } .people h3 { font-size: 14vw; } .people li p { font-size: 1.125rem; }
+  }
 </style>

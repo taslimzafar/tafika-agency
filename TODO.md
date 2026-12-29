@@ -20,9 +20,9 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 - [ ] Services: the draft list of 14 is in use (`src/data/services.ts`)
 - [ ] Solutions: four roles and four industries are suggestions (`src/data/solutions.ts`)
 - [ ] Logo: option 1 "Reach" is in use; compare at `/logo-options`, then delete that page
-- [ ] Hero headline and the six picture notes
-- [ ] Channel names in the moving strip: remove any you do not work with (`src/data/home.ts`)
-- [ ] The promises in "How we work": keep only what you will really do (`src/data/home.ts`)
+- [ ] Hero headline
+- [ ] Channel names under the opening: remove any you do not work with (`src/data/home.ts`)
+- [ ] The promises on the site: keep only what you will really do (`src/data/work.ts`, `src/data/pricing.ts`)
       - no work starts without the client's yes; plan and price come first
       - ad accounts, files and website stay in the client's name
       - the client approves work before it goes out
@@ -33,11 +33,10 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
       - says that clients pay for ads directly, from an account in their own name
 - [ ] The three steps in the contact dialog (`src/components/TalkDialog.astro`): they promise a look at the
       client's search, website and ads before the price
-- [ ] The service texts (`src/data/services.ts`). Numbers in the pictures are made up and labelled "Sample data"
+- [ ] The service texts (`src/data/services.ts`). Numbers in the pictures are made up and labelled "[Sample]"
 - [ ] The 14 service pages: what is included, what the client gives, what they get, and three questions each
       (`details` in `src/data/services.ts`). Remove anything you do not do
-- [ ] About page (`src/data/about.ts`): the story and the four beliefs are drafts. The team section is
-      hidden until `people` in that file has names and roles. The story says research, creative and ads people work side by side: true for you?
+- [ ] About page (`src/data/about.ts`): the story and the four beliefs are drafts. The story says research, creative and ads people work side by side: true for you?
 - [ ] "How we work" page (`src/data/work.ts`): six steps, and a promise that the client can stop at any of them
 - [ ] Work to show: `cases` in the same file is empty, and the page says so. When it has real work, the hero
       button can say "See our work" again (`Hero.astro`, `Header.astro`)
@@ -59,12 +58,9 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 
 - [x] 1. Two looks to choose from. Look B (bold) was chosen on 29 December 2026.
 - [x] 2. The new system, the shared parts and the complete home page
-- [ ] 3. All other pages. Until then they keep the old design (`src/layouts/Old.astro`).
-- [ ] 4. Checks, and removal of what is left of the old design: `src/layouts/Old.astro`, `src/styles/` except `ui.css`, the
-      parts in `src/components/` that no page uses, the old fonts, `options` in `src/data/home.ts`, `/hero-geist` and
-      `/logo-options`. The link preview picture (`preview.jpg`) must be drawn again, it still shows the old design.
-
-The trial pages `/look-a` and `/look-b` are already gone (kept in commit 8892082).
+- [x] 3. All other pages: services, the 14 service pages, solutions, how we work, about, contact, pricing, 404, privacy, terms
+- [x] 4. The old design is gone (parts, styles, fonts, comparison pages; all still in the git history). New link preview
+      picture and icons. Security headers. Checks on every page.
 
 New or changed words that need your yes:
 
@@ -81,20 +77,28 @@ New or changed words that need your yes:
 - [ ] How we work: "What this looks like for" above the switch Shop / Clinic / Restaurant / Services
 - [ ] Phones: "Talk to us" sits in the header after scrolling, in place of the floating button
 
+- [ ] Service pages: "You give" (was "What we need from you"), "You get" and "Next service". The list "More in ..." is gone
+- [ ] How we work: "You can stop at any of them." under the headline
+- [ ] About: three pieces with "What you learn", "What you say", "Where you say it", and the four co-founders by name
+      (`people` in `src/data/about.ts`). Tell us if someone's role should say more than "Co-founder"
+- [ ] Contact: "We are based in Greater Noida, India." and, in step four, "In writing: what we would do, ..."
+- [ ] Page not found: "The page you asked for" in the search box, and "Start again from the front" beside Home
+- [ ] Terms, under "Using this site": pictures are now marked "Sample" or "Example", so that sentence names those words
+
 Made-up examples inside the pictures. All carry "[Sample]" and speak about "Your shop", "Shop A", "Shop B", "Shop C":
 
-- [ ] Opening picture (`src/components/ui/Stage.astro`): the old website, "Happy Monday" post, "Your post is boosted / Shown to
+- [ ] Opening picture (`src/components/Stage.astro`): the old website, "Happy Monday" post, "Your post is boosted / Shown to
       Everyone / Goal Not set", "Hi, are you open today?", the search result "Shoe repair, ready the same day", the page
       "Worn out is not the end." and the chat about a heel
-- [ ] SEO (`src/components/ui/see/Results.astro`): three search results and "What we check"
+- [ ] SEO (`src/components/see/Results.astro`): three search results and "What we check"
 - [ ] AI search visibility (`Answer.astro`): "Which shoe repair shop is open on Sunday?", "You are not named."
 - [ ] Competitor research (`Compare.astro`): "What each shop tells a buyer", "An opening."
 - [ ] Brand research (`Words.astro`): "How buyers describe you", with the made-up figures the site already used
-- [ ] Brand identity (`src/components/ui/make/Identity.astro`): a boot mark, colours "Sole, Thread, Heel, Polish", a repair ticket
+- [ ] Brand identity (`src/components/make/Identity.astro`): a boot mark, colours "Sole, Thread, Heel, Polish", a repair ticket
 - [ ] Ad creatives (`Ads.astro`): "In by noon. Home by six." in four routes and four sizes
 - [ ] Video (`Film.astro`): "In by noon?", four shots in fifteen seconds
 - [ ] Creator campaigns (`Creators.astro`): "Creator A" to "Creator D" with a made-up share of nearby followers
-- [ ] Paid ads (`src/components/ui/run/Paid.astro`): "This month's split" 45 / 35 / 20 and three changes with their reasons
+- [ ] Paid ads (`src/components/run/Paid.astro`): "This month's split" 45 / 35 / 20 and three changes with their reasons
 - [ ] Social media (`Social.astro`): a calendar of three weeks, "Two posts need your yes by Friday"
 - [ ] Websites (`Site.astro`): "Drop them in. We take it from there."
 - [ ] E-commerce (`Shop.astro`): "Leather care kit" and a listing check
@@ -102,6 +106,8 @@ Made-up examples inside the pictures. All carry "[Sample]" and speak about "Your
 - [ ] Reporting (`Report.astro`): "More people asked for a repair. The video did not help." The line has no numbers on purpose.
 - [ ] How we work (`examples` in `src/data/work.ts`): 24 lines, six for each of a shoe repair shop, a dental clinic, a family
       restaurant and a plumbing firm. The block carries "[Example, not a client]".
+- [ ] How we work page (`src/components/work/`): the note of a first call, a plan on one page, and a draft with the owner's
+      corrections. No price is shown; it says "Written here, before any work"
 
 Real photos that would help (the design is complete without them):
 
@@ -110,6 +116,17 @@ Real photos that would help (the design is complete without them):
 - [ ] Hands at work on a layout or a camera, 1600 x 2000, for Make
 - [ ] The first client's product or shop, with written permission, 2400 x 1600
 - [ ] The street or building in Greater Noida, 1600 x 1200, for Contact
+
+# Security
+
+- [x] A policy in `_headers`, written new by every build (`astro.config.mjs`): the browser runs only this site's own scripts
+- [x] Always https, no showing the site inside another site, no camera, microphone, location or payment access
+- [x] Forms: length limits, plain text only, and no message is called sent unless it was
+- [x] No trackers, cookies, outside scripts, keys or passwords in the code
+- [ ] `npm audit` lists weak spots in `svgo`, a tool that Astro brings along for building. It never reaches a visitor and only
+      reads our own files. The offered "fix" is an older Astro, so wait for the next Astro and run `npm update astro`
+- [ ] If messages should arrive by a form service one day, choose one with spam protection and put its address in `formEndpoint`
+- [ ] Two-step sign-in for the email, GitHub and Cloudflare accounts
 
 # Before going live
 

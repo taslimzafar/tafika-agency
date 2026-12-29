@@ -17,9 +17,10 @@ The site opens at http://localhost:4331.
 
 - `src/data/`: all facts and most of the wording. Contact details and the domain are in `site.ts`
 - `src/pages/`: one file per page
-- `src/components/`, `src/styles/`: the parts and the look
-- `src/scripts/motion.ts`: reveals and smooth wheel scrolling. `SMOOTH_WHEEL = false` turns the second off. The timings are in `src/styles/tokens.css`
-- `public/_headers`: caching and safety settings for the host
+- `src/components/`: the parts. The sample pictures are in `see/`, `make/`, `run/` and `work/`
+- `src/styles/ui.css`: the design system: colours, type, spacing, buttons, forms and motion
+- `src/scripts/motion.ts`: reveals and smooth wheel scrolling. `SMOOTH_WHEEL = false` turns the second off.
+- `public/_headers`: caching and safety settings for the host. Each build adds a policy that lets only this site's own scripts run (`astro.config.mjs`)
 - `TODO.md`: what is still open
 
 ## Put it online

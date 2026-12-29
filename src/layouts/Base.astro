@@ -1,15 +1,22 @@
 ---
-/** `title` is the page's own part; the name is added here. `data` is schema.org data that needs full addresses. */
+/**
+ * `title` is the page's own part; the name is added here. `data` is schema.org data that needs full addresses.
+ * `tone` is the colour the page opens with, for the header above it. `foot="short"` leaves out the closing line and form.
+ */
 import '../styles/ui.css';
 import sans from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
 import HeadScript from '../components/HeadScript.astro';
-import Footer from '../components/ui/Footer.astro';
-import Header from '../components/ui/Header.astro';
-import TalkDialog from '../components/ui/TalkDialog.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import TalkDialog from '../components/TalkDialog.astro';
 import { site } from '../data/site';
 
-interface Props { title: string; description: string; noindex?: boolean; data?: (abs: (path: string) => string) => object[] }
-const { title, description, noindex = false, data } = Astro.props;
+interface Props {
+  title: string; description: string; noindex?: boolean; data?: (abs: (path: string) => string) => object[];
+  tone?: 'indigo' | 'ink' | 'lime' | 'coral' | 'white' | 'grey'; foot?: 'full' | 'short';
+}
+const { title, description, noindex = false, data, tone = 'indigo', foot = 'full' } = Astro.props;
+const colours = { indigo: '#5048e5', ink: '#0b0c12', lime: '#b2fb3c', coral: '#ff6b4a', white: '#ffffff', grey: '#f3f3f1' };
 const full = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const abs = (path: string) => new URL(path, Astro.site).href;
 const live = Boolean(Astro.site) && !noindex;
@@ -25,7 +32,7 @@ const graph = live && data ? JSON.stringify({ '@context': 'https://schema.org', 
     <meta name="description" content={description} />
     {/* Without a domain this is a trial copy: search engines should wait for the real address. */}
     {!live && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#5048e5" />
+    <meta name="theme-color" content={colours[tone]} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={full} />
@@ -49,9 +56,9 @@ const graph = live && data ? JSON.stringify({ '@context': 'https://schema.org', 
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header />
+    <Header tone={tone} />
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer />
+    <Footer short={foot === 'short'} />
     <TalkDialog />
     <script>
       import '../scripts/motion';

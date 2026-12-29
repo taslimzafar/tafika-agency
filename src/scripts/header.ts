@@ -65,7 +65,7 @@ scrim.addEventListener('click', () => show(null));
 /* ---------- Mobile sheet ---------- */
 const burger = header.querySelector<HTMLButtonElement>('[data-burger]')!;
 const sheet = document.querySelector<HTMLElement>('[data-sheet]')!;
-const behind = document.querySelectorAll<HTMLElement>('main, footer, [data-pill]');
+const behind = document.querySelectorAll<HTMLElement>('main, footer');
 
 function toggleSheet(on: boolean) {
   sheet.toggleAttribute('data-open', on);

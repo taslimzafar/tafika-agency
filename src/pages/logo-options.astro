@@ -1,39 +1,30 @@
 ---
-/** Review page for stage 1. Delete once the owner has chosen a logo. */
+/** Review page, never published (see `pack` in package.json). Delete once the owner has chosen a logo. */
 import Logo from '../components/Logo.astro';
-import Base from '../layouts/Old.astro';
+import Base from '../layouts/Base.astro';
 const options = [
   { id: 'reach', n: 1, name: 'Reach', text: 'The f leans over and gives the i its dot. One letter helping the next.' },
-  { id: 'petal', n: 2, name: 'Petal', text: 'The k opens into two quarter circles, like the cut paper in the hero pictures.' },
+  { id: 'petal', n: 2, name: 'Petal', text: 'The k opens into two quarter circles.' },
   { id: 'bridge', n: 3, name: 'Bridge', text: 'One bar runs from the t, across the a, into the f. Separate parts, joined.' },
 ] as const;
 ---
-<Base title="Logo options" description="Three tafika wordmark options for review." noindex>
-  <section class="wrap page">
+<Base tone="white" foot="short" title="Logo options" description="Three tafika wordmark options for review." noindex>
+  <div class="on-white"><section class="wrap">
     <h1>Pick a logo</h1>
-    <p class="lead">Option 1 is on the site for now. Each row shows the logo large, at header size, and on dark.</p>
+    <p>Option 1 is on the site for now. Each row shows the logo large, and small on a dark and a bright surface.</p>
     {options.map((o) => (
       <article>
-        <div class="big"><Logo option={o.id} height={120} /></div>
-        <div class="side">
-          <div class="cell"><Logo option={o.id} height={34} /></div>
-          <div class="cell dark"><Logo option={o.id} height={34} /></div>
-        </div>
+        <div class="on-grey"><Logo option={o.id} height={140} /></div>
+        <div class="on-ink"><Logo option={o.id} height={34} /></div>
+        <div class="on-lime"><Logo option={o.id} height={34} /></div>
         <h2>{o.n}. {o.name}</h2><p>{o.text}</p>
       </article>
     ))}
-    <h2 class="fav">Favicon</h2>
-    <p class="icons"><img src="/favicon.svg" width="96" height="96" alt="Favicon, large" /><img src="/favicon.svg" width="32" height="32" alt="Favicon, 32 pixels" /><img src="/favicon.svg" width="16" height="16" alt="Favicon, 16 pixels" /></p>
-  </section>
+  </section></div>
 </Base>
 <style>
-  .page { padding-block: calc(var(--header) + 64px) 96px; } .lead { margin-top: 16px; color: var(--body); }
-  article { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 48px; }
-  .big, .cell { display: grid; place-items: center; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-card); }
-  .big { padding: 56px 32px; } .big :global(svg) { height: auto; max-height: 120px; }
-  .side { display: grid; gap: 16px; } .cell { min-height: 96px; }
-  .dark { --logo-accent: var(--saffron); background: var(--ink); color: #fff; }
-  article h2, article p { grid-column: 1 / -1; } h2 { font-size: 1.75rem; } article p { margin-top: -10px; color: var(--body); }
-  .fav { margin-top: 64px; } .icons { display: flex; align-items: flex-end; gap: 24px; margin-top: 16px; }
-  @media (max-width: 767px) { article { grid-template-columns: 1fr; } }
+  section { padding-block: calc(var(--header) + 56px) calc(var(--section) + var(--r-panel)); } h1 + p { margin-top: 24px; }
+  article { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-top: 56px; } article div { --logo-accent: var(--indigo); display: grid; place-items: center; min-height: 260px; padding: 24px; border-radius: var(--r-panel); } article .on-ink { --logo-accent: var(--lime); }
+  h2 { font-size: 2rem; } article p { grid-column: 2 / -1; }
+  @media (max-width: 767px) { article { grid-template-columns: 1fr; } article p { grid-column: auto; } article div { min-height: 160px; } }
 </style>

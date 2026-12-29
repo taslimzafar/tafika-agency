@@ -1,29 +1,25 @@
 ---
 /** Source of public/preview.jpg. Copy to src/pages, open at 1200x630, take a picture, remove it again. */
-import '../styles/tokens.css';
-import '../styles/base.css';
-import ArtDefs from '../components/ArtDefs.astro';
+import '../styles/ui.css';
 import Logo from '../components/Logo.astro';
-import Scene from '../components/Scene.astro';
 ---
 <!doctype html>
 <html lang="en">
   <head><meta charset="utf-8" /><title>Preview card</title><meta name="robots" content="noindex" /></head>
   <body>
-    <ArtDefs />
-    <div class="card">
-      <Logo height={46} />
-      <p>One agency for <span>search, creative and ads</span></p>
-      <div class="art"><Scene n={1} view="430 0 900 514" /></div>
+    <div class="card on-indigo">
+      <Logo height={56} />
+      <p>One agency for search, creative and ads</p>
+      <svg class="see" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="12.500" /><path d="m38 38 11 11" /></svg>
+      <svg class="make" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 45c6-26 28 2 34-26" /><path d="M10 40h10v10H10zM44 14h10v10H44z" fill="currentColor" stroke="none" /></svg>
+      <svg class="run" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 27v10h9l23 11V16L23 27z" /><path d="m25 40 4 11" /></svg>
     </div>
   </body>
 </html>
 <style>
-  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--paper) linear-gradient(#1013230d 1px, transparent 1px) 0 0/56px 56px; background-image: linear-gradient(#1013230d 1px, transparent 1px), linear-gradient(90deg, #1013230d 1px, transparent 1px); }
-  .card > :global(.logo) { position: absolute; left: 64px; top: 64px; }
-  p { position: absolute; left: 62px; bottom: 60px; width: 560px; font: 500 76px/1 var(--serif); letter-spacing: -.026em; color: var(--ink); }
-  p span { color: var(--primary); }
-  .art { position: absolute; right: -96px; bottom: 0; width: 740px; }
-  .art :global(svg) { height: auto; }
-  .art :global(.caret) { animation: none; }
+  .card { --logo-accent: var(--lime); position: relative; width: 1200px; height: 630px; overflow: hidden; }
+  .card > :global(.logo) { position: absolute; left: 60px; top: 60px; }
+  p { position: absolute; left: 52px; bottom: 58px; width: 860px; font-size: 124px; line-height: .9; font-weight: 500; letter-spacing: -.065em; }
+  .card > svg:not(:global(.logo)) { position: absolute; width: 168px; height: 168px; border-radius: 34px; }
+  .see { right: 60px; top: 60px; background: var(--white); color: var(--indigo); rotate: 7deg; } .make { right: 96px; top: 238px; background: var(--lime); color: var(--ink); rotate: -8deg; } .run { right: 52px; bottom: 50px; background: var(--coral); color: var(--ink); rotate: 5deg; }
 </style>

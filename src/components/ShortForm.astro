@@ -1,24 +1,24 @@
 ---
 /** Three questions. Works with src/scripts/forms.ts, which never claims to have sent anything it has not. */
-import Icon from '../Icon.astro';
-import Ph from '../Ph.astro';
-import { site } from '../../data/site';
+import Icon from './Icon.astro';
+import Ph from './Ph.astro';
+import { site } from '../data/site';
 const mode = site.formEndpoint ? 'send' : site.email ? 'mail' : 'off';
 ---
 <form class="form" aria-label="Contact" method="post" action={site.formEndpoint ?? undefined} data-contact data-mode={mode} data-email={site.email}>
   <div>
     <label for="short-name">Your name</label>
-    <input id="short-name" name="Name" autocomplete="name" required data-missing="Please tell us your name." aria-describedby="short-name-error" />
+    <input id="short-name" name="Name" maxlength="100" autocomplete="name" required data-missing="Please tell us your name." aria-describedby="short-name-error" />
     <p class="error" id="short-name-error" hidden></p>
   </div>
   <div>
     <label for="short-email">Work email</label>
-    <input id="short-email" name="Email" type="email" autocomplete="email" required data-missing="We need an email to reply to." aria-describedby="short-email-error" />
+    <input id="short-email" name="Email" type="email" maxlength="200" autocomplete="email" required data-missing="We need an email to reply to." aria-describedby="short-email-error" />
     <p class="error" id="short-email-error" hidden></p>
   </div>
   <div>
     <label for="short-message">What you sell, and what you want more of</label>
-    <input id="short-message" name="Message" />
+    <input id="short-message" name="Message" maxlength="1500" />
   </div>
   {/* Turned on by the script. Without it, only a real endpoint can accept the form. */}
   <button class="btn btn--white" type="submit" disabled={mode !== 'send'}>Ask for a call <Icon name="arrow" /></button>
@@ -29,5 +29,5 @@ const mode = site.formEndpoint ? 'send' : site.email ? 'mail' : 'off';
 </form>
 
 <script>
-  import '../../scripts/forms';
+  import '../scripts/forms';
 </script>

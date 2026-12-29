@@ -1,32 +1,13 @@
 ---
 /** One almost full-screen sheet for a group of services. Choosing a service changes the scene. */
-import Icon from '../Icon.astro';
-import Ads from './make/Ads.astro';
-import Creators from './make/Creators.astro';
-import Film from './make/Film.astro';
-import Identity from './make/Identity.astro';
-import Mail from './run/Mail.astro';
-import Paid from './run/Paid.astro';
-import Report from './run/Report.astro';
-import Shop from './run/Shop.astro';
-import Site from './run/Site.astro';
-import Social from './run/Social.astro';
-import Answer from './see/Answer.astro';
-import Compare from './see/Compare.astro';
-import Results from './see/Results.astro';
-import Words from './see/Words.astro';
-import { groups, serviceHref } from '../../data/services';
-const scenes: Record<string, any> = {
-  'seo': Results, 'ai-search-visibility': Answer, 'competitor-research': Compare, 'brand-research': Words,
-  'brand-identity': Identity, 'ad-creatives': Ads, 'video': Film, 'creator-campaigns': Creators,
-  'paid-ads': Paid, 'social-media': Social, 'websites': Site, 'e-commerce': Shop, 'email': Mail, 'reporting': Report,
-};
-const tones = { see: 'on-indigo', make: 'on-lime', run: 'on-coral' };
+import Icon from './Icon.astro';
+import Sample from './Sample.astro';
+import { groups, serviceHref } from '../data/services';
 interface Props { at: number }
 const { at } = Astro.props;
 const g = groups[at];
 ---
-<section class:list={['panel', g.id, tones[g.id]]} aria-labelledby={`verb-${g.id}`} data-panel>
+<section class:list={['panel', g.id, `on-${g.tone}`]} aria-labelledby={`verb-${g.id}`} data-panel>
   <div class="in">
     <div class="say">
       <h2 id={`verb-${g.id}`}>{g.verb}</h2>
@@ -39,21 +20,18 @@ const g = groups[at];
       </ul>
     </div>
     <div class="scenes">
-      {g.services.map((s, i) => {
-        const Scene = scenes[s.slug];
-        return (
-          <div class="view" id={`view-${s.slug}`} data-view={i} data-on={i === 0 ? '' : undefined}>
-            <div class="frame on-white" aria-hidden="true"><Scene /><span class="tag">[Sample]</span></div>
-            <p class="cap"><span>{s.line}</span><a href={serviceHref(s)}>About {s.name}</a></p>
-          </div>
-        );
-      })}
+      {g.services.map((s, i) => (
+        <div class="view" id={`view-${s.slug}`} data-view={i} data-on={i === 0 ? '' : undefined}>
+          <Sample slug={s.slug} />
+          <p class="cap"><span>{s.line}</span><a href={serviceHref(s)}>About {s.name}</a></p>
+        </div>
+      ))}
     </div>
   </div>
 </section>
 
 <script>
-  import '../../scripts/panel';
+  import '../scripts/panel';
 </script>
 
 <style>
@@ -85,20 +63,18 @@ const g = groups[at];
   .scenes { display: grid; }
   .view { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; visibility: hidden; }
   .view[data-on] { visibility: visible; }
-  .frame { position: relative; flex: 1; container-type: inline-size; border-radius: var(--r-card); overflow: hidden; }
-  .view[data-on] .frame { z-index: 1; }
-  :global(.motion) .view[data-new] .frame { animation: open var(--long) var(--ease); }
+  .view :global(.frame) { flex: 1; }
+  .view[data-on] :global(.frame) { z-index: 1; }
+  :global(.motion .view[data-new] .frame) { animation: open var(--long) var(--ease); }
   :global(.motion) .view[data-new] .cap { animation: r-fade var(--slow) var(--ease); }
-  @keyframes open { from { clip-path: inset(100% 0 0 round var(--r-card)); } to { clip-path: inset(0 round var(--r-card)); } }
-  .tag { position: absolute; right: 18px; bottom: 14px; z-index: 2; padding: 0 4px; background: var(--white); border-radius: 4px; font: 400 .8125rem/1.25rem var(--mono); letter-spacing: 0; color: var(--quiet); }
   .cap { display: flex; justify-content: space-between; gap: 24px; margin-top: 18px; font-size: 1.0625rem; line-height: 1.5rem; }
   .cap a { flex: none; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; } .cap a:hover { text-decoration-color: transparent; }
 
   @media (min-width: 1024px) {
     /* The scene runs off the edge of the screen */
     .in { --out: calc(-1 * max(var(--pad), (100vw - var(--wrap)) / 2 + var(--pad))); }
-    .scenes { margin-left: var(--out); } .frame { border-top-left-radius: 0; border-bottom-left-radius: 0; } .cap { padding-left: calc(-1 * var(--out)); }
-    .make .scenes { margin: 0 var(--out) 0 0; } .make .frame { border-radius: var(--r-card) 0 0 var(--r-card); } .make .cap { padding: 0 calc(-1 * var(--out)) 0 0; }
+    .scenes { margin-left: var(--out); } .view :global(.frame) { border-top-left-radius: 0; border-bottom-left-radius: 0; } .cap { padding-left: calc(-1 * var(--out)); }
+    .make .scenes { margin: 0 var(--out) 0 0; } .make .view :global(.frame) { border-radius: var(--r-card) 0 0 var(--r-card); } .make .cap { padding: 0 calc(-1 * var(--out)) 0 0; }
     /* Held at the top while the next one slides over. A sheet that is taller than the screen is held by its lower edge (--stick, from panel.ts). */
     :global(.motion) .panel { position: sticky; top: var(--stick, 0px); }
   }
@@ -109,7 +85,7 @@ const g = groups[at];
     h2 { font-size: clamp(7.5rem, 38vw, 17rem); } .make h2 { font-size: clamp(7.2rem, 36vw, 17rem); }
     .line { font-size: 1.375rem; margin-top: 24px; }
     .scenes { order: 2; margin-top: 32px; scroll-margin: calc(var(--header) + 4px) 0 16px; } .pick { order: 3; align-self: stretch; margin-top: 32px; }
-    .frame { min-height: 480px; } .list a, .run .list a { padding-block: 13px; font-size: 1.375rem; }
+    .view :global(.frame) { min-height: 480px; } .list a, .run .list a { padding-block: 13px; font-size: 1.375rem; }
   }
   @media (max-width: 359px) { .make h2 { font-size: 6.75rem; } }
 </style>

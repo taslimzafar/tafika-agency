@@ -1,29 +1,42 @@
 ---
-/** Privacy and terms. Shown as drafts, and kept out of search, until the owner has had them checked. */
-import Base from './Old.astro';
+/** Privacy and terms: one narrow column, with a list of its parts that shows where you are. Shown as drafts, and kept out of search, until the owner has had them checked. */
+import Base from './Base.astro';
 interface Props { title: string; description: string; intro: string }
 const { title, description, intro } = Astro.props;
+const parts: { id: string; name: string }[] = [];
+// Every heading gets an id, so that a part can be linked to
+const html = (await Astro.slots.render('default')).replace(/<h2[^>]*>(.*?)<\/h2>/g, (_, name: string) => {
+  const id = name.toLowerCase().replace(/&[^;]+;|[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  parts.push({ id, name });
+  return `<h2 id="${id}">${name}</h2>`;
+});
 ---
-<Base title={title} description={description} noindex>
-  <article class="wrap">
-    <div class="draft" role="note"><b>Draft for review.</b> This text has not been checked by a lawyer and is not in force yet.</div>
-    <h1>{title}</h1>
-    <p class="intro">{intro}</p>
-    <div class="prose"><slot /></div>
-  </article>
+<Base tone="white" foot="short" title={title} description={description} noindex>
+  <div class="on-white"><article class="wrap" data-parts>
+    <header>
+      <h1 data-r="head" data-in="play">{title}</h1>
+      <div data-r="body" data-in="play">
+        <p class="draft on-coral" role="note"><b>Draft for review.</b> This text has not been checked by a lawyer and is not in force yet.</p>
+        <p class="intro">{intro}</p>
+      </div>
+    </header>
+    <nav aria-label="On this page"><ol>{parts.map((p) => <li><a href={`#${p.id}`} set:html={p.name} /></li>)}</ol></nav>
+    <div class="prose" set:html={html} />
+  </article></div>
 </Base>
-<style>
-  article { max-width: 832px; padding-top: calc(var(--header) + 56px); padding-bottom: 112px; }
-  .draft { padding: 14px 18px; background: var(--butter); color: var(--butter-ink); border-radius: var(--r-table); font-size: .9375rem; }
-  .draft b { font-weight: 600; }
-  h1 { margin-top: 36px; font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1.05; }
-  .intro { margin-top: 18px; font-size: 1.125rem; line-height: 1.6; color: var(--body); text-wrap: pretty; }
-  .prose { margin-top: 48px; }
-  .prose :global(h2) { margin: 40px 0 10px; font-size: 1.5rem; line-height: 1.25; }
-  .prose :global(p), .prose :global(li) { line-height: 1.7; color: var(--body); text-wrap: pretty; }
-  .prose :global(p + p), .prose :global(ul) { margin-top: 12px; }
-  .prose :global(ul) { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
-  .prose :global(li::marker) { color: var(--primary); }
-  .prose :global(a) { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 767px) { article { padding-top: calc(var(--header) + 28px); padding-bottom: 80px; } }
+
+<script>
+  import '../scripts/parts';
+</script>
+
+<style is:global>
+  [data-parts] { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(56px, 7vw, 104px) 48px; padding-top: calc(var(--header) + clamp(32px, 6vh, 72px)); padding-bottom: calc(var(--section) + var(--r-panel)); }
+  [data-parts] > header { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; row-gap: 32px; } [data-parts] h1 { margin-left: -.05em; font-size: clamp(4.5rem, 17vw, 15rem); line-height: .8; letter-spacing: -.07em; padding-bottom: .16em; }
+  [data-parts] header > div { grid-column: 2; max-width: 620px; } [data-parts] h1 { grid-column: 1 / -1; }
+  [data-parts] .draft { padding: 14px 20px; border-radius: var(--r-card); line-height: 1.5rem; } [data-parts] .draft b { font-weight: 500; } [data-parts] .intro { margin-top: 24px; font-size: clamp(1.5rem, 2.5vw, 2.125rem); line-height: 1.16; font-weight: 500; letter-spacing: -.04em; text-wrap: pretty; }
+  [data-parts] nav { position: sticky; top: calc(var(--header) + 24px); align-self: start; max-height: calc(100svh - var(--header) - 40px); overflow-y: auto; font-size: 1rem; line-height: 1.375rem; } [data-parts] nav a { display: block; position: relative; padding: 6px 0; color: var(--quiet); transition: color var(--fast) var(--ease-color), transform var(--base) var(--ease); }
+  [data-parts] nav a:focus-visible { outline-offset: -2px; } [data-parts] nav a:hover, [data-parts] nav [aria-current] { color: var(--fg); } [data-parts] nav [aria-current] { transform: translateX(20px); } [data-parts] nav [aria-current]::before { content: ''; position: absolute; left: -20px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--indigo); }
+  .prose { max-width: 620px; } .prose h2 { padding-top: 24px; font-size: clamp(1.625rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -.045em; border-top: 1px solid var(--rule); } .prose * + h2 { margin-top: 48px; }
+  .prose :is(p, ul) { margin-top: 16px; text-wrap: pretty; } .prose li { position: relative; padding-left: 24px; } .prose li + li { margin-top: 10px; } .prose li::before { content: ''; position: absolute; left: 2px; top: .68em; width: 7px; height: 7px; border-radius: 50%; background: var(--indigo); } .prose a { text-decoration: underline; text-underline-offset: 4px; } .prose a:hover { color: var(--indigo); }
+  @media (max-width: 899px) { [data-parts] { grid-template-columns: minmax(0, 1fr); } [data-parts] header > div { grid-column: 1; } [data-parts] nav { display: none; } }
 </style>

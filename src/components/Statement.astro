@@ -1,6 +1,6 @@
 ---
 /** Three sentences that light up word by word as they are scrolled past, and the places we can work. */
-import { channels, clients, statement } from '../../data/home';
+import { channels, clients, statement } from '../data/home';
 const words = (['was', 'now'] as const).flatMap((part) => statement[part].split(' ').map((w) => ({ w, part })));
 const real = clients.length > 0;
 ---
@@ -13,7 +13,7 @@ const real = clients.length > 0;
 </section>
 
 <script>
-  import '../../scripts/lit';
+  import '../scripts/lit';
 </script>
 
 <style>

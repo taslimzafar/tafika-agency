@@ -1,4 +1,4 @@
-/* The design system. Pages that still use the old frame load tokens.css and base.css instead; both go in stage 4. */
+/* The design system: colours, type, spacing, buttons, forms and motion. Every page uses only this file and its own styles. */
 @font-face {
   font-family: 'Mona Sans'; font-style: normal; font-weight: 200 900; font-display: swap;
   src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2');
@@ -140,7 +140,7 @@ h2 .dim, h1 .dim { color: var(--dim); }
 /* While a page is still arriving nothing may fade from the browser's own styles to ours (the menu would flash). */
 html:not([data-ready]) *, html:not([data-ready]) *::before, html:not([data-ready]) *::after { transition: none !important; }
 
-/* Reveals, once each: data-r = head | body | fade | pic | line. src/scripts/motion.ts adds data-in. */
+/* Reveals, once each: data-r = head | body | fade | pic | line. src/scripts/motion.ts adds data-in; the opening of a page has it from the start, so it never waits for a script. */
 .motion [data-r]:not([data-in]) { opacity: 0; }
 .motion [data-r][data-in='play'] { animation: r-fade var(--slow) var(--ease) backwards; animation-delay: var(--d, 0s); }
 .motion [data-r='head'][data-in='play'] { animation-name: r-head; animation-duration: var(--long); }
@@ -165,7 +165,11 @@ html:not([data-ready]) *, html:not([data-ready]) *::before, html:not([data-ready
 ::view-transition-old(top) { display: none; }
 ::view-transition-new(top) { animation: none; }
 
-/* ---------- Sample scenes: the pictures inside the service panels ---------- */
+/* ---------- Sample scenes: the pictures beside the services ---------- */
+.frame { position: relative; container-type: inline-size; border-radius: var(--r-card); overflow: hidden; }
+/* A newly chosen scene is uncovered from below */
+@keyframes open { from { clip-path: inset(100% 0 0 round var(--r-card)); } to { clip-path: inset(0 round var(--r-card)); } }
+.sample { position: absolute; right: 18px; bottom: 14px; z-index: 2; padding: 0 4px; background: var(--white); border-radius: 4px; font: 400 .8125rem/1.25rem var(--mono); letter-spacing: 0; color: #5f616b; }
 .scene { height: 100%; padding: clamp(16px, 3.6cqw, 32px); font-size: 1rem; line-height: 1.35; letter-spacing: -.01em; }
 :where(.scene) h4 { margin: 0; font-weight: 500; letter-spacing: -.03em; line-height: 1.12; }
 :where(.scene) b { font-weight: 500; }

@@ -1,65 +1,72 @@
 ---
-import ClosingCta from '../components/ClosingCta.astro';
 import Icon from '../components/Icon.astro';
-import MiniArt from '../components/MiniArt.astro';
-import Scene from '../components/Scene.astro';
-import TintHero from '../components/TintHero.astro';
+import Sample from '../components/Sample.astro';
 import { findService, serviceHref } from '../data/services';
 import { industries, roles } from '../data/solutions';
-import Base from '../layouts/Old.astro';
+import Base from '../layouts/Base.astro';
 const parts = [
   { id: 'by-role', title: 'By role', text: 'What you are asked to deliver.', items: roles },
   { id: 'by-industry', title: 'By industry', text: 'What tends to matter in your trade.', items: industries },
 ];
 ---
-<Base title="Solutions by role and industry" description="Founder, marketing lead, shop owner or content team; retail, food, education or health. See which three Tafika services we would start with for you.">
-  <TintHero tint="mint" eyebrow="Solutions" title="Start from your job, not our list." scene={3} view="462 0 850 514"
-    text="The same services, put in the order that suits the work you do and the people you sell to.">
-    <ul class="jump" aria-label="On this page">{parts.flatMap((p) => p.items).map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}</ul>
-  </TintHero>
-  {parts.map((p) => (
-    <section class="wrap part" aria-labelledby={p.id}>
-      <div class="phead"><h2 id={p.id}>{p.title}</h2><p>{p.text}</p></div>
-      {p.items.map((s) => (
-        <article id={s.id}>
-          <div class="pic">{s.art.startsWith('scene-') ? <Scene n={Number(s.art.slice(6)) as 1} view="330 0 780 514" fit="slice" /> : <MiniArt name={s.art} />}</div>
-          <div class="body">
-            <p class="eyebrow">{s.name}</p>
-            <h3>{s.head}</h3>
-            <p class="text">{s.text}</p>
-          </div>
-          <div class="start">
-            <p class="lab">Where we would start</p>
-            <ol>{s.start.map(findService).map((x) => <li><a href={serviceHref(x)}><span>{x.name}</span><Icon name="arrow" /></a></li>)}</ol>
-          </div>
-        </article>
-      ))}
-    </section>
-  ))}
-  <ClosingCta />
+<Base tone="lime" title="Solutions by role and industry" description="Founder, marketing lead, shop owner or content team; retail, food, education or health. See which three Tafika services we would start with for you.">
+  <section class="open on-lime">
+    <div class="wrap">
+      <h1 data-r="head" data-in="play">Start from your job, <span class="dim">not our list.</span></h1>
+      <p data-r="body" data-in="play">The same services, put in the order that suits the work you do and the people you sell to.</p>
+    </div>
+  </section>
+
+  <div class="sheet on-white" data-fit>
+    {parts.map((p, n) => (
+      <section class="wrap" aria-labelledby={p.id}>
+        <div class="kind"><h2 id={p.id}>{p.title}</h2><p>{p.text}</p></div>
+        {p.items.map((s, i) => {
+          const start = s.start.map(findService);
+          return (
+            <details name="fit" open={n + i === 0}>
+              <summary><h3>{s.name}</h3><span class="line">{s.line}</span><i class="plus"></i></summary>
+              {/* The id is inside, so that a link to it opens the row even without scripts */}
+              <div class:list={['panel', `on-${start[0].group.tone}`]} id={s.id}>
+                <div class="words">
+                  <p class="head">{s.head}</p>
+                  <p class="text">{s.text}</p>
+                  <p class="where">Where we would start</p>
+                  <ol>{start.map((x) => <li><a href={serviceHref(x)}>{x.name}<Icon name="arrow" size={22} /></a></li>)}</ol>
+                </div>
+                <Sample slug={start[0].slug} />
+              </div>
+            </details>
+          );
+        })}
+      </section>
+    ))}
+  </div>
 </Base>
+
+<script>
+  import '../scripts/fit';
+</script>
+
 <style>
-  .jump { display: flex; flex-wrap: wrap; gap: 8px; }
-  .jump a { display: block; padding: 7px 14px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--r-pill); font: 500 .875rem/1.4 var(--sans); transition: background-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color); }
-  .jump a:hover { background: var(--mint-ink); color: #fff; }
-  .part { padding-top: 88px; }
-  .phead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 28px; }
-  .phead p { color: var(--body); }
-  h2 { font-size: clamp(2rem, 2.8vw, 2.5rem); }
-  article { display: grid; grid-template-columns: 300px 1.5fr 1fr; gap: 40px; align-items: center; padding-block: 28px; border-top: 1px solid var(--border); }
-  article:target h3 { color: var(--primary); }
-  .pic { height: 210px; background: var(--sky); border-radius: var(--r-tile); overflow: hidden; }
-  .pic :global(svg) { width: 100%; height: 100%; }
-  h3 { margin: 8px 0 12px; font-size: 1.625rem; }
-  .text { max-width: 36em; font-size: .9375rem; line-height: 1.65; color: var(--body); text-wrap: pretty; }
-  .lab { font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
-  ol { counter-reset: n; margin-top: 8px; }
-  .start li { counter-increment: n; }
-  .start a { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--border); font: 500 .9375rem/1.4 var(--sans); }
-  .start li:last-child a { border: 0; }
-  .start a::before { content: counter(n); font: 400 .75rem/1 var(--mono); color: var(--muted); }
-  .start a span { flex: 1; } .start :global(svg) { flex: none; color: var(--muted); transition: transform var(--base) var(--ease); }
-  .start a:hover { color: var(--primary); } .start a:hover :global(svg) { transform: translateX(3px); color: var(--primary); }
-  @media (max-width: 1199px) { article { grid-template-columns: 240px 1fr; align-items: start; gap: 28px; } .start { grid-column: 2; } }
-  @media (max-width: 767px) { .part { padding-top: 64px; } article { grid-template-columns: minmax(0, 1fr); gap: 20px; } .start { grid-column: auto; } .pic { height: 215px; } }
+  .open { padding-top: calc(var(--header) + clamp(40px, 9vh, 112px)); padding-bottom: calc(clamp(56px, 8vw, 120px) + var(--r-panel)); }
+  h1 { max-width: 9em; font-size: clamp(3.25rem, 10.4vw, 10rem); line-height: .88; letter-spacing: -.06em; }
+  .open p { max-width: 25em; margin: clamp(32px, 5vh, 56px) 0 0 auto; font-size: 1.375rem; line-height: 1.875rem; letter-spacing: -.015em; text-wrap: pretty; }
+
+  .sheet { position: relative; margin-top: calc(-1 * var(--r-panel)); padding-block: clamp(72px, 8vw, 120px) calc(var(--section) + var(--r-panel)); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  section + section { margin-top: var(--section); }
+  .kind { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding-bottom: 20px; } h2 { font-size: 1.5rem; letter-spacing: -.035em; } .kind p { color: var(--quiet); }
+  details { border-top: 1px solid var(--rule); } details:last-child { border-bottom: 1px solid var(--rule); }
+  summary { display: grid; grid-template-columns: 8fr 4fr 44px; align-items: center; gap: 24px; padding: clamp(14px, 1.7vw, 24px) 0; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+  h3 { font-size: clamp(2.5rem, 7.4vw, 7rem); line-height: .96; letter-spacing: -.065em; transition: color var(--base) var(--ease-color), transform var(--slow) var(--ease); } .line { font-size: 1.25rem; line-height: 1.5rem; letter-spacing: -.02em; color: var(--quiet); text-wrap: balance; }
+  summary:hover h3 { transform: translateX(16px); } .js details:not([open]) h3 { color: var(--fg); }
+  .plus { position: relative; width: 44px; height: 44px; } .plus::before, .plus::after { content: ''; position: absolute; left: 8px; right: 8px; top: 21px; height: 2px; background: currentColor; transition: transform var(--slow) var(--ease); } .plus::after { transform: rotate(90deg); } details[open] .plus::after { transform: none; }
+  .panel { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 4vw, 64px); margin-bottom: clamp(20px, 2vw, 32px); padding: clamp(20px, 2.6vw, 40px); border-radius: var(--r-panel); scroll-margin-top: clamp(90px, 11vw, 170px); }
+  :global(.motion) .panel { animation: fall var(--long) var(--ease); } @keyframes fall { from { clip-path: inset(0 0 100% round var(--r-panel)); } to { clip-path: inset(0 round var(--r-panel)); } }
+  .panel :global(.frame) { min-height: clamp(500px, 40vw, 600px); }
+  .words { display: flex; flex-direction: column; } .head { max-width: 12em; font-size: clamp(1.875rem, 3.5vw, 3.125rem); line-height: 1; font-weight: 500; letter-spacing: -.055em; text-wrap: balance; } .text { max-width: 30em; margin: 20px 0 40px; text-wrap: pretty; }
+  .where { margin-top: auto; padding-bottom: 12px; color: var(--quiet); } ol a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--rule); font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.2; font-weight: 500; letter-spacing: -.04em; } ol :global(svg) { flex: none; transition: transform var(--base) var(--ease); } ol a:hover :global(svg) { transform: translateX(6px); } ol a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+
+  @media (max-width: 1023px) { .panel { grid-template-columns: 1fr; } summary { grid-template-columns: 1fr 44px; gap: 2px 16px; } .line { grid-area: 2 / 1; font-size: 1.125rem; } .plus { grid-area: 1 / 2 / 3 / 3; } }
+  @media (max-width: 639px) { .open p { font-size: 1.125rem; line-height: 1.6875rem; } .panel { margin-inline: calc(-1 * var(--pad) + var(--edge)); padding: 24px 16px 16px; } .words { padding-inline: 6px; } .panel :global(.frame) { display: grid; } h3 { font-size: 11.4vw; } }
 </style>

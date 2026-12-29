@@ -1,0 +1,20 @@
+---
+/** How we work, step 3: a plan on one page, with the three answers it can get. Everything in it is made up. */
+const rows = [['Week 1', 'Correct the hours on the map'], ['Week 2', 'Write a price page'], ['Week 3', 'Try one small search ad']];
+---
+<div class="scene p">
+  <div class="sheet">
+    <div class="top"><h4>Plan for Your shop</h4><small>One page</small></div>
+    <ol>{rows.map(([a, b]) => <li><small>{a}</small><b>{b}</b></li>)}</ol>
+    <dl><div><dt>Price</dt><dd>Written here, before any work</dd></div><div><dt>From you</dt><dd>Your prices and opening hours</dd></div></dl>
+  </div>
+  <div class="ans"><span class="yes">Say yes</span><span>Change it</span><span>Say no</span></div>
+</div>
+<style>
+  .p { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding-bottom: 50px; background: var(--grey); }
+  .sheet { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: clamp(18px, 4cqw, 32px); background: var(--white); border-radius: var(--r-card); }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; } h4 { font-size: clamp(1.625rem, 5.4cqw, 2.5rem); letter-spacing: -.05em; }
+  li { display: grid; grid-template-columns: 84px 1fr; align-items: baseline; gap: 8px; padding: clamp(9px, 2cqw, 15px) 0; border-top: 1px solid var(--rule); } li:last-child { border-bottom: 1px solid var(--rule); } li b { font-size: clamp(1.125rem, 3.4cqw, 1.5rem); line-height: 1.2; letter-spacing: -.03em; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } dt { font-size: .875rem; color: var(--quiet); } dd { font-weight: 500; text-wrap: balance; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; } .ans span { padding: 12px clamp(14px, 3.4cqw, 24px); border: 1.5px solid var(--ink); border-radius: var(--r-pill); font-weight: 500; line-height: 1.2; white-space: nowrap; } .ans .yes { background: var(--indigo); border-color: var(--indigo); color: var(--white); }
+</style>

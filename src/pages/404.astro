@@ -1,34 +1,31 @@
 ---
 import Icon from '../components/Icon.astro';
-import Scene from '../components/Scene.astro';
-import Base from '../layouts/Old.astro';
+import Base from '../layouts/Base.astro';
 const links = [
+  { label: 'Home', href: '/', text: 'Start again from the front' },
   { label: 'Services', href: '/services', text: 'All of them, on one page' },
   { label: 'Pricing', href: '/pricing', text: 'Three plans and what they include' },
   { label: 'Contact', href: '/contact', text: 'Tell us what you were looking for' },
 ];
 ---
-<Base title="Page not found" description="This page does not exist." noindex>
-  <section class="wrap lost">
-    <div>
-      <p class="eyebrow">Error 404</p>
-      <h1>We looked. It is not here.</h1>
-      <p class="text">The page may have moved, or the address may have a typing mistake in it. One of these might help.</p>
-      <ul>{links.map((l) => <li><a href={l.href}><b>{l.label}</b><span>{l.text}</span><Icon name="arrow" /></a></li>)}</ul>
-      <a class="btn btn--dark" href="/">Back to home <Icon name="arrow" /></a>
+<Base tone="indigo" foot="short" title="Page not found" description="This page does not exist." noindex>
+  <section class="lost on-indigo">
+    <div class="wrap">
+      <div class="box" data-r="body" data-in="play"><span>The page you asked for</span><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="m18 18 7 7" /></svg></div>
+      <h1 data-r="head" data-in="play">We looked. It is not here.</h1>
+      <div class="two">
+        <p>The page may have moved, or the address may have a typing mistake in it. One of these might help.</p>
+        <ul>{links.map((l) => <li><a href={l.href}><b>{l.label}</b><span>{l.text}</span><Icon name="arrow" size={28} /></a></li>)}</ul>
+      </div>
     </div>
-    <div class="art"><Scene n={1} view="430 0 900 514" /></div>
   </section>
 </Base>
 <style>
-  .lost { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; min-height: 86vh; padding-top: calc(var(--header) + 56px); padding-bottom: 80px; }
-  h1 { max-width: 9em; margin: 14px 0 20px; font-size: clamp(2.5rem, 4.75vw, 4.25rem); line-height: 1.04; }
-  .text { max-width: 32em; font-size: 1.125rem; color: var(--body); }
-  ul { margin: 28px 0 32px; }
-  li a { display: grid; grid-template-columns: 96px 1fr 16px; align-items: center; gap: 12px; min-height: 56px; border-top: 1px solid var(--border); }
-  li:last-child a { border-bottom: 1px solid var(--border); }
-  li b { font-weight: 500; } li span { font-size: .875rem; color: var(--body); } li a:hover b { color: var(--primary); }
-  .art { border-radius: var(--r-card); overflow: hidden; }
-  .art :global(svg) { height: auto; }
-  @media (max-width: 899px) { .lost { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+  .lost { padding-top: calc(var(--header) + clamp(24px, 5vh, 56px)); padding-bottom: calc(clamp(64px, 8vw, 120px) + var(--r-panel)); }
+  .box { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 560px; padding: 16px 24px 16px 28px; background: var(--white); color: var(--ink); border-radius: var(--r-pill); font-size: 1.25rem; font-weight: 500; letter-spacing: -.025em; } .box svg { flex: none; }
+  h1 { max-width: 7em; margin-top: clamp(32px, 5vh, 64px); font-size: clamp(3.5rem, min(13vw, 25svh), 12.5rem); line-height: .87; letter-spacing: -.065em; }
+  .two { display: grid; grid-template-columns: 5fr 7fr; gap: 32px 48px; margin-top: clamp(40px, 6vh, 72px); } .two > p { max-width: 24em; font-size: 1.25rem; line-height: 1.75rem; text-wrap: pretty; }
+  li { border-top: 1px solid var(--rule); } li:last-child { border-bottom: 1px solid var(--rule); } a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 24px; padding: 18px 0; transition: color var(--fast) var(--ease-color); } a:hover { color: var(--lime); }
+  b { font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1; font-weight: 500; letter-spacing: -.055em; } a span { grid-row: 2; color: var(--quiet); } a :global(svg) { grid-area: 1 / 2 / 3 / 3; transition: transform var(--base) var(--ease); } a:hover :global(svg) { transform: translateX(6px); }
+  @media (max-width: 767px) { .two { grid-template-columns: 1fr; } .two > p { font-size: 1.125rem; line-height: 1.6875rem; } .box { font-size: 1.125rem; } }
 </style>
