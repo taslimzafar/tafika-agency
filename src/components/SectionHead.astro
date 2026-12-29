@@ -5,10 +5,10 @@ const { eyebrow, id, title, accent, text } = Astro.props;
 ---
 <div class="head">
   <div>
-    <p class="eyebrow">{eyebrow}</p>
-    <h2 id={id}>{title} <span class="accent">{accent}</span></h2>
+    <p class="eyebrow" data-r="fade">{eyebrow}</p>
+    <h2 id={id} data-r="head">{title} <span class="accent">{accent}</span></h2>
   </div>
-  <div class="side"><p>{text}</p><slot /></div>
+  <div class="side" data-r="body"><p>{text}</p><slot /></div>
 </div>
 <style>
   .head { display: grid; grid-template-columns: 1.43fr 1fr; align-items: end; gap: 40px; }

@@ -55,6 +55,20 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 - [ ] Link preview picture (`public/preview.jpg`), made from `art/preview-card.astro`. Make it and the icons again if
       the headline or the logo changes
 
+# Motion redesign (branch `motion-redesign`, not online)
+
+New words that need your yes:
+
+- [ ] The four loose ends in the opening picture (`loose` in `src/data/home.ts`): "Old website", "Random posts",
+      "Boosted ads", "Unanswered messages"
+
+To choose:
+
+- [ ] Headline in Newsreader (home page) or in Geist (`/hero-geist`). Then delete `src/pages/hero-geist.astro`, its name in
+      the `pack` command, and `face` / `.sans` in `src/components/Hero.astro`
+
+Gone from the opening: the six pictures with their notes, which the thread replaces.
+
 # Before going live
 
 - [x] No [PLACEHOLDER] left: `grep -rn PLACEHOLDER dist --include=*.html -l`

@@ -85,8 +85,8 @@ const shades = [1, .62, .34];
   .fake { display: grid; gap: 7px; margin-top: 12px; } .fake i { height: 6px; background: var(--fg); opacity: .36; }
 
   /* Bars grow and the donut sweeps each time a picture is chosen */
-  :global([data-pic][data-on]) .grow, :global([data-pic][data-on]) .stack { animation: bar .9s var(--ease) both var(--play, running); animation-delay: calc(var(--i, 0) * 60ms); transform-origin: left; }
-  :global([data-pic][data-on]) .sweep { animation: sweep 1.1s var(--ease) both var(--play, running); }
+  :global([data-pic][data-on]) .grow, :global([data-pic][data-on]) .stack { animation: bar var(--long) var(--ease) both var(--play, running); animation-delay: calc(var(--i, 0) * 60ms); transform-origin: left; }
+  :global([data-pic][data-on]) .sweep { animation: sweep var(--long) var(--ease) both var(--play, running); }
   @keyframes bar { from { transform: scaleX(0); } }
   @keyframes sweep { from { stroke-dasharray: 0 100; } }
 

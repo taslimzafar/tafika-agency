@@ -4,6 +4,7 @@
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --h1: clamp(2.5rem, 5.83vw, 5.25rem);
+  --hero: clamp(2.75rem, 8vw, 7.25rem);
   --h2: clamp(2rem, 3.6vw, 3.25rem);
 
   /* Surfaces and text */
@@ -46,8 +47,13 @@
   --header: 80px;
 
   /* Motion */
-  --t: 260ms;
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease: cubic-bezier(.22, 1, .36, 1);        /* things that enter or move */
+  --ease-color: cubic-bezier(.65, 0, .35, 1);  /* things that change colour */
+  --fast: .2s;
+  --base: .3s;
+  --slow: .5s;
+  --long: .9s;
+  --stagger: 70ms;
 }
 @media (max-width: 1023px) {
   :root { --pad: 24px; --section: 80px; --header: 72px; }

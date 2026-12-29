@@ -37,10 +37,11 @@ const steps = [
 
 <style>
   .pill {
+    view-transition-name: talk;
     position: fixed; right: 28px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 20px 0 17px;
     background: var(--ink); color: #fff; border: 1px solid rgb(255 255 255 / .22); border-radius: var(--r-pill);
     font: 500 .875rem/1 var(--sans); box-shadow: 0 14px 32px -10px rgb(16 19 35 / .5);
-    transition: background-color var(--t) var(--ease), opacity var(--t) var(--ease), transform var(--t) var(--ease), visibility var(--t);
+    transition: background-color var(--fast) var(--ease-color), opacity var(--base) var(--ease), transform var(--base) var(--ease), visibility var(--base);
   }
   .pill:hover { background: #2a2e47; }
   .pill[data-away] { opacity: 0; visibility: hidden; transform: translateY(12px); }
@@ -49,17 +50,17 @@ const steps = [
     width: min(1024px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; overflow: hidden;
     background: var(--paper); color: var(--ink); border: 0; border-radius: 28px; box-shadow: 0 40px 100px -30px rgb(16 19 35 / .6);
     opacity: 0; transform: translateY(12px);
-    transition: opacity var(--t) var(--ease), transform var(--t) var(--ease), overlay var(--t) allow-discrete, display var(--t) allow-discrete;
+    transition: opacity var(--base) var(--ease), transform var(--base) var(--ease), overlay var(--base) allow-discrete, display var(--base) allow-discrete;
   }
   .talk[open] { display: flex; opacity: 1; transform: none; }
-  .talk::backdrop { background: rgb(16 19 35 / .55); backdrop-filter: blur(6px); opacity: 0; transition: opacity var(--t) var(--ease), overlay var(--t) allow-discrete, display var(--t) allow-discrete; }
+  .talk::backdrop { background: rgb(16 19 35 / .55); backdrop-filter: blur(6px); opacity: 0; transition: opacity var(--base) var(--ease), overlay var(--base) allow-discrete, display var(--base) allow-discrete; }
   .talk[open]::backdrop { opacity: 1; }
   @starting-style { .talk[open] { opacity: 0; transform: translateY(12px); } .talk[open]::backdrop { opacity: 0; } }
   :global(html:has(dialog[open])) { overflow: hidden; scrollbar-gutter: stable; background: #787980; /* the scrollbar's strip, as dim as the page */ }
 
   .close {
     position: absolute; top: 16px; right: 16px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px;
-    background: var(--paper); border: 1px solid #c3c6d0; border-radius: 50%; transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease);
+    background: var(--paper); border: 1px solid #c3c6d0; border-radius: 50%; transition: border-color var(--fast) var(--ease-color), background-color var(--fast) var(--ease-color);
   }
   .close:hover { background: #fff; border-color: var(--ink); }
   .close:focus-visible { border-radius: 50%; }

@@ -29,7 +29,7 @@ import Base from '../../layouts/Base.astro';
         </div>
       </div>
       <ul>{g.services.map((s) => (
-        <li><a href={serviceHref(s)}><b>{s.name}<Icon name="arrow" /></b><span>{s.line}</span></a></li>
+        <li><a href={serviceHref(s)} data-grow><b>{s.name}<Icon name="arrow" /></b><span>{s.line}</span></a></li>
       ))}</ul>
     </section>
   ))}
@@ -57,7 +57,7 @@ import Base from '../../layouts/Base.astro';
   ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
   li a { display: block; height: 100%; padding: 18px 0 26px; border-top: 1px solid var(--border); }
   li b { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 500 1.0625rem/1.4 var(--sans); }
-  li b :global(svg) { flex: none; color: var(--muted); transition: transform var(--t) var(--ease); }
+  li b :global(svg) { flex: none; color: var(--muted); transition: transform var(--base) var(--ease); }
   li span { display: block; max-width: 30em; margin-top: 6px; font-size: .875rem; line-height: 1.55; color: var(--body); }
   li a:hover b { color: var(--primary); } li a:hover :global(svg) { transform: translateX(3px); color: var(--primary); }
   @media (max-width: 1023px) { .group { gap: 32px; } ul { grid-template-columns: 1fr; } }

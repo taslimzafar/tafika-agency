@@ -1,47 +1,72 @@
 ---
 import Icon from './Icon.astro';
-import Scene from './Scene.astro';
+import { loose } from '../data/home';
+import { curve, type Point } from '../scripts/curve';
 
-const lock = ['See', 'it.', 'Make', 'it.', 'Run', 'it.'];
-const scenes = [
-  { n: 1, label: 'SEO', dot: 'var(--indigo-ink)', lines: ['We start from what', 'people search for.'], note: 'Then we write the pages that answer it' },
-  { n: 2, label: 'AI search visibility', dot: 'var(--primary)', lines: ['What do AI answers', 'say about you?'], note: 'We check, then fix the gaps' },
-  { n: 3, label: 'Brand identity', dot: 'var(--lilac-ink)', lines: ['One look, everywhere', 'people meet you.'], note: 'Logo, colour, type and rules for use' },
-  { n: 4, label: 'Ad creatives', dot: 'var(--coral-ink)', lines: ['Ideas on the wall', 'before money on ads.'], note: 'You see the options and choose' },
-  { n: 5, label: 'Paid ads', dot: 'var(--mint-ink)', lines: ['Your budget follows', 'what is working.'], note: 'Reviewed often, never left alone' },
-  { n: 6, label: 'Reporting', dot: 'var(--sky-ink)', lines: ['A report you can', 'read in one sitting.'], note: 'What we did, what changed, what is next' },
+interface Props { face?: 'serif' | 'sans' }
+const { face = 'serif' } = Astro.props;
+const swaps = [
+  { word: 'search', tint: 'indigo' }, { word: 'creative', tint: 'lilac' }, { word: 'ads', tint: 'mint' },
 ] as const;
+
+/* The thread: loose round the four notes, then one clean line that leaves the screen. */
+const wide: Point[] = [
+  [-20, 300], [70, 262], [120, 150], [250, 60], [400, 96], [410, 210], [290, 250], [240, 330], [330, 400], [520, 392],
+  [640, 300], [600, 190], [500, 176], [470, 270], [560, 352], [700, 250], [730, 110], [850, 40], [960, 96], [930, 196],
+  [820, 214], [800, 300], [900, 392], [1080, 380], [1160, 280], [1100, 200], [1020, 236], [1060, 320], [1190, 306], [1300, 256], [1460, 256],
+];
+const tall: Point[] = [
+  [-14, 96], [30, 40], [120, 22], [190, 70], [150, 140], [60, 150], [50, 210], [150, 214], [250, 130], [350, 150],
+  [362, 230], [280, 262], [180, 236], [110, 290], [30, 330], [60, 400], [170, 396], [214, 330], [300, 330], [352, 400], [300, 470], [330, 500], [410, 500],
+];
 ---
-<section class="hero" data-hero>
-  <canvas data-pulses aria-hidden="true"></canvas>
+<section class:list={['hero', face]} data-hero>
   <div class="wrap copy">
-    <h1>One agency for <span class="accent">search, creative and ads</span></h1>
-    <p class="lock">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      {lock.map((w, i) => <span class="w" style={`--i:${i}`}>{w + ' '}</span>)}
-    </p>
+    <h1>
+      <span class="still">One agency for</span>{' '}
+      <span class="turn accent">
+        <span class="final">{['search,', 'creative', 'and', 'ads'].map((w, i) => <><span style={`--n:${i}`}>{w}</span>{' '}</>)}</span>
+        <span class="swap" aria-hidden="true">
+          {swaps.map(({ word, tint }, i) => (
+            <span style={`--i:${i};--tile:var(--${tint});--tile-ink:var(--${tint}-ink)`}>
+              <svg class="tile" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                {word === 'search' && <><circle cx="28" cy="28" r="12" /><path d="m37 37 11 11" stroke-width="6" /></>}
+                {word === 'creative' && <><path d="M15 46C20 14 34 16 32 32s12 14 17-14" /><path d="M11 42h8v8h-8zM45 14h8v8h-8z" fill="currentColor" stroke="none" /></>}
+                {word === 'ads' && <><path d="M14 23h36M14 41h36" /><circle cx="26" cy="23" r="6" fill="var(--tile)" /><circle cx="40" cy="41" r="6" fill="var(--tile)" /></>}
+              </svg>
+              <span class="word">{word}</span>
+            </span>
+          ))}
+        </span>
+      </span>
+    </h1>
+    <p class="lock">See it. Make it. Run it.</p>
     <div class="ctas">
       <a class="btn btn--dark" href="/contact" data-talk>Talk to an expert <Icon name="arrow" /></a>
       <a class="btn btn--line" href="/work">See how we work</a>
     </div>
   </div>
 
-  <div class="rail" data-rail role="group" aria-label="What we do, in six pictures">
-    <div class="track" data-track>
-      {scenes.map((s, i) => (
-        <div class:list={['slide', i % 2 ? 'right' : 'left']} data-slide>
-          <div class="art"><Scene n={s.n} /></div>
-          <div class="note">
-            <p class="label"><i style={`background:${s.dot}`}></i>{s.label}</p>
-            <p class="say">{s.lines[0]}<br />{s.lines[1]}</p>
-            <p class="small">{s.note}</p>
-          </div>
-        </div>
+  <div class="loose" data-loose>
+    {[{ d: curve(wide), box: '0 0 1440 440', wide: true }, { d: curve(tall), box: '0 0 390 540', wide: false }].map((s) => (
+      <svg class:list={['thread', s.wide ? 'wide' : 'tall']} data-thread data-wide={s.wide ? '' : undefined} viewBox={s.box} fill="none" aria-hidden="true">
+        <path d={s.d} stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+        <circle r="6" fill="var(--saffron)" />
+      </svg>
+    ))}
+    <ul>
+      {loose.map((n, i) => (
+        <li class={`n${i + 1}`} data-note data-wide={[.24, .5, .72, .94][i]} data-tall={[.3, .52, .76, .93][i]} style={`--tile:var(--${n.tint});--tile-ink:var(--${n.tint}-ink)`}>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {n.art === 'site' && <><path d="M9 12h30v24H9zM9 18.5h30" /><path d="M14 24h9M14 29h5" /><path d="m31 18.5-3.5 6 4 3-3 8.5" /></>}
+            {n.art === 'posts' && <><path d="M9 13h11v11H9z" /><path d="m27.5 10 11 3-3 11-11-3z" /><path d="m17 28 10 4-4 9-10-4z" /></>}
+            {n.art === 'boost' && <><path d="M10 21v7h6l14 7V14l-14 7z" /><path d="M35 20.5c2 2.5 2 5.5 0 8M16 28l2 8h4" /></>}
+            {n.art === 'inbox' && <><path d="M9 11h26v19H20l-7 6v-6H9z" /><circle cx="36" cy="12" r="5.5" fill="currentColor" stroke="none" /><path d="M16 18h12M16 23h7" /></>}
+          </svg>
+          <span>{n.name}</span>
+        </li>
       ))}
-    </div>
-    <button class="toggle" type="button" data-rail-toggle aria-label="Pause the pictures">
-      <span class="i-pause"><Icon name="pause" /></span><span class="i-play"><Icon name="play" /></span><span class="i-next"><Icon name="arrow" /></span>
-    </button>
+    </ul>
   </div>
 </section>
 
@@ -50,76 +75,60 @@ const scenes = [
 </script>
 
 <style>
-  .hero {
-    position: relative; overflow: hidden; border-bottom: 1px solid var(--border);
-    padding-top: calc(var(--header) + 64px);
-    background:
-      linear-gradient(to right, rgb(16 19 35 / .045) 1px, transparent 1px) 0 0 / 56px 56px,
-      linear-gradient(to bottom, rgb(16 19 35 / .045) 1px, transparent 1px) 0 0 / 56px 56px,
-      var(--paper);
-  }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero { position: relative; overflow: clip; padding-top: calc(var(--header) + clamp(56px, 10vh, 112px)); }
   .copy { position: relative; text-align: center; }
-  h1 .accent { display: block; }
+  h1 { font-size: var(--hero); line-height: 1; letter-spacing: -.035em; text-wrap: initial; }
+  .sans h1 { font-family: var(--sans); font-weight: 600; font-size: clamp(2.5rem, 6.9vw, 6.25rem); letter-spacing: -.055em; }
+  .still, .turn { display: block; }
+  .turn { position: relative; }
+  .final { display: block; text-wrap: balance; }
+  .final > span { display: inline-block; }
+  .swap { display: none; }
 
-  /* The line that the four corners lock on to */
-  .lock {
-    position: relative; display: table; margin: 34px auto 0; padding: 12px 20px;
-    font: 500 2.875rem/1 var(--sans); letter-spacing: -.03em;
-  }
-  .w { display: inline-block; white-space: pre; animation: word .5s var(--ease) both; animation-delay: calc(.38s + var(--i) * 70ms); }
-  .c { position: absolute; width: 18px; height: 18px; border: 0 solid var(--primary); animation: lock .85s var(--ease) both; }
-  .tl { top: 0; left: 0; border-width: 2px 0 0 2px; --x: -34vw; --y: -40px; }
-  .tr { top: 0; right: 0; border-width: 2px 2px 0 0; --x: 34vw; --y: -40px; }
-  .bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; --x: -34vw; --y: 40px; }
-  .br { bottom: 0; right: 0; border-width: 0 2px 2px 0; --x: 34vw; --y: 40px; }
-  @keyframes lock { from { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.8); } 60% { opacity: 1; } }
-  @keyframes word { from { opacity: 0; filter: blur(10px); transform: scaleX(1.25); } }
-  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+  .lock { margin-top: clamp(24px, 3.2vw, 40px); font: 500 clamp(1.25rem, 1.8vw, 1.625rem)/1.3 var(--sans); letter-spacing: -.02em; color: var(--body); }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 
-  .rail { position: relative; margin-top: 30px; }
-  .track { display: flex; will-change: transform; }
-  .slide { position: relative; flex: 0 0 100%; height: 514px; overflow-x: clip; }
-  .art { position: absolute; bottom: 0; left: 50%; width: 1440px; height: 514px; transform: translateX(-50%); }
-  .note {
-    position: absolute; top: 60px; width: 320px; padding: 20px; background: var(--card);
-    border: 1px solid rgb(16 19 35 / .06); border-radius: var(--r-float);
-    box-shadow: 0 24px 60px -16px rgb(16 19 35 / .34), 0 4px 12px rgb(16 19 35 / .06);
-  }
-  .left .note { left: calc(50% - 604px); }
-  .right .note { right: calc(50% - 604px); }
-  .label { display: flex; align-items: center; gap: 8px; font: 400 .6875rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--body); }
-  .label i { width: 8px; height: 8px; border-radius: 50%; }
-  .say { margin-top: 6px; font: 500 1.5rem/1.17 var(--serif); letter-spacing: -.018em; }
-  .small { margin-top: 12px; font-size: .8125rem; line-height: 1.5; color: var(--body); }
+  /* ---------- Once: search, creative, ads, then the whole line. Without motion only the whole line exists. ---------- */
+  :global(.motion) .still { animation: r-head var(--long) var(--ease) backwards; }
+  :global(.motion) .lock { animation: r-body var(--long) var(--ease) .3s backwards; }
+  :global(.motion) .ctas { animation: r-body var(--long) var(--ease) .37s backwards; }
+  :global(.motion) .swap { position: absolute; inset: 0 0 auto; display: grid; justify-items: center; pointer-events: none; }
+  :global(.motion) .swap > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .2em; --at: calc(.35s + var(--i) * 1.25s); --off: calc(var(--at) + 1.15s); }
+  :global(.motion) .word { animation: rise var(--long) var(--ease) var(--at) both, leave var(--base) var(--ease-color) var(--off) forwards; }
+  :global(.motion) .tile { flex: none; width: .74em; height: .74em; background: var(--tile); color: var(--tile-ink); border-radius: .16em; animation: pop var(--slow) var(--ease) calc(var(--at) + .1s) both, gone var(--fast) var(--ease-color) var(--off) forwards; }
+  :global(.motion) .final > span { animation: rise var(--long) var(--ease) calc(4.15s + var(--n) * var(--stagger)) backwards; }
+  /* The word comes up from below its own line: it moves down exactly as much as is cut off. */
+  @keyframes rise { from { transform: translateY(125%); clip-path: inset(0 -10% 100%); } to { transform: none; clip-path: inset(0 -10% -25%); } }
+  @keyframes leave { from { transform: none; clip-path: inset(0 -10% -25%); } to { transform: translateY(-100%); clip-path: inset(100% -10% -25%); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.4) rotate(0); } to { opacity: 1; transform: rotate(-7deg); } }
+  @keyframes gone { to { opacity: 0; transform: scale(.7) rotate(-7deg); } }
 
-  .toggle {
-    position: absolute; left: max(var(--pad), calc(50% - 668px)); bottom: 20px; width: 40px; height: 40px;
-    display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 1px solid var(--border);
-    transition: border-color var(--t) var(--ease);
+  /* ---------- The loose ends ---------- */
+  .loose { position: relative; width: 100%; max-width: 1680px; margin: clamp(48px, 9vh, 104px) auto 0; aspect-ratio: 1440 / 440; }
+  .thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .tall { display: none; }
+  li {
+    position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 22px 14px 14px; translate: -50% -50%;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--r-float); box-shadow: 0 18px 40px -22px rgb(16 19 35 / .4);
+    font: 500 1.0625rem/1.25 var(--sans); letter-spacing: -.01em; white-space: nowrap;
   }
-  .toggle:hover { border-color: var(--ink); }
-  .toggle span { display: none; }
-  .toggle:not([data-state]) .i-pause, .toggle[data-state='play'] .i-play, .toggle[data-state='next'] .i-next { display: block; }
+  li svg { flex: none; width: 48px; height: 48px; padding: 4px; background: var(--tile); color: var(--tile-ink); border-radius: 10px; }
+  .n1 { left: 18.5%; top: 37%; --tilt: -5deg; } .n2 { left: 36%; top: 74%; --tilt: 4deg; }
+  .n3 { left: 57.5%; top: 35%; --tilt: -3deg; } .n4 { left: 69%; top: 75%; --tilt: 5deg; }
+  :global(.motion) li { transform: rotate(var(--tilt)); transition: transform var(--long) var(--ease); }
+  :global(.motion) li[data-held] { transform: none; }
+  /* Drawn once and left alone, the dot rests at the end of the line */
+  .wide circle { transform: translate(1392px, 256px); } .tall circle { transform: translate(376px, 500px); }
 
-  @media (max-width: 1279px) {
-    .left .note { left: var(--pad); }
-    .right .note { right: var(--pad); }
-    .art { width: 1200px; height: 428px; }
-    .slide { height: 440px; }
-    .note { top: 28px; }
+  @media (max-width: 899px) {
+    li { padding: 10px 16px 10px 10px; gap: 10px; font-size: .9375rem; } li svg { width: 40px; height: 40px; }
   }
-  @media (max-width: 767px) {
-    .hero { padding-top: calc(var(--header) + 40px); }
-    .lock { margin-top: 38px; padding: 12px 14px; font-size: min(2.125rem, calc((100vw - 78px) / 9.8)); }
-    .c { width: 15px; height: 15px; }
-    .ctas { flex-direction: column; align-items: center; margin-top: 38px; }
-    .rail { margin-top: 20px; }
-    .slide { height: 420px; }
-    .left .note, .right .note { top: 0; left: 24px; right: 24px; width: auto; padding: 16px; }
-    .say { font-size: 1.3125rem; }
-    .small { margin-top: 8px; }
-    .art { width: 840px; height: 300px; }
-    .toggle { left: 16px; bottom: 14px; }
+  @media (max-width: 639px) {
+    .hero { padding-top: calc(var(--header) + 48px); }
+    .ctas { flex-direction: column; align-items: center; }
+    .loose { aspect-ratio: 390 / 540; margin-top: 48px; }
+    .wide { display: none; } .tall { display: block; }
+    li { font-size: .875rem; }
+    .n1 { left: 33%; top: 17%; } .n2 { left: 66%; top: 37%; } .n3 { left: 33%; top: 62%; } .n4 { left: 62%; top: 82%; }
   }
 </style>

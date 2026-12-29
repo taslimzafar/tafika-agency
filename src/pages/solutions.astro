@@ -40,7 +40,7 @@ const parts = [
 </Base>
 <style>
   .jump { display: flex; flex-wrap: wrap; gap: 8px; }
-  .jump a { display: block; padding: 7px 14px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--r-pill); font: 500 .875rem/1.4 var(--sans); transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+  .jump a { display: block; padding: 7px 14px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--r-pill); font: 500 .875rem/1.4 var(--sans); transition: background-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color); }
   .jump a:hover { background: var(--mint-ink); color: #fff; }
   .part { padding-top: 88px; }
   .phead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 28px; }
@@ -58,7 +58,7 @@ const parts = [
   .start a { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--border); font: 500 .9375rem/1.4 var(--sans); }
   .start li:last-child a { border: 0; }
   .start a::before { content: counter(n); font: 400 .75rem/1 var(--mono); color: var(--muted); }
-  .start a span { flex: 1; } .start :global(svg) { flex: none; color: var(--muted); transition: transform var(--t) var(--ease); }
+  .start a span { flex: 1; } .start :global(svg) { flex: none; color: var(--muted); transition: transform var(--base) var(--ease); }
   .start a:hover { color: var(--primary); } .start a:hover :global(svg) { transform: translateX(3px); color: var(--primary); }
   @media (max-width: 1199px) { article { grid-template-columns: 240px 1fr; align-items: start; gap: 28px; } .start { grid-column: 2; } }
   @media (max-width: 767px) { .part { padding-top: 64px; } article { grid-template-columns: minmax(0, 1fr); gap: 20px; } .start { grid-column: auto; } .pic { height: 215px; } }

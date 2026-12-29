@@ -72,7 +72,7 @@ import { groups, serviceHref } from '../data/services';
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
   .tile {
     --tile: var(--tint); display: block; text-align: left; border-radius: 2px; overflow: hidden;
-    background: var(--tint); color: var(--deep); transition: background-color var(--t) var(--ease), color var(--t) var(--ease);
+    background: var(--tint); color: var(--deep); transition: background-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color);
   }
   .tile[aria-selected='true'] { --tile: var(--deep); --play: var(--run, running); background: var(--deep); color: var(--tint); }
   .tile[aria-selected='false']:hover { background: color-mix(in srgb, var(--tint) 88%, var(--deep)); }
@@ -88,8 +88,8 @@ import { groups, serviceHref } from '../data/services';
   .panels, .art { display: grid; }
   .panels { margin-top: 16px; }
   .panel, .shot { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; }
-  .panel[data-on] { visibility: visible; opacity: 1; transition: opacity var(--t) var(--ease); }
-  .panel[data-on] .shot[data-on] { visibility: visible; opacity: 1; transition: opacity var(--t) var(--ease); }
+  .panel[data-on] { visibility: visible; opacity: 1; transition: opacity var(--base) var(--ease); }
+  .panel[data-on] .shot[data-on] { visibility: visible; opacity: 1; transition: opacity var(--base) var(--ease); }
   .panel { display: grid; grid-template-columns: 5fr 7fr; min-height: 622px; background: var(--card); border: 1px solid var(--border); border-radius: 2px; }
   .words { display: flex; flex-direction: column; min-width: 0; padding: 40px; }
   h3 { font-size: 2rem; line-height: 1.12; letter-spacing: -.018em; }
@@ -97,11 +97,11 @@ import { groups, serviceHref } from '../data/services';
   .words ul { margin-top: 20px; }
   li { position: relative; border-bottom: 1px solid var(--border); }
   h4 { margin: 0; font: inherit; }
-  h4 button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 46px; padding: 11px 6px 11px 0; font: 500 .9375rem/1.4 var(--sans); text-align: left; color: var(--body); transition: color var(--t) var(--ease); }
+  h4 button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 46px; padding: 11px 6px 11px 0; font: 500 .9375rem/1.4 var(--sans); text-align: left; color: var(--body); transition: color var(--fast) var(--ease-color); }
   h4 button:hover, li[data-on] h4 button { color: var(--ink); }
-  h4 :global(svg) { flex: none; color: var(--muted); transition: transform var(--t) var(--ease); }
+  h4 :global(svg) { flex: none; color: var(--muted); transition: transform var(--base) var(--ease); }
   li[data-on] h4 :global(svg) { transform: rotate(180deg); }
-  .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--t) var(--ease), visibility var(--t); }
+  .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--base) var(--ease), visibility var(--base); }
   .panel[data-on] li[data-on] .fold { visibility: visible; } li[data-on] .fold { grid-template-rows: 1fr; }
   .fold p { overflow: hidden; padding-right: 32px; font-size: .84375rem; line-height: 1.55; color: var(--body); }
   li[data-on] .fold p { padding-bottom: 13px; }
@@ -117,7 +117,7 @@ import { groups, serviceHref } from '../data/services';
   .shot > :global(.mock) { margin-bottom: 24px; }
   .headline { margin-top: 6px; font: 500 1.4375rem/1.15 var(--serif); letter-spacing: -.012em; }
   .more { min-height: 3.1em; margin-top: 8px; font-size: .875rem; line-height: 1.55; }
-  .see { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px; white-space: nowrap; border: 1px solid color-mix(in srgb, var(--fg) 55%, transparent); border-radius: 2px; font: 500 .78125rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+  .see { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px; white-space: nowrap; border: 1px solid color-mix(in srgb, var(--fg) 55%, transparent); border-radius: 2px; font: 500 .78125rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; transition: background-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color); }
   .see:hover { background: var(--fg); color: var(--bg); }
 
   @media (max-width: 1199px) {

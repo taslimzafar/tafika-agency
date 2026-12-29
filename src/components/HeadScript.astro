@@ -1,0 +1,26 @@
+---
+/** Runs before the first paint, so nothing flashes. Small on purpose: it is part of every page. */
+---
+<script is:inline>
+  (() => {
+    const d = document, root = d.documentElement;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('motion');
+    // If the page's script never arrives, show everything.
+    setTimeout(() => { if (!root.dataset.ready) root.classList.remove('motion'); }, 3000);
+
+    // The service card that leads to (or came from) the other page shares a name with that page's heading.
+    const path = (u) => new URL(u, location.href).pathname.replace(/\/$/, '');
+    const pair = (other, t) => {
+      const head = d.querySelector('[data-grown]');
+      const seen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+      const card = [...d.querySelectorAll('a[data-grow]')].find((a) => path(a.href) === path(other) && seen(a));
+      const el = card || head;
+      if (!el) return;
+      el.style.viewTransitionName = 'service';
+      t.finished.finally(() => { el.style.viewTransitionName = ''; });
+    };
+    addEventListener('pageswap', (e) => { if (e.viewTransition && e.activation?.entry?.url) pair(e.activation.entry.url, e.viewTransition); });
+    addEventListener('pagereveal', (e) => { const from = window.navigation?.activation?.from?.url; if (e.viewTransition && from) pair(from, e.viewTransition); });
+  })();
+</script>

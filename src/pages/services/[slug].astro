@@ -26,7 +26,7 @@ const more = g.services.filter((x) => x.slug !== s.slug);
     <div class="hero">
       <div class="words">
         <p class="eyebrow">{g.title} · <span class="accent">{g.verb}</span></p>
-        <h1>{s.name}</h1>
+        <h1 data-grown>{s.name}</h1>
         <p class="sub">{s.head}</p>
         <p class="intro">{d.intro}</p>
         <div class="go">
@@ -63,7 +63,7 @@ const more = g.services.filter((x) => x.slug !== s.slug);
       <h2 id="with">Goes well with</h2>
       <p class="lead">Each service works on its own. These three often make this one more useful.</p>
       <ul class="cards">{d.pairs.map(findService).map((p) => (
-        <li><a href={serviceHref(p)}>
+        <li><a href={serviceHref(p)} data-grow>
           <span class="eyebrow">{p.group.title}</span>
           <b>{p.name}<Icon name="arrow" /></b>
           <span class="line">{p.line}</span>
@@ -74,7 +74,7 @@ const more = g.services.filter((x) => x.slug !== s.slug);
 
   <section class="wrap block more" aria-labelledby="more">
     <h2 id="more">More in {g.title}</h2>
-    <ul>{more.map((x) => <li><a href={serviceHref(x)}>{x.name}<Icon name="arrow" /></a></li>)}</ul>
+    <ul>{more.map((x) => <li><a href={serviceHref(x)} data-grow>{x.name}<Icon name="arrow" /></a></li>)}</ul>
   </section>
 
   <Band title="Not sure this is the right place to start?" text="Tell us what is bothering you. If another service would help more, or none of them would, we will say so." service={s.name} />
@@ -115,11 +115,11 @@ const more = g.services.filter((x) => x.slug !== s.slug);
   .with { padding-block: 72px; background: var(--raised); border-block: 1px solid #ecebe6; }
   .lead { margin-top: 10px; font-size: .9375rem; color: var(--body); }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-  .cards a { display: block; height: 100%; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-tile); transition: border-color var(--t) var(--ease); }
+  .cards a { display: block; height: 100%; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-tile); transition: border-color var(--fast) var(--ease-color); }
   .cards a:hover { border-color: var(--primary); }
   .cards .eyebrow { display: block; font-size: .6875rem; }
   .cards b { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; font: 500 1.0625rem/1.4 var(--sans); }
-  .cards :global(svg), .more :global(svg) { flex: none; color: var(--muted); transition: transform var(--t) var(--ease); }
+  .cards :global(svg), .more :global(svg) { flex: none; color: var(--muted); transition: transform var(--base) var(--ease); }
   .cards a:hover :global(svg), .more a:hover :global(svg), .all:hover :global(svg) { transform: translateX(3px); color: var(--primary); }
   .line { display: block; margin-top: 6px; font-size: .875rem; line-height: 1.55; color: var(--body); }
 

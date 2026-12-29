@@ -25,17 +25,17 @@ const items = real ? clients : channels.map((name) => ({ name, logo: undefined }
   });
 </script>
 <style>
-  .strip { position: relative; padding-block: 56px; text-align: center; }
-  .view { margin-top: 36px; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
-  .belt { display: flex; width: max-content; animation: belt 70s linear infinite; }
+  .strip { position: relative; padding-block: 40px 56px; text-align: center; }
+  .view { margin-top: 8px; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+  .belt { display: flex; width: max-content; animation: belt 110s linear infinite; }
   .strip:hover .belt, .strip[data-paused] .belt { animation-play-state: paused; }
-  ul { display: flex; flex: none; align-items: center; height: 104px; }
-  li { flex: none; padding-inline: 44px; font: 500 1.625rem/1 var(--sans); letter-spacing: -.025em; white-space: nowrap; color: #454859; }
+  ul { display: flex; flex: none; align-items: center; height: 72px; }
+  li { flex: none; padding-inline: 32px; font: 500 1.125rem/1 var(--sans); letter-spacing: -.015em; white-space: nowrap; color: var(--muted); }
   @keyframes belt { to { transform: translateX(-50%); } }
   /* For keyboard users: appears when it is focused */
   button { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; padding: 8px 14px; background: var(--ink); color: #fff; border-radius: var(--r-tile); font-size: .8125rem; }
   button:not(:focus-visible) { opacity: 0; pointer-events: none; }
-  @media (max-width: 767px) { li { padding-inline: 26px; font-size: 1.375rem; } ul { height: 72px; } }
+  @media (max-width: 767px) { li { padding-inline: 22px; font-size: 1rem; } ul { height: 60px; } }
   @media (prefers-reduced-motion: reduce) {
     .belt { width: auto; animation: none !important; } ul[aria-hidden], button { display: none; }
     ul { flex: 1; flex-wrap: wrap; justify-content: center; height: auto; row-gap: 24px; } .view { mask-image: none; }

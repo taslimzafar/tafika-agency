@@ -7,6 +7,7 @@ import sans from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2
 import ArtDefs from '../components/ArtDefs.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import HeadScript from '../components/HeadScript.astro';
 import TalkDialog from '../components/TalkDialog.astro';
 import { site } from '../data/site';
 
@@ -42,6 +43,7 @@ const graph = live && data ? JSON.stringify({ '@context': 'https://schema.org', 
       <meta name="twitter:card" content="summary_large_image" />
     </Fragment>}
     {graph && <script is:inline type="application/ld+json" set:html={graph} />}
+    <HeadScript />
     <noscript><style>.burger { display: none !important; }</style></noscript>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -56,5 +58,8 @@ const graph = live && data ? JSON.stringify({ '@context': 'https://schema.org', 
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
     <TalkDialog />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

@@ -53,9 +53,9 @@ img, svg { display: block; max-width: 100%; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   height: 48px; padding: 0 22px; border-radius: var(--r-pill); border: 1px solid transparent;
   font: 500 .9375rem/1 var(--sans); white-space: nowrap;
-  transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease), color var(--t) var(--ease);
+  transition: background-color var(--fast) var(--ease-color), border-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color);
 }
-.btn svg { transition: transform var(--t) var(--ease); }
+.btn svg { transition: transform var(--base) var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
 .btn--dark { background: var(--ink); color: #fff; }
 .btn--dark:hover { background: #2a2e47; }
@@ -91,3 +91,42 @@ img, svg { display: block; max-width: 100%; }
   ::backdrop { transition-duration: .01ms !important; }
   @supports selector(::details-content) { ::details-content { transition-duration: .01ms !important; } }
 }
+
+/* ---------- Motion. The `motion` class is set in the page head, only when scripts run and motion is welcome. ---------- */
+
+/* While a page is still arriving nothing may fade from the browser's own styles to ours (the menus would flash). */
+html:not([data-ready]) *, html:not([data-ready]) *::before, html:not([data-ready]) *::after { transition: none !important; }
+
+/* Reveals, once each: data-r = head | body | fade | pic | line. src/scripts/motion.ts adds data-in. */
+.motion [data-r]:not([data-in]) { opacity: 0; }
+.motion [data-r][data-in='play'] { animation: r-fade var(--slow) var(--ease) backwards; animation-delay: var(--d, 0s); }
+.motion [data-r='head'][data-in='play'] { animation-name: r-head; animation-duration: var(--long); }
+.motion [data-r='body'][data-in='play'] { animation-name: r-body; animation-duration: var(--long); }
+.motion [data-r='pic'][data-in='play'] { animation-name: r-pic; animation-duration: var(--long); }
+.motion [data-r='line'][data-in='play'] { animation-name: r-line; animation-duration: var(--long); transform-origin: left; }
+@keyframes r-fade { from { opacity: 0; } }
+@keyframes r-head { from { opacity: 0; filter: blur(8px); transform: translateY(18px); } }
+@keyframes r-body { from { opacity: 0; transform: translateY(14px); } }
+@keyframes r-pic { from { clip-path: inset(0 0 100%); transform: scale(1.06); } to { clip-path: inset(0); } }
+@keyframes r-line { from { transform: scaleX(0); } }
+@media print { [data-r] { opacity: 1 !important; } }
+
+/* Page changes. A browser without them just loads the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition { background: var(--paper); }
+::view-transition-old(root) { animation: 110ms var(--ease-color) both vt-out; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: var(--base) var(--ease) both vt-in; mix-blend-mode: normal; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+/* The header and the floating button stand still */
+::view-transition-group(top), ::view-transition-group(talk) { animation: none; }
+::view-transition-old(top), ::view-transition-old(talk) { display: none; }
+::view-transition-new(top), ::view-transition-new(talk) { animation: none; }
+/* A service card grows into the heading of its page */
+::view-transition-group(service) { animation-duration: var(--base); animation-timing-function: var(--ease); }
+::view-transition-old(service), ::view-transition-new(service) { height: 100%; width: auto; mix-blend-mode: normal; }
+::view-transition-old(service) { animation: 110ms var(--ease-color) both vt-out; }
+::view-transition-new(service) { animation: var(--base) var(--ease) both vt-show; }
+@keyframes vt-show { from { opacity: 0; } }

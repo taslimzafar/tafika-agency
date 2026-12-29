@@ -18,6 +18,7 @@ The site opens at http://localhost:4331.
 - `src/data/`: all facts and most of the wording. Contact details and the domain are in `site.ts`
 - `src/pages/`: one file per page
 - `src/components/`, `src/styles/`: the parts and the look
+- `src/scripts/motion.ts`: reveals and smooth wheel scrolling. `SMOOTH_WHEEL = false` turns the second off. The timings are in `src/styles/tokens.css`
 - `public/_headers`: caching and safety settings for the host
 - `TODO.md`: what is still open
 

@@ -1,7 +1,7 @@
 const header = document.querySelector<HTMLElement>('[data-header]')!;
 const scrim = document.querySelector<HTMLElement>('[data-scrim]')!;
 
-const onScroll = () => header.toggleAttribute('data-scrolled', scrollY > 8);
+const onScroll = () => header.toggleAttribute('data-scrolled', scrollY > 24);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
@@ -69,6 +69,7 @@ const behind = document.querySelectorAll<HTMLElement>('main, footer, [data-pill]
 
 function toggleSheet(on: boolean) {
   sheet.toggleAttribute('data-open', on);
+  header.toggleAttribute('data-sheet-open', on); // the bar is whole again above the open sheet
   burger.setAttribute('aria-expanded', String(on));
   burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
   document.documentElement.style.overflow = on ? 'hidden' : '';

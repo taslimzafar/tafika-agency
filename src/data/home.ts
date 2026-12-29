@@ -1,5 +1,13 @@
 /** Words for the home page sections. DRAFT until the owner confirms them. */
 
+/** The four loose ends in the opening picture. */
+export const loose = [
+  { name: 'Old website', art: 'site', tint: 'butter' },
+  { name: 'Random posts', art: 'posts', tint: 'lilac' },
+  { name: 'Boosted ads', art: 'boost', tint: 'coral' },
+  { name: 'Unanswered messages', art: 'inbox', tint: 'sky' },
+] as const;
+
 /** Logo strip: real clients only. While this is empty, `channels` is shown as plain text. */
 export const clients: { name: string; logo?: string }[] = [];
 export const channels = [
