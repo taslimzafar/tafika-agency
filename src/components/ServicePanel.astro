@@ -19,7 +19,7 @@ const g = groups[at];
     <div class="pick">
       <nav class="index" aria-label="Kinds of service">{groups.map((x, i) => <a href={`#${x.id}`} aria-current={i === at ? 'true' : undefined}>{x.verb}{i === at && <span>{at + 1}/{groups.length}</span>}</a>)}</nav>
       <ul class="list" data-list aria-label={g.title}>
-        {g.services.map((s, i) => <li><a href={serviceHref(s)} data-pick={i} id={`pick-${s.slug}`}><span>{s.name}</span><Icon name="arrow" size={22} /></a></li>)}
+        {g.services.map((s, i) => <li><a href={serviceHref(s)} data-grow data-pick={i} id={`pick-${s.slug}`}><span data-name>{s.name}</span><Icon name="arrow" size={22} /></a></li>)}
       </ul>
     </div>
     <div class="scenes" data-row>
@@ -111,7 +111,7 @@ const g = groups[at];
     .list :is([aria-selected='true'], [data-down]) { background: var(--fg); border-color: var(--fg); color: var(--page); } .list a:focus-visible { outline-offset: -5px; border-radius: var(--r-pill); }
     .list [aria-selected='true'] span { transform: none; } :global(.js) .list a :global(svg) { display: none; }
     .scenes { order: 5; margin: 12px calc(-1 * var(--pad)) -14px; padding-inline: var(--pad); }
-    .view :global(.frame) { flex: none; height: 448px; min-height: 0; }
+    .view :global(.frame) { flex: none; height: 448px; min-height: 0; content-visibility: auto; /* its size is fixed, so the browser can leave a picture out until it is near */ }
     .cap { min-height: 0; margin-top: 14px; gap: 2px; }
   }
   @media (max-width: 359px) { .make h2 { font-size: 6.75rem; } }

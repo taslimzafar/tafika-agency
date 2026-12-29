@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { glob, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
+import lean from './build/lean.mjs';
 import { site } from './src/data/site.ts';
 
 /**
@@ -48,5 +49,5 @@ export default defineConfig({
   site: site.domain ? `https://${site.domain}` : undefined,
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'auto' },
-  integrations: [policy],
+  integrations: [lean, policy],
 });

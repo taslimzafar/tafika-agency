@@ -27,9 +27,12 @@ function byLine(head: HTMLElement) {
 
 /* ---------- Reveals: each [data-r] plays once, a little after it enters the screen ---------- */
 if (root.classList.contains('motion')) {
+  // Headings on the first screen rise in one piece: putting their text back later would count as the largest paint, seconds too late.
+  let used = false;
+  for (const e of ['scroll', 'pointerdown', 'keydown']) addEventListener(e, () => { used = true; }, { once: true, passive: true });
   const show = (el: HTMLElement, how: 'play' | 'done') => {
     seen.unobserve(el);
-    const lines = how === 'play' && el.dataset.r === 'head';
+    const lines = used && how === 'play' && el.dataset.r === 'head';
     el.dataset.in = lines ? 'lines' : how;
     if (lines) byLine(el);
   };

@@ -20,6 +20,7 @@ The site opens at https://tafika.tafikatech.workers.dev.
 - `src/components/`: the parts. The sample pictures are in `see/`, `make/`, `run/` and `work/`
 - `src/styles/ui.css`: the design system: colours, type, spacing, buttons, forms and motion
 - `src/scripts/motion.ts`: reveals and smooth wheel scrolling. `SMOOTH_WHEEL = false` turns the second off.
+- `build/lean.mjs`: after each build it gives every page only the CSS it needs
 - `public/_headers`: caching and safety settings for the host. Each build adds a policy that lets only this site's own scripts run (`astro.config.mjs`)
 - `TODO.md`: what is still open
 

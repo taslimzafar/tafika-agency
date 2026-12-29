@@ -18,7 +18,7 @@ const ways = [
   { name: 'WhatsApp', what: 'WhatsApp number', value: site.whatsapp, href: site.whatsapp && `https://wa.me/${digits(site.whatsapp)}` },
 ];
 ---
-<Base tone="coral" foot="short" title="Contact: tell us what you need" description="Write a few lines about what you are trying to do. We talk once, look at where you stand, then send you a plan and a price in writing.">
+<Base tone="coral" foot="short" from="grey" title="Contact: tell us what you need" description="Write a few lines about what you are trying to do. We talk once, look at where you stand, then send you a plan and a price in writing.">
   <section class="open on-coral">
     <div class="wrap">
       <h1 data-r="head" data-in="play">Tell us what you are trying to do.</h1>
@@ -27,7 +27,7 @@ const ways = [
         <a class="btn btn--ink" href="#write">Write to us <Icon name="arrow" /></a>
       </div>
       <ul class="ways" aria-label="Reach us directly">{ways.map((w) => (
-        <li>{w.href
+        <li class="ruled" data-r="fade">{w.href
           ? <a href={w.href} rel="noopener"><span class="label">{w.name}</span><b>{w.value}</b><Icon name="arrow" size={44} /></a>
           : <p><span class="label">{w.name}</span><Ph what={w.what} /></p>}</li>
       ))}</ul>
@@ -35,14 +35,14 @@ const ways = [
     </div>
   </section>
 
-  <section class="write on-white" id="write" aria-labelledby="write-title">
+  <section class="write on-white melt" style="--from: var(--coral)" id="write" aria-labelledby="write-title">
     <div class="wrap">
       <h2 id="write-title" data-r="head">A rough idea <span class="dim">is enough.</span></h2>
       <div data-page-form><ContactForm prefix="contact" cta="Ask for a call" /></div>
     </div>
   </section>
 
-  <section class="next on-grey" aria-labelledby="next">
+  <section class="next on-grey melt" style="--from: var(--white)" aria-labelledby="next">
     <div class="wrap">
       <h2 id="next" data-r="head">Four steps from here <span class="dim">to a clear plan.</span></h2>
       <div class="rail" aria-hidden="true" data-r="line"></div>
@@ -55,8 +55,8 @@ const ways = [
   .open { padding-top: calc(var(--header) + clamp(32px, 7vh, 88px)); padding-bottom: calc(clamp(48px, 5vw, 80px) + var(--r-panel)); }
   h1 { max-width: 8em; font-size: clamp(3.25rem, 11.6vw, 11.25rem); line-height: .87; letter-spacing: -.063em; }
   .under { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-top: clamp(32px, 5vh, 56px); } .under p { max-width: 27em; font-size: 1.375rem; line-height: 1.875rem; letter-spacing: -.015em; text-wrap: pretty; }
-  .ways { margin-top: clamp(56px, 7vw, 104px); } .ways li { border-top: 1px solid var(--rule); } .ways li:last-child { border-bottom: 1px solid var(--rule); }
-  .ways :is(a, p) { display: grid; grid-template-columns: 1fr 5fr auto; align-items: center; gap: 4px 24px; padding: clamp(16px, 1.7vw, 24px) 0; } .ways b { font-size: clamp(1.75rem, 6vw, 5.5rem); line-height: 1.02; font-weight: 500; letter-spacing: -.06em; word-spacing: .08em; transition: transform var(--slow) var(--ease); } @media (hover: hover) and (pointer: fine) { .ways a:hover b { transform: translateX(16px); } }
+  .ways { margin-top: clamp(56px, 7vw, 104px); } .ways li:last-child { border-bottom: 1px solid var(--rule); }
+  .ways :is(a, p) { --give: .985; display: grid; grid-template-columns: 1fr 5fr auto; align-items: center; gap: 4px 24px; padding: clamp(16px, 1.7vw, 24px) 0; } .ways b { font-size: clamp(1.75rem, 6vw, 5.5rem); line-height: 1.02; font-weight: 500; letter-spacing: -.06em; word-spacing: .08em; transition: transform var(--slow) var(--ease); } @media (hover: hover) and (pointer: fine) { .ways a:hover b { transform: translateX(16px); } }
   .ways :global(svg) { transition: transform var(--slow) var(--ease); } @media (hover: hover) and (pointer: fine) { .ways a:hover :global(svg) { transform: translateX(8px); } }
   .where { margin-top: 24px; font-size: 1.25rem; }
 
@@ -65,11 +65,13 @@ const ways = [
   .next .wrap { padding-block: var(--section) calc(var(--section) + var(--r-panel)); } .next h2 { max-width: 10em; }
   .rail { height: 2px; margin-top: clamp(56px, 7vw, 104px); background: var(--fg); } ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
   li h3 { font-size: clamp(1.625rem, 2.5vw, 2.25rem); line-height: 1; letter-spacing: -.05em; text-wrap: balance; } ol li { position: relative; padding-top: 32px; } ol li::before { content: ''; position: absolute; left: 0; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--indigo); } ol p { margin-top: 14px; text-wrap: pretty; }
+  /* The dots follow the line as it is drawn */
+  :global(.motion) ol li[data-in='play']::before { animation: s-pop .4s var(--ease) calc(var(--d, 0s) * 2 + .15s) backwards; }
 
   @media (max-width: 1023px) { .write .wrap { grid-template-columns: 1fr; } ol { grid-template-columns: 1fr 1fr; row-gap: 40px; } ol li:nth-child(n + 3)::before { display: none; } }
   @media (max-width: 767px) {
     .under p { font-size: 1.125rem; line-height: 1.6875rem; } .ways :is(a, p) { grid-template-columns: 1fr auto; } .ways .label { grid-column: 1 / -1; } .ways :global(svg) { width: 28px; height: 28px; }
     /* The line stands up beside the steps */
-    .rail { display: none; } ol { grid-template-columns: 1fr; margin-top: 48px; gap: 0; } ol li { padding: 0 0 36px 36px; border-left: 2px solid var(--fg); } ol li:last-child { padding-bottom: 0; } ol li::before, ol li:nth-child(n + 3)::before { display: block; left: -10px; top: 4px; } ol { padding-left: 9px; }
+    .rail { display: none; } ol { grid-template-columns: 1fr; margin-top: 48px; gap: 0; } ol li { padding: 0 0 36px 38px; } ol li::after { content: ''; position: absolute; left: 0; top: 4px; bottom: -4px; width: 2px; background: var(--fg); transform-origin: top; } ol li:last-child::after { bottom: 0; } :global(.motion) ol li[data-in='play']::after { animation: down var(--long) var(--ease) var(--d, 0s) backwards; } @keyframes down { from { transform: scaleY(0); } } ol li:last-child { padding-bottom: 0; } ol li::before, ol li:nth-child(n + 3)::before { display: block; left: -8px; top: 4px; z-index: 1; } ol { padding-left: 9px; }
   }
 </style>

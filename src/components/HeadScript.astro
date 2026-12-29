@@ -10,17 +10,20 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     root.classList.add('motion');
 
-    // The service card that leads to (or came from) the other page shares a name with that page's heading.
+    // The name of the service in the list that leads to (or came from) the other page grows into that page's heading.
     const path = (u) => new URL(u, location.href).pathname.replace(/\/$/, '');
     const pair = (other, t) => {
       const head = d.querySelector('[data-grown]');
       const seen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
       const card = [...d.querySelectorAll('a[data-grow]')].find((a) => path(a.href) === path(other) && seen(a));
-      const el = card || head;
+      const el = card ? card.querySelector('[data-name]') || card : head;
       if (!el) return;
+      if (el === head) head.dataset.in = 'done'; // one movement is enough
       el.style.viewTransitionName = 'service';
       t.finished.finally(() => { el.style.viewTransitionName = ''; });
     };
+    // Browsers that cannot do this between pages get a plain fade.
+    if (!('onpagereveal' in window) && d.referrer.startsWith(location.origin + '/')) root.classList.add('plain');
     addEventListener('pageswap', (e) => { if (e.viewTransition && e.activation?.entry?.url) pair(e.activation.entry.url, e.viewTransition); });
     addEventListener('pagereveal', (e) => { const from = window.navigation?.activation?.from?.url; if (e.viewTransition && from) pair(from, e.viewTransition); });
   })();

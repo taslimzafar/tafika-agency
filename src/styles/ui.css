@@ -199,15 +199,19 @@ html:not([data-ready]) *, html:not([data-ready]) *::before, html:not([data-ready
   [data-fold] { interpolate-size: allow-keywords; }
   [data-fold]::details-content { height: 0; overflow: clip; transition: height var(--slow) var(--ease), content-visibility var(--slow) allow-discrete; }
   [data-fold][open]::details-content { height: auto; }
+  [data-still] [data-fold]::details-content { transition: none; }
 }
 
 /* Page changes. A browser without them just loads the page. */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 ::view-transition { background: var(--page); }
-::view-transition-old(root) { animation: 110ms var(--ease-color) both vt-out; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: var(--base) var(--ease) both vt-in; mix-blend-mode: normal; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+/* The new page fades in over the old one, which stays as it is: between two pages of one colour nothing darkens. */
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: 220ms var(--ease-color) both r-fade; mix-blend-mode: normal; }
+/* The name of a service on its way from a list to the head of its page, and back. Old and new are as wide as each other all the way, so they read as one. */
+::view-transition-group(service) { animation-duration: .46s; animation-timing-function: var(--ease); }
+::view-transition-old(service), ::view-transition-new(service) { inset: 0; width: 100%; height: auto; margin-block: auto; animation-duration: .16s; animation-timing-function: var(--ease-color); }
+.plain body { animation: r-fade var(--base) var(--ease); }
 ::view-transition-group(top) { animation: none; }
 ::view-transition-old(top) { display: none; }
 ::view-transition-new(top) { animation: none; }

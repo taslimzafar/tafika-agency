@@ -131,11 +131,14 @@ Real photos that would help (the design is complete without them):
 # Touch and motion (branch `ui-redesign`)
 
 - [x] Stage 1: touch feel, shared motion code and the complete home page on phone, tablet and desktop
-- [ ] Stage 2: all other pages, page changes, speed work and final checks
+- [x] Stage 2: all other pages, page changes, speed work and final checks
 - [ ] New words, stage 1: only the count "1/3" under the three plans on a phone. It is hidden from screen readers. No other text changed
+- [x] New words, stage 2: none. The buttons "About SEO" and so on in the rows of the Services page were on the home page already
 - [ ] On a real Android phone: does each buzz fit (service, step, business type, swipe, sheet, form)? Strengths: `src/scripts/haptic.ts`
 - [ ] On a real iPhone, in Safari: swiping the scenes and plans, pulling the contact sheet down, the bar of the browser coming and going.
       There is no vibration for websites there
+- [ ] Also there: the rows of the Services and Solutions pages keep the tapped name under the finger, and the name of a service
+      grows into its page. Only a browser based on Chromium has been tested so far
 
 # Before going live
 

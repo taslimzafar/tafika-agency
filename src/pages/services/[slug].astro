@@ -16,7 +16,7 @@ const next = allServices[(allServices.findIndex((x) => x.slug === s.slug) + 1) %
 // The name is set as large as its length allows: short ones on one line, long ones on two.
 const size = s.name.length <= 5 ? 'xl' : s.name.length <= 9 ? 'l' : s.name.length <= 14 && !s.name.includes(' r') ? 'm' : 'two';
 ---
-<Base tone={g.tone} title={d.title} description={d.description}
+<Base tone={g.tone} from={next.group.tone} title={d.title} description={d.description}
   data={(abs) => [
     { '@type': 'Service', name: s.name, description: d.description, url: abs(`${serviceHref(s)}/`), provider: organisation(abs) },
     crumbs(abs, [['Home', '/'], ['Services', '/services/'], [s.name, `${serviceHref(s)}/`]]),
@@ -36,11 +36,11 @@ const size = s.name.length <= 5 ? 'xl' : s.name.length <= 9 ? 'l' : s.name.lengt
     </div>
   </section>
 
-  <section class="facts on-white" aria-labelledby="does">
+  <section class="facts on-white melt" style={`--from: var(--${g.tone})`} aria-labelledby="does">
     <div class="wrap">
       <h2 id="does" data-r="head">What is included</h2>
-      <ul class="does">{d.does.map(([t, x]) => <li data-r="fade"><h3>{t}</h3><p>{x}</p></li>)}</ul>
-      <div class="three">
+      <ul class="does">{d.does.map(([t, x]) => <li class="ruled" data-r="fade"><h3>{t}</h3><p>{x}</p></li>)}</ul>
+      <div class="three" data-r="cards">
         <div class="good"><h2>Good for</h2><p>{d.good}</p></div>
         <div><h2>You give</h2><ul>{d.needs.map((x) => <li>{x}</li>)}</ul></div>
         <div><h2>You get</h2><ul>{d.gets.map((x) => <li><Icon name="check" size={20} />{x}</li>)}</ul></div>
@@ -48,33 +48,33 @@ const size = s.name.length <= 5 ? 'xl' : s.name.length <= 9 ? 'l' : s.name.lengt
     </div>
   </section>
 
-  <section class="asked on-grey" aria-labelledby="asked">
+  <section class="asked on-grey melt" style="--from: var(--white)" aria-labelledby="asked">
     <div class="wrap">
       <h2 id="asked" data-r="head">Questions <span class="dim">people ask</span></h2>
-      <dl>{d.faq.map(([q, a]) => <div data-r="fade"><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+      <dl>{d.faq.map(([q, a]) => <div class="ruled" data-r="fade"><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
     </div>
   </section>
 
-  <section class="with" aria-labelledby="with">
+  <section class="with melt" style="--from: var(--grey)" aria-labelledby="with">
     <div class="wrap">
       <div class="top"><h2 id="with" data-r="head">Goes well with</h2><p>Each service works on its own. These three often make this one more useful.</p></div>
-      <ul>{d.pairs.map(findService).map((p) => (
-        <li class={`on-${p.group.tone}`}><a href={serviceHref(p)} data-grow><b>{p.name}</b><span>{p.line}</span><Icon name="arrow" size={28} /></a></li>
+      <ul data-r="cards">{d.pairs.map(findService).map((p) => (
+        <li class={`on-${p.group.tone}`}><a href={serviceHref(p)} data-grow><b data-name>{p.name}</b><span>{p.line}</span><Icon name="arrow" size={28} /></a></li>
       ))}</ul>
       <p class="unsure"><b>Not sure this is the right place to start?</b> Tell us what is bothering you. If another service would help more, or none of them would, we will say so.</p>
     </div>
   </section>
 
-  <a class:list={['next', `on-${next.group.tone}`]} href={serviceHref(next)} data-grow>
-    <span class="wrap"><span class="label">Next service</span><b>{next.name}</b><Icon name="arrow" size={96} /></span>
+  <a class:list={['next', 'melt', `on-${next.group.tone}`]} style="--from: var(--ink)" href={serviceHref(next)} data-grow>
+    <span class="wrap"><span class="label">Next service</span><b><i data-name>{next.name}</i></b><Icon name="arrow" size={96} /></span>
   </a>
 </Base>
 
 <style>
   .open { padding-top: calc(var(--header) + 8px); padding-bottom: calc(clamp(48px, 5vw, 80px) + var(--r-panel)); overflow: clip; }
   .trail { position: relative; z-index: 1; /* the tall letters below would catch its clicks */ }
-  .trail ol { display: flex; flex-wrap: wrap; font-size: 1rem; line-height: 1.5rem; color: var(--quiet); } .trail li + li::before { content: '/'; margin: 0 10px; } .trail a { padding: 6px 0; } @media (hover: hover) and (pointer: fine) { .trail a:hover { text-decoration: underline; text-underline-offset: 5px; } } .trail [aria-current] { color: var(--fg); }
-  h1 { margin: clamp(16px, 3svh, 36px) 0 0 -.05em; line-height: .84; letter-spacing: -.07em; text-wrap: balance; }
+  .trail ol { display: flex; flex-wrap: wrap; font-size: 1rem; line-height: 1.5rem; color: var(--quiet); } .trail li + li::before { content: '/'; margin: 0 10px; } .trail li { display: flex; align-items: center; min-height: 44px; } .trail a { padding: 10px 0; } @media (hover: hover) and (pointer: fine) { .trail a:hover { text-decoration: underline; text-underline-offset: 5px; } } .trail [aria-current] { color: var(--fg); }
+  h1 { width: fit-content; /* so that the name in a list can grow into it */ max-width: 100%; margin: clamp(10px, 2.4svh, 30px) 0 0 -.05em; line-height: .84; letter-spacing: -.07em; text-wrap: balance; }
   .xl { font-size: clamp(9rem, min(30vw, 46svh), 27rem); line-height: .78; } .l { font-size: clamp(5.4rem, min(23vw, 42svh), 21rem); line-height: .82; } .m { font-size: clamp(3.8rem, min(15vw, 32svh), 13.5rem); } .two { max-width: 100%; }
   h1.two { max-width: 6.5em; font-size: clamp(3.7rem, min(11.6vw, 21svh), 10.5rem); }
   .l + .two { margin-top: clamp(40px, 9svh, 100px); }
@@ -85,27 +85,28 @@ const size = s.name.length <= 5 ? 'xl' : s.name.length <= 9 ? 'l' : s.name.lengt
 
   .facts, .asked { position: relative; margin-top: calc(-1 * var(--r-panel)); border-radius: var(--r-panel) var(--r-panel) 0 0; } .facts > .wrap, .asked > .wrap { padding-block: var(--section) calc(var(--section) + var(--r-panel)); }
   .does { margin-top: clamp(40px, 5vw, 72px); }
-  .does li { display: grid; grid-template-columns: 7fr 5fr; gap: 8px 40px; align-items: baseline; padding: clamp(22px, 2.4vw, 34px) 0; border-top: 1px solid var(--rule); } .does li:last-child { border-bottom: 1px solid var(--rule); }
+  .does li { display: grid; grid-template-columns: 7fr 5fr; gap: 8px 40px; align-items: baseline; padding: clamp(22px, 2.4vw, 34px) 0; } .does li:last-child { border-bottom: 1px solid var(--rule); }
   .does h3 { font-size: clamp(1.875rem, 3.9vw, 3.5rem); line-height: 1; letter-spacing: -.055em; } .does p { text-wrap: pretty; }
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: clamp(72px, 9vw, 128px); }
   .three > div { border-top: 2px solid var(--fg); padding-top: 18px; } .three h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.035em; } .three ul { margin-top: 16px; } .three li { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); line-height: 1.5rem; } .three li :global(svg) { flex: none; margin-top: 2px; color: var(--indigo); }
   .good p { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 1.5rem; line-height: 1.875rem; font-weight: 500; letter-spacing: -.035em; text-wrap: pretty; }
 
-  .asked dl { margin-top: clamp(40px, 5vw, 72px); } .asked dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 48px; padding: clamp(24px, 2.6vw, 36px) 0; border-top: 1px solid var(--rule); }
+  .asked dl { margin-top: clamp(40px, 5vw, 72px); } .asked dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 48px; padding: clamp(24px, 2.6vw, 36px) 0; }
   dt { max-width: 14em; font-size: clamp(1.5rem, 2.5vw, 2.125rem); line-height: 1.1; font-weight: 500; letter-spacing: -.045em; text-wrap: balance; } dd { max-width: 34em; text-wrap: pretty; }
 
   .with { position: relative; margin-top: calc(-1 * var(--r-panel)); padding-block: var(--section); background: var(--page); border-radius: var(--r-panel) var(--r-panel) 0 0; }
   .top { display: grid; grid-template-columns: 7fr 5fr; gap: 20px 40px; align-items: end; } .top p { font-size: 1.25rem; color: var(--quiet); }
   .with ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(40px, 5vw, 72px); }
   .with li { border-radius: var(--r-panel); transition: transform var(--slow) var(--ease); } @media (hover: hover) and (pointer: fine) { .with li:hover { transform: translateY(-8px); } }
-  .with a { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; height: 100%; min-height: clamp(240px, 25vw, 340px); padding: clamp(22px, 2vw, 30px); } .with a:focus-visible { outline-color: var(--white); border-radius: var(--r-panel); } .with li b { font-size: clamp(2rem, 3.3vw, 3rem); line-height: .98; font-weight: 500; letter-spacing: -.055em; text-wrap: balance; } .with li span { max-width: 22em; line-height: 1.5rem; color: var(--quiet); }
+  .with a { --give: .985; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; height: 100%; min-height: clamp(240px, 25vw, 340px); padding: clamp(22px, 2vw, 30px); } .with a:focus-visible { outline-color: var(--white); border-radius: var(--r-panel); } .with li b { justify-self: start; font-size: clamp(2rem, 3.3vw, 3rem); line-height: .98; font-weight: 500; letter-spacing: -.055em; text-wrap: balance; } .with li span { max-width: 22em; line-height: 1.5rem; color: var(--quiet); }
   .unsure { max-width: 40em; margin-top: 40px; color: var(--quiet); } .unsure b { font-weight: 500; color: var(--fg); }
 
-  .next { position: relative; display: block; border-radius: var(--r-panel) var(--r-panel) 0 0; }
-  .next .wrap { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 14px 32px; padding-block: clamp(40px, 5vw, 72px) calc(clamp(48px, 6vw, 88px) + var(--r-panel)); } .next .label { grid-column: 1 / -1; }
+  i { display: inline-block; font-style: normal; } .next { --give: 1; position: relative; display: block; border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  .next .wrap { transition: scale .24s var(--ease); } .next[data-down] .wrap { scale: .985; transition-duration: .08s; } .next .wrap { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 14px 32px; padding-block: clamp(40px, 5vw, 72px) calc(clamp(48px, 6vw, 88px) + var(--r-panel)); } .next .label { grid-column: 1 / -1; }
   .next b { font-size: clamp(2.75rem, 10vw, 9rem); line-height: .88; font-weight: 500; letter-spacing: -.065em; text-wrap: balance; } .next :global(svg) { width: clamp(40px, 7vw, 96px); height: auto; transition: transform var(--slow) var(--ease); } @media (hover: hover) and (pointer: fine) { .next:hover :global(svg) { transform: translateX(16px); } } .next:focus-visible { outline-offset: -10px; border-radius: var(--r-panel); }
 
-  @media (max-width: 1023px) { div.two { grid-template-columns: 1fr; gap: 40px; } .three { grid-template-columns: 1fr 1fr; } .good { grid-column: 1 / -1; } .with ul { grid-template-columns: 1fr; } .with a { min-height: 0; } }
+  @media (max-width: 1023px) { div.two { grid-template-columns: 1fr; gap: 40px; } .three { grid-template-columns: 1fr 1fr; } .good { grid-column: 1 / -1; } .with ul { gap: 12px; } .with a { min-height: 230px; padding: 22px 20px; } .with li b { font-size: 1.75rem; } }
+  @media (max-width: 719px) { .with ul { grid-template-columns: 1fr; } .with a { min-height: 0; } .with li b { font-size: 2rem; } }
   @media (max-width: 767px) {
     .xl { font-size: 37vw; } .l { font-size: 21.8vw; } .m { font-size: 16.4vw; } h1.two { font-size: 16vw; }
     .intro { font-size: 1.125rem; line-height: 1.6875rem; } .pic :global(.frame) { height: auto; min-height: 500px; display: grid; }

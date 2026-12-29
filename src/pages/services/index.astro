@@ -4,7 +4,7 @@ import Sample from '../../components/Sample.astro';
 import { groups, serviceHref } from '../../data/services';
 import Base from '../../layouts/Base.astro';
 ---
-<Base tone="ink" title="Services: search, creative and ads" description="SEO, AI search visibility, brand identity, video, paid ads, websites and more. See all 14 Tafika services, with what each includes and what you get.">
+<Base tone="ink" from="coral" title="Services: search, creative and ads" description="SEO, AI search visibility, brand identity, video, paid ads, websites and more. See all 14 Tafika services, with what each includes and what you get.">
   <section class="open">
     <div class="wrap">
       <h1 data-r="head" data-in="play">Three jobs. <span class="dim">One team.</span></h1>
@@ -13,21 +13,28 @@ import Base from '../../layouts/Base.astro';
         <p><b>Not sure where to begin?</b> Tell us the problem. We will name the service. <a href="/contact" data-talk>Talk to us</a></p>
       </div>
       {/* The three bands stand behind each other like folders; these are their tabs. */}
-      <ul class="tabs" aria-label="Kinds of service">{groups.map((g) => <li class={`on-${g.tone}`}><a href={`#${g.id}`}><b>{g.verb}</b><span class="label">{g.services.length} services</span></a></li>)}</ul>
+      <ul class="tabs" aria-label="Kinds of service">{groups.map((g, i) => <li class={`on-${g.tone}`} style={`--n:${i}`}><a href={`#${g.id}`}><b>{g.verb}</b><span class="label">{g.services.length} services</span></a></li>)}</ul>
     </div>
   </section>
 
-  {groups.map((g) => (
-    <section class:list={['band', `on-${g.tone}`]} id={g.id} aria-labelledby={`${g.id}-title`} data-peek>
+  {groups.map((g, n) => (
+    <section class:list={['band', `on-${g.tone}`, n > 0 && 'melt']} style={n > 0 && `--from: var(--${groups[n - 1].tone})`} id={g.id} aria-labelledby={`${g.id}-title`} data-peek>
       <div class="wrap">
         <div class="head">
-          <h2 id={`${g.id}-title`}>{g.verb}</h2>
-          <div class="why"><p class="big">{g.panelTitle}</p><p>{g.panelText}</p></div>
+          <h2 id={`${g.id}-title`} data-r="head">{g.verb}</h2>
+          <div class="why" data-r="body"><p class="big">{g.panelTitle}</p><p>{g.panelText}</p></div>
         </div>
         <div class="body">
           <div class="views">{g.services.map((s, i) => <div class="view" data-view data-on={i === 0 ? '' : undefined}><Sample slug={s.slug} /></div>)}</div>
           <ul class="rows">{g.services.map((s, i) => (
-            <li><a href={serviceHref(s)} data-grow data-row data-on={i === 0 ? '' : undefined}><b>{s.name}</b><Icon name="arrow" size={32} /><span>{s.line}</span></a></li>
+            <li class="ruled" data-r="fade" data-open={i === 0 ? '' : undefined}>
+              <a class="row" href={serviceHref(s)} data-grow data-bar data-on={i === 0 ? '' : undefined}><b><i data-name>{s.name}</i></b><Icon name="arrow" size={32} /><Icon name="down" size={28} /><span>{s.line}</span></a>
+              {/* Phones and tablets: the sample opens here (src/scripts/peek.ts) */}
+              <div class="more" id={`more-${i}-${g.id}`}><div class="fold">
+                <div class="slot" data-slot data-row></div>
+                <a class:list={['btn', g.id === 'see' ? 'btn--white' : 'btn--ink']} href={serviceHref(s)}>About {s.name} <Icon name="arrow" /></a>
+              </div></div>
+            </li>
           ))}</ul>
         </div>
       </div>
@@ -61,18 +68,28 @@ import Base from '../../layouts/Base.astro';
   .views { position: sticky; top: calc(var(--header) + 16px); display: grid; height: min(560px, 100svh - var(--header) - 48px); }
   .view { grid-area: 1 / 1; min-width: 0; visibility: hidden; } .view[data-on] { visibility: visible; } .view :global(.frame) { height: 100%; }
   :global(.motion .view[data-new] .frame) { animation: open var(--long) var(--ease); }
-  .rows li { border-top: 1px solid var(--rule); } .rows li:last-child { border-bottom: 1px solid var(--rule); }
-  .rows a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 24px; padding: clamp(20px, 2.1vw, 30px) 0; }
-  .rows b { font-size: clamp(2rem, 4.2vw, 3.875rem); line-height: 1.02; font-weight: 500; letter-spacing: -.055em; transition: transform var(--slow) var(--ease); } .rows span { grid-column: 1; color: var(--quiet); transition: transform var(--slow) var(--ease); }
-  .rows :global(svg) { opacity: 0; transform: translateX(-16px); transition: opacity var(--base) var(--ease), transform var(--slow) var(--ease); }
-  .rows a[data-on] :is(b, span) { transform: translateX(16px); } @media (hover: hover) and (pointer: fine) { .rows a:hover :is(b, span) { transform: translateX(16px); } } .rows a:is(:focus-visible, [data-on]) :global(svg) { opacity: 1; transform: none; } @media (hover: hover) and (pointer: fine) { .rows a:hover :global(svg) { opacity: 1; transform: none; } }
-  :global(html:not(.js)) .rows :global(svg) { opacity: 1; transform: none; } :global(html:not(.js)) .rows a[data-on] :is(b, span) { transform: none; }
+  .rows li:last-child { border-bottom: 1px solid var(--rule); }
+  .row { --give: .985; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 24px; padding: clamp(20px, 2.1vw, 30px) 0; }
+  i { display: inline-block; font-style: normal; } .rows b { justify-self: start; font-size: clamp(2rem, 4.2vw, 3.875rem); line-height: 1.02; font-weight: 500; letter-spacing: -.055em; transition: transform var(--slow) var(--ease); } .row span { grid-column: 1; color: var(--quiet); transition: transform var(--slow) var(--ease); }
+  .row :global(svg) { grid-area: 1 / 2; opacity: 0; transform: translateX(-16px); transition: opacity var(--base) var(--ease), transform var(--slow) var(--ease); } .row :global(svg:nth-of-type(2)), .more { display: none; }
+  .row[data-on] :is(b, span) { transform: translateX(16px); } @media (hover: hover) and (pointer: fine) { .row:hover :is(b, span) { transform: translateX(16px); } } .row:is(:focus-visible, [data-on]) :global(svg) { opacity: 1; transform: none; } @media (hover: hover) and (pointer: fine) { .row:hover :global(svg) { opacity: 1; transform: none; } }
+  :global(html:not(.js)) .row :global(svg) { opacity: 1; transform: none; } :global(html:not(.js)) .row[data-on] :is(b, span) { transform: none; }
 
-  /* No pointer to preview with, and no room beside the list */
-  @media (max-width: 1023px) { .body { display: block; } .views { display: none; } .rows a :global(svg) { opacity: 1; transform: none; } .rows a[data-on] :is(b, span) { transform: none; } }
+  /* The three folders come up one after another when the page opens */
+  :global(.motion) .tabs li { animation: folder var(--long) var(--ease) calc(.12s + var(--n) * var(--stagger)) backwards; } @keyframes folder { from { transform: translateY(100%); } }
+
+  /* No pointer to preview with, and no room beside the list: a row opens its sample below its name. Without scripts it stays a link. */
+  @media (max-width: 1023px) {
+    .band { overflow-anchor: none; } .body { display: block; } .views { display: none; } .row :global(svg) { opacity: 1; transform: none; } .row[data-on] :is(b, span) { transform: none; }
+    :global(.js) .row :global(svg:nth-of-type(1)) { display: none; } :global(.js) .row :global(svg:nth-of-type(2)) { display: block; } :global(.js) [data-open] > .row :global(svg) { transform: rotate(180deg); }
+    :global(.js) .more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--slow) var(--ease), visibility 0s var(--slow); } .fold { min-height: 0; overflow: hidden; }
+    :global(.js) [data-open] > .more { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--slow) var(--ease); }
+    .slot { height: 624px; } .slot .view { height: 100%; visibility: visible; } .fold .btn { margin: 16px 0 32px; } .slot :global(.frame) { content-visibility: auto; }
+  }
+  @media (max-width: 639px) { .slot { height: 448px; } .more { margin-inline: calc(var(--edge) - var(--pad)); } .fold .btn { margin: 14px 0 28px calc(var(--pad) - var(--edge)); } }
   @media (max-width: 767px) {
     .under { grid-template-columns: 1fr; font-size: 1.125rem; line-height: 1.625rem; } .head { grid-template-columns: 1fr; } h2 { font-size: 36vw; }
     .tabs { gap: 6px; } .tabs a { flex-direction: column; gap: 2px; padding: 14px 14px 60px; } .tabs .label { padding: 0; font-size: .75rem; }
-    .rows :global(svg) { width: 24px; height: 24px; }
+    .row :global(svg) { width: 24px; height: 24px; }
   }
 </style>

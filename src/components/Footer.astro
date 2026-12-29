@@ -59,6 +59,7 @@ const direct = [
 
   /* Room for a finger */
   @media (max-width: 1023px), (any-pointer: coarse) { .cols a { padding: 10px 24px 10px 0; } .cols li + li { margin-top: 8px; } .cols p { margin-bottom: 4px; } .legal { align-items: center; } .legal a { padding: 10px 0; margin-block: -8px; } }
-  @media (max-width: 1023px) { .reach { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 639px) { .reach { gap: 40px; margin-top: 40px; } .cols { gap: 28px 20px; margin-top: 56px; padding-top: 26px; } .cols a { padding-right: 0; } .legal { margin-top: 36px; } .direct a { grid-template-columns: 1fr auto; padding: 13px 0; } .direct .label { grid-column: 1 / -1; } .direct b { font-size: 1.375rem; } }
+  @media (max-width: 1023px) { .reach { gap: 40px; } .direct a { grid-template-columns: 1fr auto; padding: 14px 0; } .direct .label { grid-column: 1 / -1; } .direct b { font-size: 1.375rem; } .cols { gap: 40px 20px; } .cols a { padding-right: 0; } }
+  @media (max-width: 719px) { .reach { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 639px) { .reach { gap: 40px; margin-top: 40px; } .cols { gap: 28px 20px; margin-top: 56px; padding-top: 26px; } .legal { margin-top: 36px; } .direct a { padding: 13px 0; } }
 </style>

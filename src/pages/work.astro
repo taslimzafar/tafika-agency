@@ -4,7 +4,7 @@ import Sample from '../components/Sample.astro';
 import { cases, steps } from '../data/work';
 import Base from '../layouts/Base.astro';
 ---
-<Base tone="indigo" title="How we work, step by step" description="Six steps from the first call to the report. See what Tafika does at each one, what we need from you and what you keep, whatever you decide.">
+<Base tone="indigo" from="lime" title="How we work, step by step" description="Six steps from the first call to the report. See what Tafika does at each one, what we need from you and what you keep, whatever you decide.">
   <section class="open on-indigo">
     <div class="wrap">
       <h1 data-r="head" data-in="play">No mystery between hello and done.</h1>
@@ -34,7 +34,7 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <section class="show on-lime" aria-labelledby="show">
+  <section class="show on-lime melt" style="--from: var(--indigo)" aria-labelledby="show">
     <div class="wrap">
       <h2 id="show" class="label">Work we can show</h2>
       {cases.length ? (

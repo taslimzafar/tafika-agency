@@ -39,5 +39,6 @@ const marks = [
   @container (max-width: 640px) { .two { grid-template-columns: 1fr; } .check { display: none; } }
   @container (max-width: 440px) { .r { padding: 14px 16px; } .you h4 { font-size: 1.375rem; } .dim .d, .also { display: none; } .results { margin-inline: -8px; } .r { padding-inline: 8px; } .you { padding-inline: 14px; } .tabs { gap: 18px; } .search { font-size: 1rem; padding: 11px 16px; } }
   /* The shorter frame in the row on the home page */
+  @media (max-width: 1023px) { :global([data-slot]) .also { display: none; } }
   @media (max-width: 639px) { :global([data-row]) .tabs { display: none; } :global([data-row]) .r { padding-block: 9px; } :global([data-row]) .you { padding-block: 14px; } :global([data-row]) .results { margin-bottom: 26px; } :global([data-row]) .two { margin-top: 4px; } }
 </style>

@@ -8,14 +8,14 @@ const links = [
   { label: 'Contact', href: '/contact', text: 'Tell us what you were looking for' },
 ];
 ---
-<Base tone="indigo" foot="short" title="Page not found" description="This page does not exist." noindex>
+<Base tone="indigo" foot="short" from="indigo" title="Page not found" description="This page does not exist." noindex>
   <section class="lost on-indigo">
     <div class="wrap">
       <div class="box" data-r="body" data-in="play"><span>The page you asked for</span><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="m18 18 7 7" /></svg></div>
       <h1 data-r="head" data-in="play">We looked. It is not here.</h1>
       <div class="two">
         <p>The page may have moved, or the address may have a typing mistake in it. One of these might help.</p>
-        <ul>{links.map((l) => <li><a href={l.href}><b>{l.label}</b><span>{l.text}</span><Icon name="arrow" size={28} /></a></li>)}</ul>
+        <ul>{links.map((l) => <li class="ruled" data-r="fade"><a href={l.href}><b>{l.label}</b><span>{l.text}</span><Icon name="arrow" size={28} /></a></li>)}</ul>
       </div>
     </div>
   </section>
@@ -25,7 +25,9 @@ const links = [
   .box { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 560px; padding: 16px 24px 16px 28px; background: var(--white); color: var(--ink); border-radius: var(--r-pill); font-size: 1.25rem; font-weight: 500; letter-spacing: -.025em; } .box svg { flex: none; }
   h1 { max-width: 7em; margin-top: clamp(32px, 5vh, 64px); font-size: clamp(3.5rem, min(13vw, 25svh), 12.5rem); line-height: .87; letter-spacing: -.065em; }
   .two { display: grid; grid-template-columns: 5fr 7fr; gap: 32px 48px; margin-top: clamp(40px, 6vh, 72px); } .two > p { max-width: 24em; font-size: 1.25rem; line-height: 1.75rem; text-wrap: pretty; }
-  li { border-top: 1px solid var(--rule); } li:last-child { border-bottom: 1px solid var(--rule); } a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 24px; padding: 18px 0; --give: .985; transition: color var(--tint) var(--ease-color), var(--press); } a[data-down] { color: var(--lime); } @media (hover: hover) and (pointer: fine) { a:hover { color: var(--lime); } }
+  /* The search is typed once */
+  .box span { display: inline-block; } :global(.motion) .box span { animation: s-wipe .8s steps(22) .1s backwards; }
+  li:last-child { border-bottom: 1px solid var(--rule); } a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 24px; padding: 18px 0; --give: .985; transition: color var(--tint) var(--ease-color), var(--press); } a[data-down] { color: var(--lime); } @media (hover: hover) and (pointer: fine) { a:hover { color: var(--lime); } }
   b { font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1; font-weight: 500; letter-spacing: -.055em; } a span { grid-row: 2; color: var(--quiet); } a :global(svg) { grid-area: 1 / 2 / 3 / 3; transition: transform var(--base) var(--ease); } @media (hover: hover) and (pointer: fine) { a:hover :global(svg) { transform: translateX(6px); } }
   @media (max-width: 767px) { .two { grid-template-columns: 1fr; } .two > p { font-size: 1.125rem; line-height: 1.6875rem; } .box { font-size: 1.125rem; } }
 </style>

@@ -7,12 +7,12 @@ import Base from '../layouts/Base.astro';
 const pieces = [['What you learn', 'indigo'], ['What you say', 'lime'], ['Where you say it', 'coral']];
 const [size, ...unit] = (about.team ?? '').split(' ');
 ---
-<Base tone="white" title="About us: one team for the whole job" description="Why Tafika keeps research, creative and ads in one team instead of three, and the four things you can hold us to when we work together." data={(abs) => [organisation(abs)]}>
+<Base tone="white" from={about.people.length ? 'lime' : 'grey'} title="About us: one team for the whole job" description="Why Tafika keeps research, creative and ads in one team instead of three, and the four things you can hold us to when we work together." data={(abs) => [organisation(abs)]}>
   <section class="open on-white">
     <div class="wrap">
       <h1 data-r="head" data-in="play">One team <span class="dim">for the whole job.</span></h1>
       <p class="say" data-r="body" data-in="play">We research, make and run marketing under one roof, so that what you learn, what you say and where you say it belong together.</p>
-      <ul class="pieces">{pieces.map(([t, tone], i) => <li class={`on-${tone}`} style={`--n:${i}`}>{t}</li>)}</ul>
+      <ul class="pieces" data-r="meet">{pieces.map(([t, tone], i) => <li class={`on-${tone}`} style={`--n:${i}`}>{t}</li>)}</ul>
     </div>
   </section>
 
@@ -21,7 +21,7 @@ const [size, ...unit] = (about.team ?? '').split(' ');
     <div>{about.story.map((p) => <p data-r="fade">{p}</p>)}</div>
   </section>
 
-  <section class="facts on-indigo" aria-label="Facts">
+  <section class="facts on-indigo melt" style="--from: var(--white)" aria-label="Facts">
     <div class="wrap">
       <dl>
         <div><dt>Started</dt><dd data-r="head">{about.started ?? <Ph what="year" />}</dd></div>
@@ -32,19 +32,19 @@ const [size, ...unit] = (about.team ?? '').split(' ');
     </div>
   </section>
 
-  <section class="hold on-grey" aria-labelledby="hold">
+  <section class="hold on-grey melt" style="--from: var(--indigo)" aria-labelledby="hold">
     <div class="wrap">
       <h2 id="hold" data-r="head">Four things <span class="dim">you can hold us to.</span></h2>
-      <ul>{about.beliefs.map((b) => <li data-r="fade"><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
+      <ul>{about.beliefs.map((b) => <li class="ruled" data-r="fade"><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
     </div>
   </section>
 
   {/* Shown once src/data/about.ts names real people. */}
   {about.people.length > 0 && (
-    <section class="people on-lime" aria-labelledby="people">
+    <section class="people on-lime melt" style="--from: var(--grey)" aria-labelledby="people">
       <div class="wrap">
-        <h2 id="people">Who you will work with</h2>
-        <ul>{about.people.map((p) => <li data-r="fade"><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+        <h2 id="people" data-r="head">Who you will work with</h2>
+        <ul>{about.people.map((p) => <li class="ruled" data-r="fade"><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
       </div>
     </section>
   )}
@@ -60,7 +60,8 @@ const [size, ...unit] = (about.team ?? '').split(' ');
   .pieces li { position: relative; z-index: calc(3 - var(--n)); display: flex; align-items: flex-end; min-height: clamp(260px, 30vw, 440px); padding: clamp(20px, 2.4vw, 36px); padding-left: clamp(20px, 2.4vw, 36px); font-size: clamp(2rem, 4.3vw, 4rem); line-height: .95; font-weight: 500; letter-spacing: -.06em; text-wrap: balance; }
   .pieces li:first-child { border-radius: var(--r-panel) 0 0 var(--r-panel); } .pieces li:last-child { border-radius: 0 var(--r-panel) var(--r-panel) 0; }
   .pieces li:not(:last-child)::after { content: ''; position: absolute; left: calc(100% - var(--tab) * .28); top: 32%; width: var(--tab); height: var(--tab); margin-top: calc(var(--tab) / -2); border-radius: 50%; background: inherit; }
-  :global(.motion) .pieces li { animation: meet 900ms var(--ease) .35s backwards; }
+  /* They come together once, when they are seen */
+  :global(.motion) .pieces[data-in='play'] li { animation: meet var(--long) var(--ease) .1s backwards; }
   @keyframes meet { from { opacity: 0; transform: translate(calc((var(--n) - 1) * 90px), calc((1 - var(--n)) * 26px)) rotate(calc((var(--n) - 1) * 3deg)); } }
 
   .story { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; padding-block: var(--section) calc(var(--section) + var(--r-panel)); }
@@ -73,13 +74,14 @@ const [size, ...unit] = (about.team ?? '').split(' ');
   dt { font-size: 1.125rem; color: var(--quiet); } dd { margin: clamp(16px, 2.4vw, 40px) 0 0 -.04em; font-size: clamp(5rem, 18.5vw, 17rem); line-height: .8; font-weight: 500; letter-spacing: -.075em; } .city dd { margin-top: clamp(20px, 3vw, 48px); font-size: clamp(3.4rem, 14.8vw, 14.5rem); line-height: .86; white-space: nowrap; }
 
   .hold .wrap, .people .wrap { padding-block: var(--section) calc(var(--section) + var(--r-panel)); }
-  .hold ul { margin-top: clamp(48px, 6vw, 88px); } .hold li { display: grid; grid-template-columns: 7fr 5fr; gap: 10px 40px; align-items: baseline; padding: clamp(24px, 2.6vw, 38px) 0; border-top: 1px solid var(--rule); } .hold li:last-child { border-bottom: 1px solid var(--rule); }
+  .hold ul { margin-top: clamp(48px, 6vw, 88px); } .hold li { display: grid; grid-template-columns: 7fr 5fr; gap: 10px 40px; align-items: baseline; padding: clamp(24px, 2.6vw, 38px) 0; } .hold li:last-child { border-bottom: 1px solid var(--rule); }
   .hold h3 { font-size: clamp(2rem, 5vw, 4.5rem); line-height: .96; letter-spacing: -.06em; } .hold p { font-size: 1.25rem; line-height: 1.75rem; text-wrap: pretty; }
-  .people h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.035em; } .people ul { margin-top: clamp(28px, 3vw, 44px); } .people li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 32px; padding: clamp(14px, 1.6vw, 24px) 0; border-top: 1px solid var(--rule); } .people li:last-child { border-bottom: 1px solid var(--rule); }
+  .people h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.035em; } .people ul { margin-top: clamp(28px, 3vw, 44px); } .people li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 32px; padding: clamp(14px, 1.6vw, 24px) 0; } .people li:last-child { border-bottom: 1px solid var(--rule); }
   .people h3 { margin-left: -.04em; font-size: clamp(3rem, 10vw, 9.5rem); line-height: .92; letter-spacing: -.068em; } .people li p { font-size: 1.25rem; }
 
   @media (max-width: 767px) {
     .say { font-size: 1.125rem; line-height: 1.6875rem; } .story, .hold li { grid-template-columns: 1fr; } .story p, .hold p { font-size: 1.125rem; line-height: 1.75rem; }
+    :global(.motion) .pieces[data-in='play'] li { animation-name: meet-up; } @keyframes meet-up { from { opacity: 0; transform: translateY(calc((var(--n) - 1) * 16px)); } }
     .pieces { grid-template-columns: 1fr; --tab: 72px; } .pieces li { min-height: 148px; font-size: 2.375rem; } .pieces li:first-child { border-radius: var(--r-panel) var(--r-panel) 0 0; } .pieces li:last-child { border-radius: 0 0 var(--r-panel) var(--r-panel); }
     .pieces li:not(:last-child)::after { left: auto; right: 15%; top: calc(100% - var(--tab) * .28); margin: 0; }
     dl { grid-template-columns: 1fr 1fr; } dl div:first-child { grid-column: 1 / -1; } dd { font-size: 27vw; } dl div:first-child dd { font-size: 39vw; } .city dd { font-size: 14.6vw; }
