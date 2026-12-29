@@ -1,6 +1,7 @@
 ---
 /** Runs before the first paint, so nothing flashes. Small on purpose: it is part of every page. */
 ---
+<style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <script is:inline>
   (() => {
     const d = document, root = d.documentElement;

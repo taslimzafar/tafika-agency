@@ -202,8 +202,7 @@ html:not([data-ready]) *, html:not([data-ready]) *::before, html:not([data-ready
   [data-still] [data-fold]::details-content { transition: none; }
 }
 
-/* Page changes. A browser without them just loads the page. */
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* Page changes. The rule that switches them on is in HeadScript.astro, so that it is there before any file. */
 ::view-transition { background: var(--page); }
 /* The new page fades in over the old one, which stays as it is: between two pages of one colour nothing darkens. */
 ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
