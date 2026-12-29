@@ -1,0 +1,133 @@
+/* The new design system. In stage 2 it replaces tokens.css and base.css. */
+@font-face {
+  font-family: 'Mona Sans'; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Type */
+  --sans: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --hero: clamp(3rem, 9.5vw, 8.75rem);
+  --h2: clamp(2.25rem, 4.8vw, 4.25rem);
+  --closing: clamp(3rem, 7.8vw, 7rem);
+  --verb: clamp(8.5rem, 21vw, 19rem);
+
+  /* Colour. The three service colours are used flat, in large areas. */
+  --white: #ffffff;
+  --grey: #f3f3f1;
+  --ink: #0b0c12;
+  --indigo: #5048e5;
+  --lime: #b2fb3c;
+  --coral: #ff6b4a;
+  --quiet: #5f616b;       /* smaller text on white and grey */
+  --rule: #d8d8d4;        /* lines on white and grey */
+  --on-ink: #b9bac4;      /* smaller text on ink */
+  --rule-ink: #33353f;    /* lines on ink */
+
+  /* What the page is made of. Look B turns these round. */
+  --page: var(--white);
+  --fg: var(--ink);
+
+  /* Shape */
+  --r-panel: 28px;
+  --r-card: 16px;
+  --r-pill: 999px;
+  --lift: 0 28px 60px -28px rgb(11 12 18 / .45); /* the one shadow, only under floating scenes */
+
+  /* Layout */
+  --wrap: 1440px;
+  --pad: 40px;
+  --edge: 16px;           /* from the screen to a coloured panel */
+  --section: 160px;
+  --header: 88px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22, 1, .36, 1);        /* things that enter or move */
+  --ease-color: cubic-bezier(.65, 0, .35, 1);  /* things that change colour */
+  --fast: .2s;
+  --base: .3s;
+  --slow: .5s;
+  --long: .9s;
+  --stagger: 70ms;
+}
+@media (max-width: 1023px) { :root { --pad: 28px; --header: 76px; --section: 120px; } }
+@media (max-width: 639px) { :root { --pad: 20px; --edge: 8px; --section: 96px; --header: 68px; --r-panel: 24px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 8px); }
+body {
+  margin: 0; background: var(--page); color: var(--fg);
+  font: 400 1.125rem/1.75rem var(--sans); letter-spacing: -.01em; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-weight: 500; }
+h1 { font-size: var(--hero); line-height: .92; letter-spacing: -.05em; }
+h2 { font-size: var(--h2); line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+::selection { background: var(--lime); color: var(--ink); }
+
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+.label { font: 400 .8125rem/1.25rem var(--mono); letter-spacing: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px;
+  border: 1.5px solid transparent; border-radius: var(--r-pill); font: 500 1.0625rem/1 var(--sans); letter-spacing: -.015em; white-space: nowrap;
+  transition: background-color var(--fast) var(--ease-color), border-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color);
+}
+.btn svg { transition: transform var(--base) var(--ease); }
+.btn:hover svg { transform: translateX(4px); }
+.btn:focus-visible { border-radius: var(--r-pill); }
+.btn--ink { background: var(--ink); color: var(--white); } .btn--ink:hover { background: var(--indigo); }
+.btn--white { background: var(--white); color: var(--ink); } .btn--white:hover { background: var(--lime); }
+.btn--line { border-color: currentColor; } .btn--line:hover { background: var(--fg); border-color: var(--fg); color: var(--page); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 14px 22px; background: var(--ink); color: var(--white); border-radius: var(--r-pill); }
+.skip:focus { top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Motion. The `motion` class is set in the page head, only when scripts run and motion is welcome. ---------- */
+
+/* While a page is still arriving nothing may fade from the browser's own styles to ours (the menu would flash). */
+html:not([data-ready]) *, html:not([data-ready]) *::before, html:not([data-ready]) *::after { transition: none !important; }
+
+/* Reveals, once each: data-r = head | body | fade | pic | line. src/scripts/motion.ts adds data-in. */
+.motion [data-r]:not([data-in]) { opacity: 0; }
+.motion [data-r][data-in='play'] { animation: r-fade var(--slow) var(--ease) backwards; animation-delay: var(--d, 0s); }
+.motion [data-r='head'][data-in='play'] { animation-name: r-head; animation-duration: var(--long); }
+.motion [data-r='body'][data-in='play'] { animation-name: r-body; animation-duration: var(--long); }
+.motion [data-r='pic'][data-in='play'] { animation-name: r-pic; animation-duration: var(--long); }
+.motion [data-r='line'][data-in='play'] { animation-name: r-line; animation-duration: var(--long); transform-origin: left; }
+@keyframes r-fade { from { opacity: 0; } }
+@keyframes r-head { from { opacity: 0; transform: translateY(24px); } }
+@keyframes r-body { from { opacity: 0; transform: translateY(14px); } }
+@keyframes r-pic { from { clip-path: inset(0 0 100%); transform: scale(1.04); } to { clip-path: inset(0); } }
+@keyframes r-line { from { transform: scaleX(0); } }
+@media print { [data-r] { opacity: 1 !important; } }
+
+/* Page changes. A browser without them just loads the page. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition { background: var(--page); }
+::view-transition-old(root) { animation: 110ms var(--ease-color) both vt-out; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: var(--base) var(--ease) both vt-in; mix-blend-mode: normal; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+::view-transition-group(top) { animation: none; }
+::view-transition-old(top) { display: none; }
+::view-transition-new(top) { animation: none; }

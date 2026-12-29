@@ -55,19 +55,39 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 - [ ] Link preview picture (`public/preview.jpg`), made from `art/preview-card.astro`. Make it and the icons again if
       the headline or the logo changes
 
-# Motion redesign (branch `motion-redesign`, not online)
+# New design (branch `ui-redesign`, not online)
 
-New words that need your yes:
-
-- [ ] The four loose ends in the opening picture (`loose` in `src/data/home.ts`): "Old website", "Random posts",
-      "Boosted ads", "Unanswered messages"
+Stage 1 is two looks on the same system: `/look-a` (light) and `/look-b` (bold). One of them becomes the site.
 
 To choose:
 
-- [ ] Headline in Newsreader (home page) or in Geist (`/hero-geist`). Then delete `src/pages/hero-geist.astro`, its name in
-      the `pack` command, and `face` / `.sans` in `src/components/Hero.astro`
+- [ ] Look A or look B
 
-Gone from the opening: the six pictures with their notes, which the thread replaces.
+New or changed words that need your yes:
+
+- [ ] Under the headline: "We find out where you stand, make what is missing, and keep it running week after week."
+- [ ] Menu: "How we work" and "About" (were inside "Resources" and "Company")
+- [ ] The four loose ends in the opening picture (`loose` in `src/data/home.ts`): "Old website", "Random posts",
+      "Boosted ads", "Unanswered messages"
+- [ ] The closing line "Tell us what you want more of." (already in the contact window) now ends every page
+
+Made-up examples inside the pictures. All carry "[Sample]" and speak about "Your shop", "Shop A", "Shop B", "Shop C":
+
+- [ ] Opening picture (`src/components/ui/Stage.astro`): the old website, "Happy Monday" post, "Your post is boosted / Shown to
+      Everyone / Goal Not set", "Hi, are you open today?", the search result "Shoe repair, ready the same day", the page
+      "Worn out is not the end." and the chat about a heel
+- [ ] SEO (`src/components/ui/see/Results.astro`): three search results and "What we check"
+- [ ] AI search visibility (`Answer.astro`): "Which shoe repair shop is open on Sunday?", "You are not named."
+- [ ] Competitor research (`Compare.astro`): "What each shop tells a buyer", "An opening."
+- [ ] Brand research (`Words.astro`): "How buyers describe you", with the made-up figures the site already used
+
+Real photos that would help (the design is complete without them):
+
+- [ ] The four of you at work, 2400 x 1600, for About
+- [ ] A table or wall during planning, with real notes, 2400 x 1350, for How we work
+- [ ] Hands at work on a layout or a camera, 1600 x 2000, for Make
+- [ ] The first client's product or shop, with written permission, 2400 x 1600
+- [ ] The street or building in Greater Noida, 1600 x 1200, for Contact
 
 # Before going live
 

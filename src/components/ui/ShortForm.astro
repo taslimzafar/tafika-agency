@@ -1,0 +1,43 @@
+---
+/** Three questions. Works with src/scripts/forms.ts, which never claims to have sent anything it has not. */
+import Icon from '../Icon.astro';
+import Ph from '../Ph.astro';
+import { site } from '../../data/site';
+const mode = site.formEndpoint ? 'send' : site.email ? 'mail' : 'off';
+---
+<form aria-label="Contact" method="post" action={site.formEndpoint ?? undefined} data-contact data-mode={mode} data-email={site.email}>
+  <div>
+    <label for="short-name">Your name</label>
+    <input id="short-name" name="Name" autocomplete="name" required data-missing="Please tell us your name." aria-describedby="short-name-error" />
+    <p class="error" id="short-name-error" hidden></p>
+  </div>
+  <div>
+    <label for="short-email">Work email</label>
+    <input id="short-email" name="Email" type="email" autocomplete="email" required data-missing="We need an email to reply to." aria-describedby="short-email-error" />
+    <p class="error" id="short-email-error" hidden></p>
+  </div>
+  <div>
+    <label for="short-message">What you sell, and what you want more of</label>
+    <input id="short-message" name="Message" />
+  </div>
+  {/* Turned on by the script. Without it, only a real endpoint can accept the form. */}
+  <button class="btn btn--white" type="submit" disabled={mode !== 'send'}>Ask for a call <Icon name="arrow" /></button>
+  <p class="status" data-status role="status">
+    {mode === 'off' && <>This form is not connected yet, so nothing will be sent. <Ph what="contact email" /></>}
+    {mode === 'mail' && 'This opens your email app with your message filled in.'}
+  </p>
+</form>
+
+<script>
+  import '../../scripts/forms';
+</script>
+
+<style>
+  form { display: grid; gap: 28px; }
+  label { display: block; font-size: 1rem; line-height: 1.5rem; color: var(--on-ink); }
+  input { display: block; width: 100%; height: 52px; padding: 0; appearance: none; background: none; border: 0; border-bottom: 1.5px solid #7d7f8b; border-radius: 0; color: inherit; font: 500 1.5rem/1.2 var(--sans); letter-spacing: -.025em; transition: border-color var(--fast) var(--ease-color); }
+  input:hover { border-color: var(--white); } input:focus-visible { outline: none; border-color: var(--lime); box-shadow: 0 1.5px 0 var(--lime); }
+  [aria-invalid] { border-color: var(--coral); } .error { margin-top: 8px; font-size: 1rem; line-height: 1.5rem; color: var(--coral); }
+  .btn { justify-self: start; } .btn[disabled] { opacity: .55; cursor: default; }
+  .status { min-height: 1.5rem; margin-top: -12px; font-size: 1rem; line-height: 1.5rem; color: var(--on-ink); } .status[data-kind='bad'] { color: var(--coral); } .status[data-kind='good'] { color: var(--lime); } .status :global(a) { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+</style>

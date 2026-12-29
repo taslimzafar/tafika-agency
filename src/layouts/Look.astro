@@ -1,0 +1,41 @@
+---
+/** Stage 1 only: the frame for /look-a and /look-b. In stage 2 the chosen look moves into Base.astro and this file goes. */
+import '../styles/ui.css';
+import sans from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
+import HeadScript from '../components/HeadScript.astro';
+import Footer from '../components/ui/Footer.astro';
+import Header from '../components/ui/Header.astro';
+interface Props { look: 'a' | 'b' }
+const { look } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-look={look}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`Tafika | Look ${look.toUpperCase()}`}</title>
+    <meta name="description" content="One of two looks to choose from." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content={look === 'a' ? '#ffffff' : '#5048e5'} />
+    <HeadScript />
+    <noscript><style>.burger { display: none !important; }</style></noscript>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>
+
+<style>
+  /* B: the page itself is ink, and each part is a full-width sheet. */
+  :global([data-look='b']) { --page: var(--ink); --fg: var(--white); --quiet: var(--on-ink); --rule: var(--rule-ink); }
+  main { outline: none; }
+</style>

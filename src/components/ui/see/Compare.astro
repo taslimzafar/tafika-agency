@@ -1,0 +1,26 @@
+---
+/** Competitor research: what each shop tells a buyer. The empty row is the opening. */
+const heads = ['You', 'Shop A', 'Shop B', 'Shop C'];
+const rows: [string, (0 | 1)[]][] = [
+  ['Prices on the page', [1, 0, 1, 0]], ['Ready the same day', [1, 1, 0, 0]], ['Pick-up from home', [0, 1, 1, 0]], ['Photos of real work', [0, 1, 0, 1]], ['If it breaks again', [0, 0, 0, 0]],
+];
+---
+<div class="s">
+  <h4>What each shop tells a buyer</h4>
+  <table>
+    <thead><tr><th><span class="sr">Topic</span></th>{heads.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>{rows.map(([name, v]) => <tr class:list={[!v.some(Boolean) && 'gap']}><th scope="row">{name}</th>{v.map((x) => <td><i class:list={[x && 'on']}></i><span class="sr">{x ? 'yes' : 'no'}</span></td>)}</tr>)}</tbody>
+  </table>
+  <p class="open"><b>An opening.</b> Nobody says what happens if the repair does not last. You could be first.</p>
+</div>
+
+<style>
+  .s { display: flex; flex-direction: column; gap: 20px; height: 100%; padding: clamp(18px, 4.4cqw, 36px) clamp(18px, 4.4cqw, 36px) 48px; }
+  h4 { margin: 0; font-size: clamp(1.25rem, 3.8cqw, 1.875rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
+  table { flex: 1; width: 100%; border-collapse: collapse; font-size: clamp(.9375rem, 2.4cqw, 1.1875rem); line-height: 1.25; letter-spacing: -.015em; }
+  th { font-weight: 500; text-align: left; } thead th { width: 14%; padding-bottom: 8px; font-size: .8em; text-align: center; color: var(--quiet); } thead th:first-child { width: auto; } thead th:nth-child(2) { color: var(--ink); }
+  tbody tr { border-top: 1px solid var(--rule); } td i { display: block; width: 1.05em; height: 1.05em; margin: auto; border: 1.5px solid #a5a7ae; border-radius: 50%; } td i.on { background: var(--indigo); border-color: var(--indigo); }
+  .gap { background: var(--lime); border: 0; } .gap th { padding-left: 16px; border-radius: 12px 0 0 12px; } .gap td:last-child { border-radius: 0 12px 12px 0; } .gap i { border-color: var(--ink); }
+  .open { max-width: 30em; font-size: 1.0625rem; line-height: 1.4; } .open b { font-weight: 500; }
+  @container (max-width: 560px) { thead th { width: 15%; } .gap th { padding-left: 10px; } .open { font-size: .9375rem; } }
+</style>

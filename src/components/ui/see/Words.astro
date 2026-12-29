@@ -1,0 +1,19 @@
+---
+/** Brand research: the words buyers use, as large as they are common. */
+const words = [['friendly', 74], ['careful', 61], ['local', 55], ['slow', 32], ['costly', 21]] as const;
+---
+<div class="s">
+  <h4>How buyers describe you</h4>
+  <ul>{words.map(([w, n]) => <li style={`--n:${n}`}><span>{w}</span><small>{n} in 100</small></li>)}</ul>
+  <div class="so"><p><b>Keep</b>They mention the packaging without being asked.</p><p><b>Fix</b>“Slow” means nobody told them it was ready.</p></div>
+</div>
+
+<style>
+  .s { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; height: 100%; padding: clamp(18px, 4.4cqw, 36px) clamp(18px, 4.4cqw, 36px) 52px; }
+  h4 { margin: 0; font-size: 1.125rem; font-weight: 500; }
+  li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-top: 1px solid var(--rule); }
+  li span { font-size: calc(1.1rem + var(--n) * .135cqw); font-weight: 500; line-height: 1.12; letter-spacing: -.055em; } li:nth-child(-n+3) span { color: var(--indigo); }
+  small { font: 400 .8125rem/1.25rem var(--mono); letter-spacing: 0; color: var(--quiet); white-space: nowrap; }
+  .so { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 1.0625rem; line-height: 1.4; } .so b { display: block; font-weight: 500; font-size: 1.25rem; }
+  @container (max-width: 560px) { .so { gap: 16px; font-size: .9375rem; } }
+</style>
