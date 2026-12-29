@@ -11,6 +11,7 @@ const steps = [
 ];
 ---
 <dialog class="talk on-white" aria-labelledby="talk-title" data-dialog>
+  <div class="grip" data-grip aria-hidden="true"></div>
   <button class="close" type="button" aria-label="Close" data-close><Icon name="close" size={22} /></button>
   <div class="scroll" data-scroll>
     <div class="left on-indigo">
@@ -38,12 +39,14 @@ const steps = [
   }
   .talk[open] { display: flex; opacity: 1; transform: none; }
   .talk::backdrop { background: rgb(11 12 18 / .72); opacity: 0; transition: opacity var(--base) var(--ease), overlay var(--slow) allow-discrete, display var(--slow) allow-discrete; }
-  .talk[open]::backdrop { opacity: 1; }
+  .talk[open]::backdrop { opacity: var(--shade, 1); }
   @starting-style { .talk[open] { opacity: 0; transform: translateY(16px); } .talk[open]::backdrop { opacity: 0; } }
+  .grip { display: none; }
   :global(html:has(dialog[open])) { overflow: hidden; scrollbar-gutter: stable; background: var(--ink); }
 
-  .close { position: absolute; top: 18px; right: 18px; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; background: var(--grey); border-radius: 50%; transition: background-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color); }
-  .close:hover { background: var(--ink); color: var(--white); } .close:focus-visible { border-radius: 50%; outline-offset: 2px; }
+  .close { position: absolute; top: 18px; right: 18px; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; background: var(--grey); border-radius: 50%; transition: background-color var(--tint) var(--ease-color), color var(--tint) var(--ease-color), var(--press); }
+  .close[data-down] { background: var(--ink); color: var(--white); }
+  @media (hover: hover) and (pointer: fine) { .close:hover { background: var(--ink); color: var(--white); } } .close:focus-visible { border-radius: 50%; outline-offset: 2px; }
   .scroll { flex: 1; display: grid; grid-template-columns: 5fr 7fr; overflow-y: auto; overscroll-behavior: contain; }
   .left { display: flex; flex-direction: column; margin: 10px 0 10px 10px; padding: 34px 32px 32px; border-radius: 20px; }
   h2 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); line-height: .96; letter-spacing: -.05em; outline: none; }
@@ -62,7 +65,11 @@ const steps = [
     .right { padding: 28px 24px; } .lead { font-size: 1.375rem; margin-bottom: 24px; }
   }
   @media (max-width: 639px) {
-    .talk { width: 100%; max-height: calc(100dvh - 16px); margin: auto 0 0; border-radius: var(--r-panel) var(--r-panel) 0 0; }
-    .close { top: 16px; right: 16px; background: var(--white); color: var(--ink); }
+    /* A sheet from below. It follows a finger that pulls it down (talk.ts). */
+    .talk { width: 100%; max-height: calc(100dvh - 16px); margin: auto 0 0; border-radius: var(--r-panel) var(--r-panel) 0 0; opacity: 1; transform: translateY(100%); }
+    .talk[open] { flex-direction: column; } .talk[data-pull], .talk[data-pull]::backdrop { transition: none; }
+    @starting-style { .talk[open] { opacity: 1; transform: translateY(100%); } }
+    .grip { flex: none; display: grid; place-items: center; height: 26px; margin-bottom: -4px; touch-action: none; } .grip::before { content: ''; width: 44px; height: 5px; background: var(--field); border-radius: 9px; }
+    .close { top: 38px; right: 18px; background: var(--white); color: var(--ink); }
   }
 </style>

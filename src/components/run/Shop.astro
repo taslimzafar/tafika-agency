@@ -5,18 +5,18 @@ const list = [['Photos', 'Five of five', 1], ['Details', 'Clear', 1], ['Size cha
 ---
 <div class="scene s">
   <div class="pic">
-    <svg viewBox="0 0 300 260" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <svg data-s="fade" style="--t:.1" viewBox="0 0 300 260" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M34 120v46c0 18 34 32 76 32s76-14 76-32v-46" fill="var(--white)" /><ellipse cx="110" cy="120" rx="76" ry="32" fill="var(--indigo)" /><ellipse cx="110" cy="120" rx="50" ry="19" stroke="var(--white)" />
       <path d="m190 62 74 44c10 6 13 16 8 25l-3 5-104-62 3-5c5-9 13-12 22-7Z" fill="var(--coral)" /><path d="m165 74 104 62-10 18-104-62Z" fill="var(--white)" /><path d="m170 96-9 15M186 105l-9 15M202 115l-9 15M218 124l-9 15M234 134l-9 15" />
     </svg>
     <ul><li class="on"></li><li></li><li></li><li></li><li></li></ul>
   </div>
   <div class="buy">
-    <h4>Leather care kit</h4><small>Polish, brush and a soft cloth</small>
-    <dl>{facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-    <span class="go">Add to basket</span>
+    <h4 data-s style="--t:.25">Leather care kit</h4><small>Polish, brush and a soft cloth</small>
+    <dl>{facts.map(([a, b], i) => <div data-s style={`--t:${.45 + i * .12}`}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+    <span class="go" data-s="pop" style="--t:1.05">Add to basket</span>
   </div>
-  <div class="check"><b>Listing check</b><ul>{list.map(([a, b, ok]) => <li class:list={[!ok && 'no']}><b>{a}</b><small>{b}</small></li>)}</ul></div>
+  <div class="check"><b>Listing check</b><ul>{list.map(([a, b, ok], i) => <li class:list={[!ok && 'no']} data-s="pop" style={`--t:${1.2 + i * .12}`}><b>{a}</b><small>{b}</small></li>)}</ul></div>
 </div>
 
 <style>
@@ -27,4 +27,6 @@ const list = [['Photos', 'Five of five', 1], ['Details', 'Clear', 1], ['Size cha
   .check { grid-column: 1 / -1; } .check ul { display: grid; grid-template-columns: 1fr 1fr 1.5fr 1fr; gap: 6px; margin-top: 10px; } .check li { padding: 10px 14px; background: var(--grey); border-radius: 10px; line-height: 1.3; } .check li b, .check li small { display: block; } .no { background: var(--coral) !important; } .no small { color: inherit; }
   @media (max-height: 760px) and (min-width: 1024px) { .pic { min-height: 200px; } dl div:nth-child(-n+2) { display: none; } }
   @container (max-width: 560px) { .s { grid-template: auto auto auto / 1fr; gap: 14px; } .pic { min-height: 160px; } .pic svg { width: auto; height: 140px; } .buy h4 { font-size: 1.875rem; } dl { margin: 10px 0 0; } dl div:nth-child(-n+2), .go, .check li:nth-child(odd):not(.no), .check li:nth-child(2) { display: none; } .check ul { grid-template-columns: 1.6fr 1fr; } }
+  /* The shorter frame in the row on the home page */
+  @media (max-width: 639px) { :global([data-row]) .pic { min-height: 112px; } :global([data-row]) .pic svg { height: 92px; margin-top: -14px; } :global([data-row]) .pic ul { bottom: 10px; } :global([data-row]) dl { margin-top: 6px; } :global([data-row]) .check li { padding: 8px 12px; } :global([data-row]) .s { gap: 11px; } }
 </style>

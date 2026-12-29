@@ -9,7 +9,7 @@ import { organisation } from '../data/schema';
 import { site } from '../data/site';
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Tafika | One agency for search, creative and ads" description="Tafika researches what your buyers look for, makes the brand, pages and ads they see, and runs the campaigns. One team, one plan, a clear price first."
+<Base from="grey" title="Tafika | One agency for search, creative and ads" description="Tafika researches what your buyers look for, makes the brand, pages and ads they see, and runs the campaigns. One team, one plan, a clear price first."
   data={(abs) => [organisation(abs), { '@type': 'WebSite', name: site.name, url: abs('/'), publisher: { '@id': abs('/#business') } }]}>
   <Hero />
   <Statement />

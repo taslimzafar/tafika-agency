@@ -52,16 +52,14 @@ const final = [['search,', 'creative'], ['and', 'ads']];
 
   /* ---------- Once: search, creative, ads, then both lines. Without motion only those lines exist. ---------- */
   :global(.motion) .still { animation: r-head var(--long) var(--ease) backwards; }
-  :global(.motion) .ask { animation: ask var(--long) var(--ease) .3s backwards; }
+  :global(.motion) .ask { animation: r-head var(--long) var(--ease) backwards; }
   :global(.motion) .swap { position: absolute; inset: 0 0 auto; display: grid; justify-items: center; pointer-events: none; }
-  :global(.motion) .swap > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .2em; --at: calc(.35s + var(--i) * 1.25s); --off: calc(var(--at) + 1.15s); }
-  :global(.motion) .word { animation: rise var(--long) var(--ease) var(--at) both, leave var(--base) var(--ease-color) var(--off) forwards; }
-  :global(.motion) .tile { flex: none; width: .74em; height: .74em; border-radius: .18em; animation: pop var(--slow) var(--ease) calc(var(--at) + .1s) both, gone var(--fast) var(--ease-color) var(--off) forwards; }
-  :global(.motion) .w { animation: rise var(--long) var(--ease) calc(4.15s + var(--n) * var(--stagger)) backwards; }
+  :global(.motion) .swap > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .2em; --at: calc(.12s + var(--i) * .38s); --off: calc(var(--at) + .34s); }
+  :global(.motion) .word { animation: r-rise .34s var(--ease) var(--at) both, leave .16s var(--ease-color) var(--off) forwards; }
+  :global(.motion) .tile { flex: none; width: .74em; height: .74em; border-radius: .18em; animation: pop .3s var(--ease) calc(var(--at) + .04s) both, gone .16s var(--ease-color) var(--off) forwards; }
+  /* The whole headline stands after 1.9 seconds */
+  :global(.motion) .w { animation: r-rise .5s var(--ease) calc(1.24s + var(--n) * 55ms) backwards; }
   .see { background: var(--white); color: var(--indigo); } .make { background: var(--lime); color: var(--ink); } .run { background: var(--coral); color: var(--ink); }
-  /* The word comes up from below its own line: it moves down exactly as much as is cut off. */
-  @keyframes ask { from { opacity: 0; } }
-  @keyframes rise { from { transform: translateY(125%); clip-path: inset(0 -10% 100%); } to { transform: none; clip-path: inset(0 -10% -25%); } }
   @keyframes leave { from { transform: none; clip-path: inset(0 -10% -25%); } to { transform: translateY(-100%); clip-path: inset(100% -10% -25%); } }
   @keyframes pop { from { opacity: 0; transform: scale(.4) rotate(0); } to { opacity: 1; transform: rotate(-7deg); } }
   @keyframes gone { to { opacity: 0; transform: scale(.7) rotate(-7deg); } }

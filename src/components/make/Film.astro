@@ -5,15 +5,15 @@ const shots = [['0:00', 'The worn heel, close up'], ['0:03', '“In by noon”, 
 const tracks = [['Picture', [20, 27, 33, 20]], ['Captions', [16, 24, 14, 30]], ['Sound', [100]]] as const;
 ---
 <div class="scene s">
-  <div class="film"><span class="top">0:03 / 0:15</span><Shoe /><b>In by noon?</b><i class="play"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.500v13l11-6.500z" /></svg></i><span class="run"></span></div>
+  <div class="film"><span class="top">0:03 / 0:15</span><Shoe data-s="fade" style="--t:.1" /><b data-s style="--t:.5">In by noon?</b><i class="play"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.500v13l11-6.500z" /></svg></i><span class="run"></span></div>
   <div class="plan">
     <h4>Four shots, fifteen seconds</h4>
-    <ol>{shots.map(([t, x], i) => <li class:list={[i === 1 && 'on']}><span>{t}</span>{x}</li>)}</ol>
+    <ol>{shots.map(([t, x], i) => <li class:list={[i === 1 && 'on']} data-s style={`--t:${.2 + i * .13}`}><span>{t}</span>{x}</li>)}</ol>
     <p>Show the product before the name.</p>
   </div>
   <div class="edit">
-    {tracks.map(([n, parts], k) => <div class="track"><small>{n}</small><div>{k === 2 ? <svg viewBox="0 0 300 24" preserveAspectRatio="none" stroke="currentColor" stroke-width="2">{Array.from({ length: 60 }, (_, i) => { const h = 3 + Math.abs(Math.sin(i * .9) * Math.cos(i * .23)) * 9; return <path d={`M${i * 5 + 2} ${(12 - h).toFixed(1)}v${(2 * h).toFixed(1)}`} />; })}</svg> : parts.map((w) => <i style={`flex:${w}`}></i>)}</div></div>)}
-    <span class="head"></span>
+    {tracks.map(([n, parts], k) => <div class="track"><small>{n}</small><div>{k === 2 ? <svg data-s="wipe" style="--t:.85" viewBox="0 0 300 24" preserveAspectRatio="none" stroke="currentColor" stroke-width="2">{Array.from({ length: 60 }, (_, i) => { const h = 3 + Math.abs(Math.sin(i * .9) * Math.cos(i * .23)) * 9; return <path d={`M${i * 5 + 2} ${(12 - h).toFixed(1)}v${(2 * h).toFixed(1)}`} />; })}</svg> : parts.map((w, i) => <i data-s="wipe" style={`flex:${w};--t:${(.6 + k * .12 + i * .12).toFixed(2)}`}></i>)}</div></div>)}
+    <span class="head" data-s="fade" style="--t:1.4"></span>
   </div>
 </div>
 
@@ -32,4 +32,6 @@ const tracks = [['Picture', [20, 27, 33, 20]], ['Captions', [16, 24, 14, 30]], [
   @media (max-height: 760px) and (min-width: 1024px) { .film { width: min(37cqw, 34svh); min-height: 240px; } .film > :global(svg) { width: 100%; margin-top: -48px; } .film b { bottom: 40px; font-size: 1.75rem; } .track div { height: 16px; } .plan p { display: none; } }
   @media (max-width: 1023px) { .film { aspect-ratio: 9 / 16; } }
   @container (max-width: 560px) { .s { grid-template-columns: 150px 1fr; } .film { width: 150px; height: 267px; min-height: 0; aspect-ratio: auto; } .film b { font-size: 1.5rem; bottom: 40px; } .plan p, .play { display: none; } ol li { grid-template-columns: 1fr; padding-inline: 8px; font-size: .9375rem; line-height: 1.25; } ol span { line-height: 1.25rem; } }
+  /* The shorter frame in the row on the home page */
+  @media (max-width: 639px) { :global([data-row]) .film { width: 122px; height: 224px; } :global([data-row]) .track:nth-child(3) { display: none; } :global([data-row]) .s { grid-template-columns: 122px 1fr; gap: 12px 14px; } :global([data-row]) ol li { padding-block: 5px; font-size: .875rem; line-height: 1.2; } :global([data-row]) .film b { font-size: 1.25rem; } :global([data-row]) h4 { font-size: 1.125rem; margin-bottom: 4px; } :global([data-row]) .edit { padding-top: 10px; } }
 </style>

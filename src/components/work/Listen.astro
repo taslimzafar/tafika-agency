@@ -5,13 +5,13 @@ const note = [['Sells', 'Shoe repairs, ready the same day'], ['Wants', 'More cal
 ---
 <div class="scene l">
   <div class="top"><h4>First call</h4><small>24 minutes</small></div>
-  <div class="wave">{wave.map((h, i) => <i class:list={[i > 11 && i < 18 && 'us']} style={`height:${h}px`}></i>)}</div>
+  <div class="wave">{wave.map((h, i) => <i class:list={[i > 11 && i < 18 && 'us']} data-s="pop" style={`height:${h}px;--t:${(i * .02).toFixed(2)}`}></i>)}</div>
   <div class="talk">
-    <p class="you">The phone goes quiet after six.</p>
-    <p class="us">Who picks up at seven?</p>
-    <p class="you">Nobody. We are still working.</p>
+    <p class="you" data-s="pop" style="--t:.5">The phone goes quiet after six.</p>
+    <p class="us" data-s="pop" style="--t:.85">Who picks up at seven?</p>
+    <p class="you" data-s="pop" style="--t:1.2">Nobody. We are still working.</p>
   </div>
-  <div class="note"><b>What we understood</b><dl>{note.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+  <div class="note" data-s style="--t:1.6"><b>What we understood</b><dl>{note.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
 </div>
 <style>
   .l { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(12px, 2.6cqw, 20px); padding-bottom: 46px; }

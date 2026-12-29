@@ -7,20 +7,20 @@ import Mark from '../Mark.astro';
     <div class="url"><i></i><i></i><i></i><span>yourshop.example/book</span></div>
     <div class="nav"><Mark /><b>Your shop</b><span>Prices</span><span>Find us</span></div>
     <div class="body">
-      <h4>Drop them in. We take it from there.</h4>
-      <div class="pick"><p>What needs fixing?</p><div><span class="on">Heels</span><span>Soles</span><span>Stitching</span><span>A zip</span></div></div>
-      <div class="pick"><p>When will you come?</p><div><span>Today</span><span class="on">Tomorrow</span><span>Saturday</span></div></div>
+      <h4 data-s style="--t:.1">Drop them in. We take it from there.</h4>
+      <div class="pick" data-s style="--t:.35"><p>What needs fixing?</p><div><span class="on">Heels</span><span>Soles</span><span>Stitching</span><span>A zip</span></div></div>
+      <div class="pick" data-s style="--t:.55"><p>When will you come?</p><div><span>Today</span><span class="on">Tomorrow</span><span>Saturday</span></div></div>
       <span class="go">Book a repair</span>
     </div>
   </div>
-  <div class="phone">
+  <div class="phone" data-s="rise" style="--t:.8">
     <div class="pn"><Mark /><b>Your shop</b></div>
     <h4>Drop them in.</h4>
     <div class="pick"><div><span class="on">Heels</span><span>Soles</span></div></div>
     <svg class="thumb" viewBox="0 0 200 160" fill="none" stroke="var(--indigo)" stroke-width="2.500" stroke-dasharray="6 7"><path d="M8 160C8 66 90 14 200 12" /></svg>
     <span class="go">Book a repair</span>
   </div>
-  <p class="note"><b>One clear next step</b><br /><small>Reachable with a thumb</small></p>
+  <p class="note" data-s style="--t:1.4"><b>One clear next step</b><br /><small>Reachable with a thumb</small></p>
 </div>
 
 <style>

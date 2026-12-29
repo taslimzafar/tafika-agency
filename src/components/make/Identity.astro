@@ -4,11 +4,11 @@ import Mark from '../Mark.astro';
 const inks = [['Sole', '#0b0c12'], ['Thread', '#5048e5'], ['Heel', '#ff6b4a'], ['Polish', '#b2fb3c']];
 ---
 <div class="scene s">
-  <div class="t mark"><svg class="lines" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor"><path d="M0 48h400M0 252h400M122 0v300M298 0v300M0 0l400 300M400 0 0 300" /><circle cx="210" cy="150" r="102" /><circle cx="210" cy="150" r="46" /></svg><Mark /></div>
-  <div class="t type"><b>Aa</b><p>Headings, medium<br />Text, regular</p></div>
-  <ul class="t inks">{inks.map(([n, c]) => <li style={`background:${c}`}><span>{n}</span></li>)}</ul>
+  <div class="t mark"><svg class="lines" data-s="fade" style="--t:.55" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor"><path d="M0 48h400M0 252h400M122 0v300M298 0v300M0 0l400 300M400 0 0 300" /><circle cx="210" cy="150" r="102" /><circle cx="210" cy="150" r="46" /></svg><Mark data-s="pop" style="--t:.1" /></div>
+  <div class="t type"><b data-s style="--t:.35">Aa</b><p>Headings, medium<br />Text, regular</p></div>
+  <ul class="t inks">{inks.map(([n, c], i) => <li data-s="wipe" style={`background:${c};--t:${.5 + i * .12}`}><span>{n}</span></li>)}</ul>
   <div class="t sizes"><Mark /><Mark /><Mark /><Mark /><p>Still reads on a pen</p></div>
-  <div class="t use"><div class="tag"><i></i><Mark /><p><b>Your shop</b><br />Ready Tuesday</p></div></div>
+  <div class="t use"><div class="tag" data-s="pop" style="--t:1.05"><i></i><Mark /><p><b>Your shop</b><br />Ready Tuesday</p></div></div>
 </div>
 
 <style>
@@ -24,4 +24,6 @@ const inks = [['Sole', '#0b0c12'], ['Thread', '#5048e5'], ['Heel', '#ff6b4a'], [
   @container (max-width: 560px) {
     .s { grid-template: 1.5fr 1fr .8fr / 1fr 1fr; grid-template-areas: 'mark mark' 'type inks' 'use use'; } .sizes { display: none; } .mark > :global(svg) { width: auto; height: 130px; } .type { padding: 10px 14px; }
   }
+  /* The shorter frame in the row on the home page */
+  @media (max-width: 639px) { :global([data-row]) .s { grid-template-rows: 1.25fr 1.15fr .8fr; } :global([data-row]) .mark > :global(svg:last-child) { height: 104px; } :global([data-row]) .type { padding: 8px 12px; } :global([data-row]) .type p { font-size: .875rem; line-height: 1.2; } :global([data-row]) .type b { font-size: 2.75rem; } :global([data-row]) .inks li { padding-block: 4px; } :global([data-row]) .tag { padding-block: 9px; } }
 </style>

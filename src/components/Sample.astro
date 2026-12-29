@@ -28,3 +28,7 @@ const Scene = scenes[Astro.props.slug];
 if (!Scene) throw new Error(`Draw a scene for "${Astro.props.slug}" and add it in src/components/Sample.astro`);
 ---
 <div class="frame on-white" aria-hidden="true"><Scene /><span class="sample">[Sample]</span></div>
+
+<script>
+  import '../scripts/scenes';
+</script>

@@ -6,11 +6,11 @@ const rows = [['New heel', 'Ready the same day'], ['New sole', 'Ready in three d
   <div class="vers"><span>Draft 1</span><span class="on">Draft 2</span><span>Final</span></div>
   <div class="page">
     <h4>What a repair <br />takes</h4>
-    <dl>{rows.map(([a, b], i) => <div class:list={[i === 1 && 'wrong']}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+    <dl>{rows.map(([a, b], i) => <div class:list={[i === 1 && 'wrong']} data-s style={`--t:${.2 + i * .14}`}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
     <p class="open">Open until six</p>
   </div>
-  <div class="say one"><small>Owner</small><b>Soles take four days in winter.</b></div>
-  <div class="say two"><small>Owner</small><b>Good. This is how we talk.</b></div>
+  <div class="say one" data-s="pop" style="--t:.9"><small>Owner</small><b>Soles take four days in winter.</b></div>
+  <div class="say two" data-s="pop" style="--t:1.5"><small>Owner</small><b>Good. This is how we talk.</b></div>
 </div>
 <style>
   .d { position: relative; display: flex; flex-direction: column; gap: 14px; padding-bottom: 50px; background: var(--grey); }

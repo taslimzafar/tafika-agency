@@ -1,5 +1,8 @@
 ---
-/** One almost full-screen sheet for a group of services. Choosing a service changes the scene. */
+/**
+ * One almost full-screen sheet for a group of services. Choosing a service changes the scene.
+ * Large screens: list and scene side by side. Tablets: the same under the verb, and the scenes can be swiped. Phones: the names become a row of chips.
+ */
 import Icon from './Icon.astro';
 import Sample from './Sample.astro';
 import { groups, serviceHref } from '../data/services';
@@ -19,7 +22,7 @@ const g = groups[at];
         {g.services.map((s, i) => <li><a href={serviceHref(s)} data-pick={i} id={`pick-${s.slug}`}><span>{s.name}</span><Icon name="arrow" size={22} /></a></li>)}
       </ul>
     </div>
-    <div class="scenes">
+    <div class="scenes" data-row>
       {g.services.map((s, i) => (
         <div class="view" id={`view-${s.slug}`} data-view={i} data-on={i === 0 ? '' : undefined}>
           <Sample slug={s.slug} />
@@ -36,56 +39,80 @@ const g = groups[at];
 
 <style>
   .panel { position: relative; border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  /* Held at the top while the next one slides over. A sheet that is taller than the screen is held by its lower edge (--tall comes from panel.ts). */
+  :global(.motion) .panel { position: sticky; top: min(0px, 100svh - var(--tall, 0px)); }
   .in {
     display: grid; grid-template: auto 1fr / 7fr 5fr; gap: 0 48px; width: 100%; max-width: var(--wrap); min-height: min(960px, 100svh); margin-inline: auto;
     padding: calc(var(--header) + 4px) var(--pad) 40px; /* clear of the floating header */
   }
   .run .in { padding-bottom: 56px; }
   .say { grid-area: 1 / 2; } .pick { grid-area: 2 / 2; align-self: end; margin-top: 24px; } .scenes { grid-area: 1 / 1 / 3 / 2; }
-  .make .in { grid-template-columns: 5fr 7fr; } .make .say, .make .pick { grid-column: 1; } .make .scenes { grid-column: 2; }
 
   /* The verb fills its column, so the longer one is set smaller. It also gives way on a low screen. */
   h2 { --fit: 21vw; margin: -.02em 0 0 -.05em; font-size: clamp(8rem, min(var(--fit), 46svh - 110px), 19rem); line-height: .82; letter-spacing: -.075em; }
   .make h2 { --fit: 16.2vw; margin-left: -.03em; } .run h2 { --fit: 20vw; margin-left: -.035em; }
   .line { max-width: 16em; margin-top: clamp(16px, 3.4svh, 32px); font-size: clamp(1.25rem, 2.9svh, 1.625rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 500; text-wrap: balance; }
-  .index { display: flex; gap: 8px; margin: 0 0 8px -8px; font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
-  .index a { padding: 4px 8px; border-radius: 8px; color: var(--quiet); } .index a:hover { text-decoration: underline; text-underline-offset: 5px; } .index [aria-current] { color: inherit; } .index span { margin-left: 8px; font: 400 .8125rem/1 var(--mono); letter-spacing: 0; }
+  .index { display: flex; gap: 8px; margin: 0 0 2px -8px; font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+  .index a { display: flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 8px; color: var(--quiet); } @media (hover: hover) and (pointer: fine) { .index a:hover { text-decoration: underline; text-underline-offset: 5px; } } .index :is([aria-current], [data-down]) { color: inherit; } .index span { margin-left: 8px; font: 400 .8125rem/1 var(--mono); letter-spacing: 0; }
   .list li { border-top: 1px solid var(--rule); }
   .list li:last-child { border-bottom: 1px solid var(--rule); }
-  .list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(7px, 1.65svh, 15px) 0; font-size: clamp(1.25rem, 2.9svh, 1.625rem); line-height: 1.24; font-weight: 500; letter-spacing: -.03em; }
+  .list a { --give: .985; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: clamp(7px, 1.65svh, 15px) 0; font-size: clamp(1.25rem, 2.9svh, 1.625rem); line-height: 1.24; font-weight: 500; letter-spacing: -.03em; }
   .run .list a { padding-block: clamp(5px, 1.05svh, 11px); }
   .list span { transition: transform var(--slow) var(--ease); } .list a :global(svg) { flex: none; opacity: 0; transform: translateX(-12px); transition: opacity var(--base) var(--ease), transform var(--slow) var(--ease); }
-  .list a:hover span, .list [aria-selected='true'] span { transform: translateX(12px); }
+  .list [aria-selected='true'] span { transform: translateX(12px); } @media (hover: hover) and (pointer: fine) { .list a:hover span { transform: translateX(12px); } }
   .list [aria-selected='true'] :global(svg), .list a:focus-visible :global(svg) { opacity: 1; transform: none; }
   /* Without the script every row is simply a link */
   :global(html:not(.js)) .list a :global(svg) { opacity: 1; transform: none; }
 
   .scenes { display: grid; }
-  .view { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; visibility: hidden; }
-  .view[data-on] { visibility: visible; }
+  .view { display: flex; flex-direction: column; min-width: 0; }
   .view :global(.frame) { flex: 1; }
-  .view[data-on] :global(.frame) { z-index: 1; }
-  :global(.motion .view[data-new] .frame) { animation: open var(--long) var(--ease); }
-  :global(.motion) .view[data-new] .cap { animation: r-fade var(--slow) var(--ease); }
   .cap { display: flex; justify-content: space-between; gap: 24px; margin-top: 18px; font-size: 1.0625rem; line-height: 1.5rem; }
-  .cap a { flex: none; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; } .cap a:hover { text-decoration-color: transparent; }
+  .cap a { flex: none; align-self: flex-start; margin-block: -10px; padding-block: 10px; text-decoration: underline; text-underline-offset: 5px; } .cap a[data-down] { opacity: .7; } @media (hover: hover) and (pointer: fine) { .cap a:hover { text-decoration-color: transparent; } }
 
   @media (min-width: 1024px) {
+    .make .in { grid-template-columns: 5fr 7fr; } .make .say, .make .pick { grid-column: 1; } .make .scenes { grid-column: 2; }
+    .view { grid-area: 1 / 1; visibility: hidden; } .view[data-on] { visibility: visible; } .view[data-on] :global(.frame) { z-index: 1; }
+    :global(.motion .view[data-new] .frame) { animation: open var(--long) var(--ease); }
+    :global(.motion) .view[data-new] .cap { animation: r-fade var(--slow) var(--ease); }
     /* The scene runs off the edge of the screen */
     .in { --out: calc(-1 * max(var(--pad), (100vw - var(--wrap)) / 2 + var(--pad))); }
     .scenes { margin-left: var(--out); } .view :global(.frame) { border-top-left-radius: 0; border-bottom-left-radius: 0; } .cap { padding-left: calc(-1 * var(--out)); }
     .make .scenes { margin: 0 var(--out) 0 0; } .make .view :global(.frame) { border-radius: var(--r-card) 0 0 var(--r-card); } .make .cap { padding: 0 calc(-1 * var(--out)) 0 0; }
-    /* Held at the top while the next one slides over. A sheet that is taller than the screen is held by its lower edge (--stick, from panel.ts). */
-    :global(.motion) .panel { position: sticky; top: var(--stick, 0px); }
   }
-  @media (max-width: 1199px) { .in { column-gap: 32px; } .cap { flex-direction: column; gap: 6px; } }
+  @media (max-width: 1199px) { .in { column-gap: 32px; } .cap { flex-direction: column; gap: 6px; } .cap a { margin-block: -6px -10px; } }
+
+  /* ---------- Tablet: verb on top, then list and scenes side by side. The scenes are a row to swipe; the next one shows at the edge. ---------- */
   @media (max-width: 1023px) {
-    .in { display: flex; flex-direction: column; min-height: 0; padding-block: 72px 60px; }
-    .run .in { padding-bottom: 88px; }
-    h2 { font-size: clamp(7.5rem, 38vw, 17rem); } .make h2 { font-size: clamp(7.2rem, 36vw, 17rem); }
-    .line { font-size: 1.375rem; margin-top: 24px; }
-    .scenes { order: 2; margin-top: 32px; scroll-margin: calc(var(--header) + 4px) 0 16px; } .pick { order: 3; align-self: stretch; margin-top: 32px; }
-    .view :global(.frame) { min-height: 480px; } .list a, .run .list a { padding-block: 13px; font-size: 1.375rem; }
+    .in { grid-template: auto 1fr / minmax(236px, 5fr) 8fr; gap: 28px; min-height: min(1060px, 100svh); padding-bottom: calc(28px + var(--r-panel)); } .run .in { padding-bottom: calc(28px + var(--r-panel)); }
+    .say { grid-area: 1 / 1 / 2 / 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; } .pick { grid-area: 2 / 1; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; margin: 0; }
+    h2 { --fit: 31vw; font-size: clamp(8rem, min(var(--fit), 44svh), 17rem); } .make h2 { --fit: 29vw; } .run h2 { --fit: 31vw; } .line { max-width: 11em; margin: 0 0 6px; font-size: 1.375rem; }
+    .index { order: 2; margin-bottom: -10px; }
+    .list a, .run .list a { padding-block: 13px; font-size: 1.375rem; }
+    .scenes {
+      grid-area: 2 / 2; display: flex; gap: 10px; min-width: 0; margin: 0 calc(-1 * var(--pad)) -14px 0; padding: 0 var(--pad) 14px 0; /* the 14px keep links and focus rings whole */
+      overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    }
+    .scenes::-webkit-scrollbar { display: none; }
+    .view { flex: 0 0 calc(100% - 14px); scroll-snap-align: center; scroll-snap-stop: always; }
+    .view :global(.frame) { min-height: 480px; }
+    .cap { min-height: 6.25rem; }
+  }
+
+  /* ---------- Phone: verb, a row of chips, the scene directly under it ---------- */
+  @media (max-width: 639px) {
+    .in { display: flex; flex-direction: column; gap: 0; min-height: 0; padding-bottom: calc(14px + var(--r-panel)); } .run .in { padding-bottom: calc(14px + var(--r-panel)); }
+    .say, .pick { display: contents; }
+    h2 { order: 2; font-size: 36vw; } .make h2 { font-size: 34vw; }
+    .index { order: 1; margin-bottom: 4px; } .line { order: 3; max-width: none; margin: 14px 0 18px; font-size: 1.25rem; }
+    .list { order: 4; position: relative; display: flex; gap: 8px; margin: -6px calc(-1 * var(--pad)); padding: 6px var(--pad); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; } .list::-webkit-scrollbar { display: none; }
+    .list li, .list li:last-child { flex: none; border: 0; }
+    .list a, .run .list a { --give: .97; height: 44px; padding: 0 17px; border: 1.5px solid var(--rule); border-radius: var(--r-pill); font-size: 1.0625rem; letter-spacing: -.02em; white-space: nowrap; transition: background-color var(--tint) var(--ease-color), border-color var(--tint) var(--ease-color), color var(--tint) var(--ease-color), var(--press); }
+    .list :is([aria-selected='true'], [data-down]) { background: var(--fg); border-color: var(--fg); color: var(--page); } .list a:focus-visible { outline-offset: -5px; border-radius: var(--r-pill); }
+    .list [aria-selected='true'] span { transform: none; } :global(.js) .list a :global(svg) { display: none; }
+    .scenes { order: 5; margin: 12px calc(-1 * var(--pad)) -14px; padding-inline: var(--pad); }
+    .view :global(.frame) { flex: none; height: 448px; min-height: 0; }
+    .cap { min-height: 0; margin-top: 14px; gap: 2px; }
   }
   @media (max-width: 359px) { .make h2 { font-size: 6.75rem; } }
 </style>

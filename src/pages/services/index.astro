@@ -43,13 +43,13 @@ import Base from '../../layouts/Base.astro';
   .open { padding-top: calc(var(--header) + clamp(40px, 9vh, 112px)); overflow: clip; }
   h1 { font-size: clamp(3.25rem, 12.4vw, 12rem); line-height: .88; letter-spacing: -.06em; } h1 .dim { display: block; }
   .under { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; max-width: 1020px; margin: clamp(40px, 6vh, 72px) 0 0 auto; font-size: 1.25rem; line-height: 1.75rem; }
-  .under b { font-weight: 500; } .under p + p { color: var(--quiet); } .under p + p b, .under a { color: var(--white); } .under a { text-decoration: underline; text-underline-offset: 6px; white-space: nowrap; } .under a:hover { color: var(--lime); }
+  .under b { font-weight: 500; } .under p + p { color: var(--quiet); } .under p + p b, .under a { color: var(--white); } .under a { text-decoration: underline; text-underline-offset: 6px; white-space: nowrap; } @media (hover: hover) and (pointer: fine) { .under a:hover { color: var(--lime); } }
 
   .tabs { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 12px; margin-top: clamp(48px, 8vh, 96px); }
   .tabs li { border-radius: var(--r-panel) var(--r-panel) 0 0; transition: transform var(--slow) var(--ease); margin-bottom: -40px; }
   .tabs a { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 28px 80px; }
   .tabs b { font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1; font-weight: 500; letter-spacing: -.06em; } .tabs .label { padding-top: 6px; }
-  .tabs li:hover { transform: translateY(-14px); } .tabs a:focus-visible { outline-offset: -6px; border-radius: var(--r-panel); }
+  @media (hover: hover) and (pointer: fine) { .tabs li:hover { transform: translateY(-14px); } } .tabs a:focus-visible { outline-offset: -6px; border-radius: var(--r-panel); }
 
   .band { position: relative; border-radius: var(--r-panel) var(--r-panel) 0 0; scroll-margin-top: calc(-1 * var(--header) - 8px); }
   .band + .band { margin-top: calc(-1 * var(--r-panel)); }
@@ -65,7 +65,7 @@ import Base from '../../layouts/Base.astro';
   .rows a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 24px; padding: clamp(20px, 2.1vw, 30px) 0; }
   .rows b { font-size: clamp(2rem, 4.2vw, 3.875rem); line-height: 1.02; font-weight: 500; letter-spacing: -.055em; transition: transform var(--slow) var(--ease); } .rows span { grid-column: 1; color: var(--quiet); transition: transform var(--slow) var(--ease); }
   .rows :global(svg) { opacity: 0; transform: translateX(-16px); transition: opacity var(--base) var(--ease), transform var(--slow) var(--ease); }
-  .rows a:hover :is(b, span), .rows a[data-on] :is(b, span) { transform: translateX(16px); } .rows a:is(:hover, :focus-visible, [data-on]) :global(svg) { opacity: 1; transform: none; }
+  .rows a[data-on] :is(b, span) { transform: translateX(16px); } @media (hover: hover) and (pointer: fine) { .rows a:hover :is(b, span) { transform: translateX(16px); } } .rows a:is(:focus-visible, [data-on]) :global(svg) { opacity: 1; transform: none; } @media (hover: hover) and (pointer: fine) { .rows a:hover :global(svg) { opacity: 1; transform: none; } }
   :global(html:not(.js)) .rows :global(svg) { opacity: 1; transform: none; } :global(html:not(.js)) .rows a[data-on] :is(b, span) { transform: none; }
 
   /* No pointer to preview with, and no room beside the list */

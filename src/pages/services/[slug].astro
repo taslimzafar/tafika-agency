@@ -73,7 +73,7 @@ const size = s.name.length <= 5 ? 'xl' : s.name.length <= 9 ? 'l' : s.name.lengt
 <style>
   .open { padding-top: calc(var(--header) + 8px); padding-bottom: calc(clamp(48px, 5vw, 80px) + var(--r-panel)); overflow: clip; }
   .trail { position: relative; z-index: 1; /* the tall letters below would catch its clicks */ }
-  .trail ol { display: flex; flex-wrap: wrap; font-size: 1rem; line-height: 1.5rem; color: var(--quiet); } .trail li + li::before { content: '/'; margin: 0 10px; } .trail a { padding: 6px 0; } .trail a:hover { text-decoration: underline; text-underline-offset: 5px; } .trail [aria-current] { color: var(--fg); }
+  .trail ol { display: flex; flex-wrap: wrap; font-size: 1rem; line-height: 1.5rem; color: var(--quiet); } .trail li + li::before { content: '/'; margin: 0 10px; } .trail a { padding: 6px 0; } @media (hover: hover) and (pointer: fine) { .trail a:hover { text-decoration: underline; text-underline-offset: 5px; } } .trail [aria-current] { color: var(--fg); }
   h1 { margin: clamp(16px, 3svh, 36px) 0 0 -.05em; line-height: .84; letter-spacing: -.07em; text-wrap: balance; }
   .xl { font-size: clamp(9rem, min(30vw, 46svh), 27rem); line-height: .78; } .l { font-size: clamp(5.4rem, min(23vw, 42svh), 21rem); line-height: .82; } .m { font-size: clamp(3.8rem, min(15vw, 32svh), 13.5rem); } .two { max-width: 100%; }
   h1.two { max-width: 6.5em; font-size: clamp(3.7rem, min(11.6vw, 21svh), 10.5rem); }
@@ -97,13 +97,13 @@ const size = s.name.length <= 5 ? 'xl' : s.name.length <= 9 ? 'l' : s.name.lengt
   .with { position: relative; margin-top: calc(-1 * var(--r-panel)); padding-block: var(--section); background: var(--page); border-radius: var(--r-panel) var(--r-panel) 0 0; }
   .top { display: grid; grid-template-columns: 7fr 5fr; gap: 20px 40px; align-items: end; } .top p { font-size: 1.25rem; color: var(--quiet); }
   .with ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(40px, 5vw, 72px); }
-  .with li { border-radius: var(--r-panel); transition: transform var(--slow) var(--ease); } .with li:hover { transform: translateY(-8px); }
+  .with li { border-radius: var(--r-panel); transition: transform var(--slow) var(--ease); } @media (hover: hover) and (pointer: fine) { .with li:hover { transform: translateY(-8px); } }
   .with a { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; height: 100%; min-height: clamp(240px, 25vw, 340px); padding: clamp(22px, 2vw, 30px); } .with a:focus-visible { outline-color: var(--white); border-radius: var(--r-panel); } .with li b { font-size: clamp(2rem, 3.3vw, 3rem); line-height: .98; font-weight: 500; letter-spacing: -.055em; text-wrap: balance; } .with li span { max-width: 22em; line-height: 1.5rem; color: var(--quiet); }
   .unsure { max-width: 40em; margin-top: 40px; color: var(--quiet); } .unsure b { font-weight: 500; color: var(--fg); }
 
   .next { position: relative; display: block; border-radius: var(--r-panel) var(--r-panel) 0 0; }
   .next .wrap { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 14px 32px; padding-block: clamp(40px, 5vw, 72px) calc(clamp(48px, 6vw, 88px) + var(--r-panel)); } .next .label { grid-column: 1 / -1; }
-  .next b { font-size: clamp(2.75rem, 10vw, 9rem); line-height: .88; font-weight: 500; letter-spacing: -.065em; text-wrap: balance; } .next :global(svg) { width: clamp(40px, 7vw, 96px); height: auto; transition: transform var(--slow) var(--ease); } .next:hover :global(svg) { transform: translateX(16px); } .next:focus-visible { outline-offset: -10px; border-radius: var(--r-panel); }
+  .next b { font-size: clamp(2.75rem, 10vw, 9rem); line-height: .88; font-weight: 500; letter-spacing: -.065em; text-wrap: balance; } .next :global(svg) { width: clamp(40px, 7vw, 96px); height: auto; transition: transform var(--slow) var(--ease); } @media (hover: hover) and (pointer: fine) { .next:hover :global(svg) { transform: translateX(16px); } } .next:focus-visible { outline-offset: -10px; border-radius: var(--r-panel); }
 
   @media (max-width: 1023px) { div.two { grid-template-columns: 1fr; gap: 40px; } .three { grid-template-columns: 1fr 1fr; } .good { grid-column: 1 / -1; } .with ul { grid-template-columns: 1fr; } .with a { min-height: 0; } }
   @media (max-width: 767px) {

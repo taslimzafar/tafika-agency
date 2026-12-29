@@ -1,9 +1,14 @@
+import { follow } from './loop';
+import { haptic } from './haptic';
+
 const header = document.querySelector<HTMLElement>('[data-header]')!;
 const scrim = document.querySelector<HTMLElement>('[data-scrim]')!;
 
-const onScroll = () => header.toggleAttribute('data-scrolled', scrollY > 24);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+let far = false, was = false;
+follow({
+  read: () => { far = scrollY > 24; },
+  write: () => { if (far !== was) { was = far; header.toggleAttribute('data-scrolled', far); } },
+});
 
 /* ---------- Desktop menus: hover, click and keyboard ---------- */
 const OPEN_AFTER = 90, CLOSE_AFTER = 220;
@@ -75,6 +80,7 @@ function toggleSheet(on: boolean) {
   document.documentElement.style.overflow = on ? 'hidden' : '';
   behind.forEach((el) => { el.inert = on; });
   if (on) sheet.scrollTop = 0;
+  haptic('sheet');
 }
 const sheetOpen = () => sheet.hasAttribute('data-open');
 burger.addEventListener('click', () => toggleSheet(!sheetOpen()));

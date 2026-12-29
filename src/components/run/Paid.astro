@@ -5,10 +5,10 @@ const log = [['Mon', 'Moved some budget from video to search', 'More calls start
 ---
 <div class="scene s">
   <div class="head"><h4>This month’s split</h4><small>In 100 of what you spend</small></div>
-  <ul class="split">{split.map(([n, v]) => <li style={`flex:${v}`}><b>{v}</b><span>{n}</span></li>)}</ul>
+  <ul class="split">{split.map(([n, v], i) => <li data-s="grow" style={`flex:${v};--t:${.05 + i * .15}`}><b>{v}</b><span>{n}</span></li>)}</ul>
   <div class="two">
-    <div class="ad"><p><b>Sponsored</b><br /><small>yourshop.example</small></p><h4>Shoe repair, ready the same day</h4><p class="d">Heels from noon to six. Open now, two streets from the station.</p><span>Call</span><span>Directions</span></div>
-    <div class="log"><b>What we changed, and why</b><ul>{log.map(([d, w, y]) => <li><small>{d}</small><p>{w}<br /><small>{y}</small></p></li>)}</ul></div>
+    <div class="ad" data-s style="--t:.75"><p><b>Sponsored</b><br /><small>yourshop.example</small></p><h4>Shoe repair, ready the same day</h4><p class="d">Heels from noon to six. Open now, two streets from the station.</p><span>Call</span><span>Directions</span></div>
+    <div class="log"><b>What we changed, and why</b><ul>{log.map(([d, w, y], i) => <li data-s style={`--t:${1 + i * .15}`}><small>{d}</small><p>{w}<br /><small>{y}</small></p></li>)}</ul></div>
   </div>
 </div>
 
@@ -22,4 +22,6 @@ const log = [['Mon', 'Moved some budget from video to search', 'More calls start
   .log ul { margin-top: 10px; } .log li { display: grid; grid-template-columns: 44px 1fr; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.35; } .log li > small { line-height: 1.35rem; }
   @media (max-height: 760px) and (min-width: 1024px) { .split { min-height: 96px; } .log li:nth-child(3), .ad .d { display: none; } }
   @container (max-width: 560px) { .two { grid-template-columns: 1fr; } .log { display: none; } .split li { padding: 10px 12px; } .split span { font-size: .9375rem; } .ad h4 { font-size: 1.375rem; } }
+  /* The shorter frame in the row on the home page */
+  @media (max-width: 639px) { :global([data-row]) .split { min-height: 112px; } :global([data-row]) .ad { padding: 13px 16px; } :global([data-row]) .ad h4 { margin: 8px 0 6px; } :global([data-row]) .ad span { margin-top: 10px; padding-block: 4px; } :global([data-row]) .s { gap: 12px; } }
 </style>

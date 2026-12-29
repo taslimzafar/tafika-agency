@@ -56,8 +56,8 @@ const ways = [
   h1 { max-width: 8em; font-size: clamp(3.25rem, 11.6vw, 11.25rem); line-height: .87; letter-spacing: -.063em; }
   .under { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-top: clamp(32px, 5vh, 56px); } .under p { max-width: 27em; font-size: 1.375rem; line-height: 1.875rem; letter-spacing: -.015em; text-wrap: pretty; }
   .ways { margin-top: clamp(56px, 7vw, 104px); } .ways li { border-top: 1px solid var(--rule); } .ways li:last-child { border-bottom: 1px solid var(--rule); }
-  .ways :is(a, p) { display: grid; grid-template-columns: 1fr 5fr auto; align-items: center; gap: 4px 24px; padding: clamp(16px, 1.7vw, 24px) 0; } .ways b { font-size: clamp(1.75rem, 6vw, 5.5rem); line-height: 1.02; font-weight: 500; letter-spacing: -.06em; word-spacing: .08em; transition: transform var(--slow) var(--ease); } .ways a:hover b { transform: translateX(16px); }
-  .ways :global(svg) { transition: transform var(--slow) var(--ease); } .ways a:hover :global(svg) { transform: translateX(8px); }
+  .ways :is(a, p) { display: grid; grid-template-columns: 1fr 5fr auto; align-items: center; gap: 4px 24px; padding: clamp(16px, 1.7vw, 24px) 0; } .ways b { font-size: clamp(1.75rem, 6vw, 5.5rem); line-height: 1.02; font-weight: 500; letter-spacing: -.06em; word-spacing: .08em; transition: transform var(--slow) var(--ease); } @media (hover: hover) and (pointer: fine) { .ways a:hover b { transform: translateX(16px); } }
+  .ways :global(svg) { transition: transform var(--slow) var(--ease); } @media (hover: hover) and (pointer: fine) { .ways a:hover :global(svg) { transform: translateX(8px); } }
   .where { margin-top: 24px; font-size: 1.25rem; }
 
   .write, .next { position: relative; margin-top: calc(-1 * var(--r-panel)); border-radius: var(--r-panel) var(--r-panel) 0 0; scroll-margin-top: calc(-1 * var(--header) - 8px); }

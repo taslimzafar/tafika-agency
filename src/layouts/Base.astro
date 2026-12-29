@@ -14,8 +14,10 @@ import { site } from '../data/site';
 interface Props {
   title: string; description: string; noindex?: boolean; data?: (abs: (path: string) => string) => object[];
   tone?: 'indigo' | 'ink' | 'lime' | 'coral' | 'white' | 'grey'; foot?: 'full' | 'short';
+  /** The colour of the last section, so that the footer can grow out of it */
+  from?: 'indigo' | 'ink' | 'lime' | 'coral' | 'white' | 'grey';
 }
-const { title, description, noindex = false, data, tone = 'indigo', foot = 'full' } = Astro.props;
+const { title, description, noindex = false, data, tone = 'indigo', foot = 'full', from } = Astro.props;
 const colours = { indigo: '#5048e5', ink: '#0b0c12', lime: '#b2fb3c', coral: '#ff6b4a', white: '#ffffff', grey: '#f3f3f1' };
 const full = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const abs = (path: string) => new URL(path, Astro.site).href;
@@ -58,7 +60,7 @@ const graph = live && data ? JSON.stringify({ '@context': 'https://schema.org', 
     <a class="skip" href="#main">Skip to content</a>
     <Header tone={tone} />
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer short={foot === 'short'} />
+    <Footer short={foot === 'short'} from={from} />
     <TalkDialog />
     <script>
       import '../scripts/motion';

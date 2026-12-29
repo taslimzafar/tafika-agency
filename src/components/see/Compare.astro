@@ -9,9 +9,9 @@ const rows: [string, (0 | 1)[]][] = [
   <h4>What each shop tells a buyer</h4>
   <table>
     <thead><tr><th><span class="sr">Topic</span></th>{heads.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-    <tbody>{rows.map(([name, v]) => <tr class:list={[!v.some(Boolean) && 'gap']}><th scope="row">{name}</th>{v.map((x) => <td><i class:list={[x && 'on']}></i><span class="sr">{x ? 'yes' : 'no'}</span></td>)}</tr>)}</tbody>
+    <tbody>{rows.map(([name, v], r) => <tr class:list={[!v.some(Boolean) && 'gap']} data-s={v.some(Boolean) ? undefined : 'fade'} style="--t:1.05"><th scope="row">{name}</th>{v.map((x, c) => <td><i class:list={[x && 'on']} data-s="pop" style={`--t:${(.1 + c * .12 + r * .05).toFixed(2)}`}></i><span class="sr">{x ? 'yes' : 'no'}</span></td>)}</tr>)}</tbody>
   </table>
-  <p class="open"><b>An opening.</b> Nobody says what happens if the repair does not last. You could be first.</p>
+  <p class="open" data-s style="--t:1.35"><b>An opening.</b> Nobody says what happens if the repair does not last. You could be first.</p>
 </div>
 
 <style>

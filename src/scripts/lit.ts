@@ -1,19 +1,19 @@
-/** Text that lights up word by word: the first word near the bottom of the screen, the last when the text has reached the middle. */
-if (document.documentElement.classList.contains('motion')) {
+import { follow } from './loop';
+
+/**
+ * Text that lights up word by word: the first word near the bottom of the screen, the last when the text has reached the middle.
+ * Browsers with scroll timelines do this in CSS (see Statement.astro); this is for the others.
+ */
+if (document.documentElement.classList.contains('motion') && !CSS.supports('animation-timeline: view()')) {
   document.querySelectorAll<HTMLElement>('[data-lit]').forEach((el) => {
     const words = el.childElementCount;
-    const draw = () => {
-      const { top, height } = el.getBoundingClientRect(), h = innerHeight;
-      const done = (h * .88 - top) / (height + h * .32);
-      el.style.setProperty('--lit', (Math.min(1, Math.max(0, done)) * (words + 1)).toFixed(2));
-    };
-    draw();
-    el.dataset.live = '';
-    new IntersectionObserver(([e]) => {
-      removeEventListener('scroll', draw);
-      draw();
-      if (e.isIntersecting) addEventListener('scroll', draw, { passive: true });
-    }, { rootMargin: '10% 0px' }).observe(el);
-    addEventListener('resize', draw);
+    let lit = 0, shown = -1;
+    follow({
+      read: () => {
+        const { top, height } = el.getBoundingClientRect(), h = innerHeight;
+        lit = Math.min(1, Math.max(0, (h * .88 - top) / (height + h * .32))) * (words + 1);
+      },
+      write: () => { if (lit !== shown) { shown = lit; el.style.setProperty('--lit', lit.toFixed(2)); el.dataset.live = ''; } },
+    }, el);
   });
 }

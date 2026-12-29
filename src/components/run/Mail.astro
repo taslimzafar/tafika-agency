@@ -6,15 +6,15 @@ const tips = ['Let them dry away from the heater', 'Brush first, then polish', '
 <div class="scene s">
   <ul class="box">
     <li><b>The bank</b><small>Your statement is ready</small></li>
-    <li class="on"><b>Your shop</b><small>Your repair, and how to look after it</small></li>
+    <li class="on" data-s="pop" style="--t:.1"><b>Your shop</b><small>Your repair, and how to look after it</small></li>
     <li><b>A parcel</b><small>Out for delivery</small></li>
     <li><b>School</b><small>Sports day has moved</small></li>
   </ul>
   <div class="mail">
-    <div class="from"><i><Mark /></i><p><b>Your shop</b><br /><small>To people who said yes to emails</small></p><small class="when">Tue 9:00</small></div>
-    <div class="top"><h4>Good as new. Here is how to keep them that way.</h4></div>
-    <ol>{tips.map((t, i) => <li><span>{i + 1}</span>{t}</li>)}</ol>
-    <p class="end"><span class="go">Book the next repair</span><small>You signed up on our site. <u>Stop these emails</u></small></p>
+    <div class="from" data-s style="--t:.45"><i><Mark /></i><p><b>Your shop</b><br /><small>To people who said yes to emails</small></p><small class="when">Tue 9:00</small></div>
+    <div class="top" data-s="grow" style="--t:.6"><h4>Good as new. Here is how to keep them that way.</h4></div>
+    <ol>{tips.map((t, i) => <li data-s style={`--t:${1 + i * .14}`}><span>{i + 1}</span>{t}</li>)}</ol>
+    <p class="end" data-s style="--t:1.5"><span class="go">Book the next repair</span><small>You signed up on our site. <u>Stop these emails</u></small></p>
   </div>
 </div>
 
@@ -27,4 +27,6 @@ const tips = ['Let them dry away from the heater', 'Brush first, then polish', '
   .end { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px; } .go { padding: 11px 22px; background: var(--ink); color: var(--white); border-radius: 99px; font-weight: 500; }
   @media (max-height: 760px) and (min-width: 1024px) { .top { min-height: 110px; margin-top: 12px; } .end { margin-top: 12px; } .end small { display: none; } }
   @container (max-width: 640px) { .s { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .box li:not(.on) { display: none; } .box { padding: 10px; } .box li { padding: 10px 14px; } .top { min-height: 130px; margin-top: 14px; } ol li { font-size: 1rem; } .end small { display: none; } }
+  /* The shorter frame in the row on the home page */
+  @media (max-width: 639px) { :global([data-row]) .top { min-height: 96px; margin: 10px 0 4px; padding: 14px 16px; } :global([data-row]) h4 { font-size: 1.5rem; } :global([data-row]) .from i { width: 36px; height: 36px; } :global([data-row]) .when, :global([data-row]) ol li:nth-child(3) { display: none; } :global([data-row]) ol li { padding-block: 8px; } :global([data-row]) .end { margin-top: 12px; } :global([data-row]) .go { padding-block: 8px; } :global([data-row]) .box { padding: 8px; } :global([data-row]) .box li { padding-block: 7px; } }
 </style>

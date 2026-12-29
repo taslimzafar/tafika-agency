@@ -4,8 +4,8 @@ const words = [['friendly', 74], ['careful', 61], ['local', 55], ['slow', 32], [
 ---
 <div class="s">
   <h4>How buyers describe you</h4>
-  <ul>{words.map(([w, n]) => <li style={`--n:${n}`}><span>{w}</span><small>{n} in 100</small></li>)}</ul>
-  <div class="so"><p><b>Keep</b>They mention the packaging without being asked.</p><p><b>Fix</b>“Slow” means nobody told them it was ready.</p></div>
+  <ul>{words.map(([w, n], i) => <li style={`--n:${n}`}><span data-s style={`--t:${i * .14}`}>{w}</span><small data-s="fade" style={`--t:${.3 + i * .14}`}>{n} in 100</small></li>)}</ul>
+  <div class="so"><p data-s style="--t:1.05"><b>Keep</b>They mention the packaging without being asked.</p><p data-s style="--t:1.2"><b>Fix</b>“Slow” means nobody told them it was ready.</p></div>
 </div>
 
 <style>

@@ -5,14 +5,14 @@ const list = [['A', 'Repairs and making', 82, 'var(--indigo)', 1], ['B', 'City l
 ---
 <div class="scene s">
   <div class="post">
-    <div class="by"><i>A</i><p><b>Creator A</b><br /><mark>Paid partnership with Your shop</mark></p></div>
-    <div class="pic"><Shoe /></div>
-    <p>I walked a hole in these. Watch what they did.</p>
+    <div class="by" data-s style="--t:.05"><i>A</i><p><b>Creator A</b><br /><mark>Paid partnership with Your shop</mark></p></div>
+    <div class="pic"><Shoe data-s="fade" style="--t:.3" /></div>
+    <p data-s style="--t:.5">I walked a hole in these. Watch what they did.</p>
   </div>
   <div class="list">
     <h4>Shortlist</h4><small>Followers who live near you, in 100</small>
-    <ul>{list.map(([l, what, n, c, ok]) => <li class:list={[!ok && 'no']}><i style={`background:${c}`}>{l}</i><p><b>Creator {l}</b><br /><small>{what}</small></p><span>{n}</span><em style={`--n:${n}%`}></em></li>)}</ul>
-    <p class="ask"><b>Before we ask</b><br />Terms agreed in writing, and every paid post is marked as paid.</p>
+    <ul>{list.map(([l, what, n, c, ok], i) => <li class:list={[!ok && 'no']} data-s style={`--t:${.45 + i * .14}`}><i style={`background:${c}`}>{l}</i><p><b>Creator {l}</b><br /><small>{what}</small></p><span>{n}</span><em data-s="wipe" style={`--n:${n}%;--t:${.7 + i * .14}`}></em></li>)}</ul>
+    <p class="ask" data-s="fade" style="--t:1.5"><b>Before we ask</b><br />Terms agreed in writing, and every paid post is marked as paid.</p>
   </div>
 </div>
 
@@ -28,4 +28,6 @@ const list = [['A', 'Repairs and making', 82, 'var(--indigo)', 1], ['B', 'City l
   .ask { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--quiet); font-size: .9375rem; } .ask b { color: var(--fg); }
   @media (max-height: 760px) and (min-width: 1024px) { .ask { display: none; } }
   @container (max-width: 560px) { .s { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 16px; } .pic { min-height: 96px; margin: 10px 0; } .pic :global(svg) { width: 46%; } .ask, .list > small { display: none; } h4 { font-size: 1.375rem; } ul { margin-top: 8px; } li:nth-child(3) { display: none; } i { width: 36px; height: 36px; } li { grid-template-columns: 36px 1fr auto; } .post > p { font-size: 1rem; } }
+  /* The shorter frame in the row on the home page */
+  @media (max-width: 639px) { :global([data-row]) .pic { min-height: 58px; margin: 7px 0; } :global([data-row]) .pic :global(svg) { width: 34%; } :global([data-row]) .post { padding: 11px; } :global([data-row]) .s { gap: 12px; } :global([data-row]) h4 { font-size: 1.125rem; } :global([data-row]) ul { margin-top: 4px; } :global([data-row]) li { padding: 4px 0; } :global([data-row]) i { width: 32px; height: 32px; } }
 </style>

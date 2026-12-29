@@ -5,18 +5,18 @@ const marks = [
 ] as const;
 ---
 <div class="s">
-  <div class="search"><span>shoe repair near me</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.500" /><path d="m13.500 13.500 4 4" /></svg></div>
-  <div class="tabs"><b>All</b><span>Maps</span><span>Images</span><span>Shopping</span></div>
+  <div class="search"><span data-s="type" style="--n:19">shoe repair near me</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.500" /><path d="m13.500 13.500 4 4" /></svg></div>
+  <div class="tabs" data-s="fade" style="--t:.7"><b>All</b><span>Maps</span><span>Images</span><span>Shopping</span></div>
   <div class="two">
     <div class="results">
-      <div class="r dim"><i></i><p>Shop A<br /><small>shop-a.example</small></p><h4>Shoe repair in the city</h4><p class="d">Repairs for all kinds of shoes and bags.</p></div>
-      <div class="r you"><i></i><p>Your shop<br /><small>yourshop.example › repairs</small></p><h4>Shoe repair, ready the same day</h4><p class="d">Heels, soles and stitching, with prices. Open Monday to Saturday, 10&nbsp;to&nbsp;8.</p></div>
-      <div class="r dim"><i></i><p>Shop B<br /><small>shop-b.example</small></p><h4>Home | Shop B | Welcome</h4><p class="d">Welcome to our website. Click here to enter.</p></div>
-      <div class="also"><b>People also ask</b><p>How long does a new heel take?</p><p>Is it worth fixing old shoes?</p></div>
+      <div class="r dim" data-s style="--t:.8"><i></i><p>Shop A<br /><small>shop-a.example</small></p><h4>Shoe repair in the city</h4><p class="d">Repairs for all kinds of shoes and bags.</p></div>
+      <div class="r you" data-s="rise" style="--t:1.15"><i></i><p>Your shop<br /><small>yourshop.example › repairs</small></p><h4>Shoe repair, ready the same day</h4><p class="d">Heels, soles and stitching, with prices. Open Monday to Saturday, 10&nbsp;to&nbsp;8.</p></div>
+      <div class="r dim" data-s style="--t:.92"><i></i><p>Shop B<br /><small>shop-b.example</small></p><h4>Home | Shop B | Welcome</h4><p class="d">Welcome to our website. Click here to enter.</p></div>
+      <div class="also" data-s="fade" style="--t:1.5"><b>People also ask</b><p>How long does a new heel take?</p><p>Is it worth fixing old shoes?</p></div>
     </div>
     <div class="check">
       <h4>What we check</h4>
-      <ul>{marks.map(([t, ok]) => <li class:list={[!ok && 'todo']}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ok ? <path d="m5 10.500 3.500 3.500L15 7" /> : <path d="M10 5v10M5 10h10" />}</svg><span>{t}{!ok && <small>To write next</small>}</span></li>)}</ul>
+      <ul>{marks.map(([t, ok], i) => <li class:list={[!ok && 'todo']} data-s style={`--t:${1.4 + i * .14}`}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ok ? <path d="m5 10.500 3.500 3.500L15 7" /> : <path d="M10 5v10M5 10h10" />}</svg><span>{t}{!ok && <small>To write next</small>}</span></li>)}</ul>
     </div>
   </div>
 </div>
@@ -38,4 +38,6 @@ const marks = [
   @media (max-height: 760px) and (min-width: 1024px) { .s { padding-block: 16px; } .search { padding-block: 10px; } .dim .d { display: none; } .r { padding-block: 10px; } .check li { margin-top: 10px; padding-top: 10px; } }
   @container (max-width: 640px) { .two { grid-template-columns: 1fr; } .check { display: none; } }
   @container (max-width: 440px) { .r { padding: 14px 16px; } .you h4 { font-size: 1.375rem; } .dim .d, .also { display: none; } .results { margin-inline: -8px; } .r { padding-inline: 8px; } .you { padding-inline: 14px; } .tabs { gap: 18px; } .search { font-size: 1rem; padding: 11px 16px; } }
+  /* The shorter frame in the row on the home page */
+  @media (max-width: 639px) { :global([data-row]) .tabs { display: none; } :global([data-row]) .r { padding-block: 9px; } :global([data-row]) .you { padding-block: 14px; } :global([data-row]) .results { margin-bottom: 26px; } :global([data-row]) .two { margin-top: 4px; } }
 </style>

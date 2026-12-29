@@ -3,13 +3,13 @@
 const asked = [['Open on Sunday', false], ['Can fix a heel', true], ['Price of a new sole', false], ['Picks up from home', true]] as const;
 ---
 <div class="s">
-  <p class="q">Which shoe repair shop is open on Sunday?</p>
+  <p class="q" data-s="pop">Which shoe repair shop is open on Sunday?</p>
   <div class="a">
-    <p>Two shops near you say they are open on Sunday:</p>
-    <ul><li>Shop A<span>10 to 4</span></li><li>Shop B<span>11 to 6</span></li></ul>
-    <p class="miss"><b>You are not named.</b> Your Sunday hours are not written anywhere on your site.</p>
+    <p data-s="fade" style="--t:.6">Two shops near you say they are open on Sunday:</p>
+    <ul><li data-s style="--t:.75">Shop A<span>10 to 4</span></li><li data-s style="--t:.9">Shop B<span>11 to 6</span></li></ul>
+    <p class="miss" data-s="pop" style="--t:1.3"><b>You are not named.</b> Your Sunday hours are not written anywhere on your site.</p>
   </div>
-  <div class="more"><h4>Other questions we asked</h4><ul>{asked.map(([t, ok]) => <li>{t}<span class:list={[ok && 'yes']}>{ok ? 'Named' : 'Not named'}</span></li>)}</ul></div>
+  <div class="more" data-s="fade" style="--t:1.6"><h4>Other questions we asked</h4><ul>{asked.map(([t, ok]) => <li>{t}<span class:list={[ok && 'yes']}>{ok ? 'Named' : 'Not named'}</span></li>)}</ul></div>
 </div>
 
 <style>
@@ -21,4 +21,6 @@ const asked = [['Open on Sunday', false], ['Can fix a heel', true], ['Price of a
   h4 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 500; } .more ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; padding-bottom: 12px; } .more li { font-size: 1rem; } .more .yes { color: var(--ink); font-weight: 500; }
   @media (max-height: 760px) and (min-width: 1024px) { .s { padding-bottom: 52px; } .more { display: none; } }
   @container (max-width: 560px) { .more ul { grid-template-columns: 1fr; padding-bottom: 24px; } .more li:nth-child(n+3) { display: none; } .more h4 { margin-bottom: 8px; } .q { padding: 14px 18px; } .miss { padding: 14px 16px; } }
+  /* The shorter frame in the row on the home page */
+  @media (max-width: 639px) { :global([data-row]) .more { display: none; } :global([data-row]) .s { padding-bottom: 56px; } }
 </style>

@@ -6,12 +6,12 @@ const sizes = [['Feed', 4, 5], ['Story', 9, 16], ['Square', 1, 1], ['Banner', 2.
 <div class="scene s">
   <div class="head"><h4>One message, four routes</h4><small>“Ready the same day”</small></div>
   <ul class="routes">
-    <li class="on"><div class="ad a"><b>In by noon.<br />Home by six.</b><span>Your shop</span></div><p>Route A <em>Picked</em></p></li>
-    <li><div class="ad b"><Shoe /><span>Ready the same day</span></div><p>Route B</p></li>
-    <li><div class="ad c"><div><span>Noon</span><Shoe /></div><div><span>Six</span><Shoe /></div></div><p>Route C</p></li>
-    <li><div class="ad d"><span>Can you fix a heel today?</span><span>Yes.</span></div><p>Route D</p></li>
+    <li class="on"><div class="ad a"><b data-s style="--t:.15">In by noon.<br />Home by six.</b><span data-s style="--t:.45">Your shop</span></div><p>Route A <em data-s="pop" style="--t:1.5">Picked</em></p></li>
+    <li><div class="ad b"><Shoe data-s="fade" style="--t:.3" /><span data-s style="--t:.6">Ready the same day</span></div><p>Route B</p></li>
+    <li><div class="ad c"><div><span>Noon</span><Shoe data-s="fade" style="--t:.5" /></div><div data-s="wipe" style="--t:.75"><span>Six</span><Shoe /></div></div><p>Route C</p></li>
+    <li><div class="ad d"><span data-s="pop" style="--t:.7">Can you fix a heel today?</span><span data-s="pop" style="--t:1.15">Yes.</span></div><p>Route D</p></li>
   </ul>
-  <div class="sizes"><p><b>Route A in every size</b><br /><small>Clear offer, readable without sound</small></p><ul>{sizes.map(([n, w, h]) => <li><i style={`aspect-ratio:${w}/${h}`}></i><small>{n}</small></li>)}</ul></div>
+  <div class="sizes"><p><b>Route A in every size</b><br /><small>Clear offer, readable without sound</small></p><ul>{sizes.map(([n, w, h], i) => <li><i data-s="grow" style={`aspect-ratio:${w}/${h};--t:${1.4 + i * .12}`}></i><small>{n}</small></li>)}</ul></div>
 </div>
 
 <style>
@@ -27,4 +27,6 @@ const sizes = [['Feed', 4, 5], ['Story', 9, 16], ['Square', 1, 1], ['Banner', 2.
   .sizes { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 16px; border-top: 1px solid var(--rule); } .sizes ul { display: flex; align-items: flex-end; gap: 18px; } .sizes li { text-align: center; } .sizes i { display: block; height: clamp(40px, 9cqw, 72px); margin: 0 auto 5px; background: var(--coral); border-radius: 5px; } .sizes li:nth-child(n+3) i { height: clamp(28px, 6cqw, 48px); }
   @media (max-height: 760px) and (min-width: 1024px) { .ad { min-height: 130px; } .a b { font-size: 1.5rem; } .b :global(svg) { width: 100%; margin: -34px 0 0; } .c :global(svg) { width: 60%; margin: 6px 0 0 26%; } .sizes i { height: 40px; } .sizes li:nth-child(n+3) i { height: 28px; } }
   @container (max-width: 560px) { .routes { grid-template-columns: 1fr 1fr; } .ad { min-height: 132px; } .a b { font-size: 1.5rem; } .sizes { display: none; } .b :global(svg) { width: 96%; margin: -22px auto 0; } .c :global(svg) { width: 62%; margin: 6px 0 0 26%; } }
+  /* The shorter frame in the row on the home page */
+  @media (max-width: 639px) { :global([data-row]) .ad { min-height: 118px; } :global([data-row]) .routes p { margin-top: 7px; } :global([data-row]) .d { padding: 9px; gap: 5px; } :global([data-row]) .d span { padding: 6px 11px; font-size: .9375rem; } :global([data-row]) .d span + span { font-size: 1.125rem; } }
 </style>

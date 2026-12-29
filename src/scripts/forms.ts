@@ -1,10 +1,17 @@
+import { haptic } from './haptic';
+
 /**
  * Contact forms. `data-mode` comes from src/data/site.ts:
  *   send  POST to the endpoint, and say "sent" only when it answers with a 2xx status
  *   mail  open the visitor's email app with the text filled in
  *   off   say that the form is not connected
  */
+/** Shown only when the endpoint has answered that it has the message. */
+const TICK = '<svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m3 8.5 3.5 3.5L13 4.5"/></svg>';
+
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+const WAIT = 'Sending…';
 
 const problem = (f: Field) => {
   if (f.required && !f.value.trim()) return f.dataset.missing ?? 'Please fill this in.';
@@ -30,7 +37,9 @@ document.querySelectorAll<HTMLFormElement>('form[data-contact]').forEach((form) 
   const say = (text: string, kind: 'bad' | 'good' | 'info', link?: { href: string; text: string }) => {
     status.replaceChildren(text);
     if (link) { const a = document.createElement('a'); a.href = link.href; a.textContent = link.text; status.append(' ', a); }
+    if (kind === 'good') status.insertAdjacentHTML('afterbegin', TICK);
     status.dataset.kind = kind;
+    if (text !== WAIT) haptic(kind === 'bad' ? 'error' : 'sent');
   };
 
   // Complain only after someone has tried to send, then clear each message as it is fixed.
@@ -39,7 +48,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-contact]').forEach((form) 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const bad = fields.filter((f) => !mark(f));
-    if (bad.length) { bad[0].focus(); return; }
+    if (bad.length) { bad[0].focus(); haptic('error'); return; }
 
     const data = new FormData(form);
     if (mode === 'off') return say('Nothing was sent. This form is not connected yet.', 'bad');
@@ -52,7 +61,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-contact]').forEach((form) 
     }
 
     button.disabled = true;
-    say('Sending…', 'info');
+    say(WAIT, 'info');
     try {
       const reply = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
       if (!reply.ok) throw new Error(String(reply.status));

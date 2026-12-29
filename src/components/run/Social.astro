@@ -5,8 +5,8 @@ const posts: Record<number, [keyof typeof kinds, string, boolean?]> = { 1: ['u',
 ---
 <div class="scene s">
   <div class="head"><h4>Post calendar</h4><ul>{Object.entries(kinds).map(([k, n]) => <li><i class={k}></i>{n}</li>)}</ul></div>
-  <ol>{Array.from({ length: 21 }, (_, d) => { const p = posts[d + 1]; return <li class:list={[p?.[0], p?.[2] && 'wait']}><small>{d + 1}</small>{p && <b>{p[1]}</b>}</li>; })}</ol>
-  <div class="yes"><p><b>Two posts need your yes by Friday</b><br /><small>Nothing goes out before you have seen it</small></p><span class="ok">Approve</span><span>Change</span></div>
+  <ol>{Array.from({ length: 21 }, (_, d) => { const p = posts[d + 1]; return <li class:list={[p?.[0], p?.[2] && 'wait']} data-s={p && 'pop'} style={p && `--t:${(d * .055).toFixed(2)}`}><small>{d + 1}</small>{p && <b>{p[1]}</b>}</li>; })}</ol>
+  <div class="yes" data-s style="--t:1.3"><p><b>Two posts need your yes by Friday</b><br /><small>Nothing goes out before you have seen it</small></p><span class="ok">Approve</span><span>Change</span></div>
 </div>
 
 <style>

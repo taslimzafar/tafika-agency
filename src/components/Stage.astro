@@ -2,7 +2,7 @@
 /**
  * The picture under the headline. The thread winds round four loose ends, then leaves as one clean path:
  * a search result, the page behind it, the message it brings. Drawn 1408 x 720 (1em = 16px) and scaled as one piece;
- * phones get their own drawing, 358 x 1270. Everything in it is a sample.
+ * phones get their own drawing, 358 x 1158. Everything in it is a sample.
  */
 import Shoe from './Shoe.astro';
 import { loose } from '../data/home';
@@ -14,10 +14,10 @@ const wideLoose: Point[] = [
 ];
 const wide = `${curve(wideLoose)}H604a40 40 0 0 1 40 40V556a48 48 0 0 0 48 48H1220a48 48 0 0 0 48-48V330a48 48 0 0 1 48-48H1430`;
 const tallLoose: Point[] = [
-  [-14, 150], [20, 60], [110, 14], [220, 60], [214, 170], [90, 206], [30, 270], [120, 330], [260, 250], [336, 130], [300, 60], [226, 120],
-  [250, 280], [344, 350], [330, 460], [200, 486], [90, 430], [40, 380], [70, 330], [170, 380], [179, 470], [179, 540],
+  [-14, 135], [20, 54], [110, 13], [220, 54], [214, 153], [90, 185], [30, 243], [120, 297], [260, 225], [336, 117], [300, 54], [226, 108],
+  [250, 252], [344, 315], [330, 414], [200, 437], [90, 387], [40, 342], [70, 297], [170, 342], [179, 423], [179, 486],
 ];
-const tall = `${curve(tallLoose)}V848a28 28 0 0 1-28 28H70a28 28 0 0 0-28 28V1090a28 28 0 0 0 28 28H380`;
+const tall = `${curve(tallLoose)}V788a28 28 0 0 1-28 28H70a28 28 0 0 0-28 28V1022a28 28 0 0 0 28 28H380`;
 ---
 <div class="stage" data-loose>
   <p class="sr">A drawing: a line winds round an old website, random posts, boosted ads and unanswered messages, then runs straight through a search result, a web page and a message from a customer.</p>
@@ -26,8 +26,8 @@ const tall = `${curve(tallLoose)}V848a28 28 0 0 1-28 28H70a28 28 0 0 0-28 28V109
       <defs><linearGradient id="turn-wide" gradientUnits="userSpaceOnUse" x1="500" x2="500.1" y1="0" y2="0"><stop stop-color="var(--line-loose)" /><stop offset="1" stop-color="var(--line-clean)" /></linearGradient></defs>
       <path d={wide} stroke="url(#turn-wide)" stroke-width="3" stroke-linecap="round" /><circle r="8" fill="var(--dot)" />
     </svg>
-    <svg class="thread tall" data-thread viewBox="0 0 358 1270" fill="none">
-      <defs><linearGradient id="turn-tall" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="516" y2="516.1"><stop stop-color="var(--line-loose)" /><stop offset="1" stop-color="var(--line-clean)" /></linearGradient></defs>
+    <svg class="thread tall" data-thread viewBox="0 0 358 1158" fill="none">
+      <defs><linearGradient id="turn-tall" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="464" y2="464.1"><stop stop-color="var(--line-loose)" /><stop offset="1" stop-color="var(--line-clean)" /></linearGradient></defs>
       <path d={tall} stroke="url(#turn-tall)" stroke-width="2.500" stroke-linecap="round" /><circle r="6" fill="var(--dot)" />
     </svg>
 
@@ -60,14 +60,14 @@ const tall = `${curve(tallLoose)}V848a28 28 0 0 1-28 28H70a28 28 0 0 0-28 28V109
     </div>
 
     {/* ---------- One clean path ---------- */}
-    <div class="card find">
+    <div class="card find" data-note data-wide=".71" data-tall=".69" data-deep="7">
       <div class="bar"><span>shoe repair near me</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="5.500" /><path d="m13.500 13.500 4 4" /></svg></div>
       <div class="who"><i></i><p>Your shop<br /><small>yourshop.example</small></p></div>
       <h4>Shoe repair, ready the same day</h4>
       <p class="say">Heels, soles and stitching, with prices. Open Monday to Saturday.</p>
       <ul><li>Prices</li><li>Book a repair</li></ul>
     </div>
-    <div class="card page">
+    <div class="card page" data-note data-wide=".81" data-tall=".785" data-deep="4">
       <div class="url"><span>yourshop.example</span></div>
       <div class="nav"><b>Your shop</b><span>Prices</span><span>Find us</span></div>
       <div class="shoe">
@@ -79,9 +79,9 @@ const tall = `${curve(tallLoose)}V848a28 28 0 0 1-28 28H70a28 28 0 0 0-28 28V109
       <ul><li>New heels<span>1 day</span></li><li>New soles<span>3 days</span></li><li>Stitching<span>Same day</span></li></ul>
       <div class="map"><svg viewBox="0 0 288 90" fill="none" stroke="var(--white)" stroke-width="7"><path d="M-6 64 96 40l90 26 110-34M70-6l34 104M206-6l-24 104M-6 14l90 8 124-12 90 6" /><path d="M146 20c9 0 16 7 16 16 0 12-16 27-16 27s-16-15-16-27c0-9 7-16 16-16Z" fill="var(--coral)" stroke="none" /></svg></div>
     </div>
-    <div class="card chat">
+    <div class="card chat" data-note data-wide=".91" data-tall=".92" data-deep="11">
       <div class="top"><i></i><p>Your shop<br /><small>Replies in minutes</small></p></div>
-      <div class="talk" data-note data-wide=".92" data-tall=".92">
+      <div class="talk" data-note data-wide=".96" data-tall=".97">
         <p class="in">Hi, can you fix a heel today?</p>
         <p class="out r1">Yes. Drop it in before noon and it is ready by six.</p>
         <p class="in r2">Perfect, on my way</p>
@@ -97,7 +97,8 @@ const tall = `${curve(tallLoose)}V848a28 28 0 0 1-28 28H70a28 28 0 0 0-28 28V109
   .draw { position: relative; aspect-ratio: 1408 / 720; font-size: calc(100cqw / 88); line-height: 1.35; letter-spacing: -.01em; }
   .thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .tall { display: none; }
-  .wide circle { transform: translate(1400px, 282px); } .tall circle { transform: translate(350px, 1118px); }
+  :global(.motion) .thread:not([data-ready]) { opacity: 0; } /* not whole for a moment before it is drawn */
+  .wide circle { transform: translate(1400px, 282px); } .tall circle { transform: translate(350px, 1050px); }
 
   .end, .card { position: absolute; --quiet: #5f616b; --rule: #d8d8d4; }
   .end { padding: .75em; background: var(--white); border-radius: .75em; }
@@ -124,6 +125,8 @@ const tall = `${curve(tallLoose)}V848a28 28 0 0 1-28 28H70a28 28 0 0 0-28 28V109
   .in + .in, .talk p + p { margin-top: .5em; } .inbox small { display: block; margin-top: .7em; font-size: .8125em; color: var(--quiet); }
 
   .card { background: var(--white); border-radius: 1.1em; }
+  /* The three clean cards arrive one after another, each when the line gets there */
+  :global(.motion) .card { opacity: 0; transform: translateY(2.4em); transition: opacity var(--base) var(--ease), transform var(--long) var(--ease); } :global(.motion) .card[data-held] { opacity: 1; transform: none; }
   h4 { margin: 0; text-wrap: balance; font-weight: 500; letter-spacing: -.03em; line-height: 1.12; } .say { color: var(--quiet); }
   .card ul li { display: flex; justify-content: space-between; border-top: 1px solid var(--rule); } .card ul span { color: var(--quiet); }
   .find { left: 33.6em; top: 5.4em; width: 16.6em; padding: 1em; }
@@ -149,14 +152,14 @@ const tall = `${curve(tallLoose)}V848a28 28 0 0 1-28 28H70a28 28 0 0 0-28 28V109
   .tag { position: absolute; right: 1.6em; bottom: 1.3em; font: 400 .8125em/1.4 var(--mono); letter-spacing: 0; color: var(--white); }
 
   @media (max-width: 767px) {
-    .draw { aspect-ratio: 358 / 1270; max-width: 460px; margin-inline: auto; font-size: calc(min(100cqw, 460px) / 23.9); }
+    .draw { aspect-ratio: 358 / 1158; max-width: 460px; margin-inline: auto; font-size: calc(min(100cqw, 460px) / 23.9); }
     .wide { display: none; } .tall { display: block; }
-    .site { left: 1em; top: 3em; font-size: .86em; } .post { left: 16.6em; top: 8.8em; font-size: .86em; }
-    .boost { left: 1.2em; top: 18.8em; font-size: .86em; } .inbox { left: 8.6em; top: 27.2em; font-size: .86em; }
-    .find { left: 3.6em; top: 37.6em; }
-    .page { left: 1em; top: 57em; width: 14.4em; height: auto; border-radius: 1.1em; padding: .6em .6em 1em; } .page ul, .page .say, .map { display: none; } .shoe { height: 7.6em; } .page h4 { font-size: 1.5em; }
-    .chat { left: 9.8em; top: 62em; width: 12.6em; } .type { display: none; }
+    .site { left: 1em; top: 2.7em; font-size: .86em; } .post { left: 16.6em; top: 7.9em; font-size: .86em; }
+    .boost { left: 1.2em; top: 16.9em; font-size: .86em; } .inbox { left: 8.6em; top: 25.7em; font-size: .86em; }
+    .find { left: 3.6em; top: 33.8em; }
+    .page { left: 1em; top: 52.8em; width: 14.4em; height: auto; border-radius: 1.1em; padding: .6em .6em 1em; } .page ul, .page .say, .map { display: none; } .shoe { height: 7.6em; } .page h4 { font-size: 1.5em; }
+    .chat { left: 9.8em; top: 57.6em; width: 12.6em; } .type { display: none; }
     .talk { min-height: 12em; }
-    .tag { right: auto; left: 1.4em; bottom: 1.2em; }
+    .tag { right: auto; left: 1.4em; bottom: 1.5em; }
   }
 </style>

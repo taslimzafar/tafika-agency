@@ -128,6 +128,15 @@ Real photos that would help (the design is complete without them):
 - [ ] If messages should arrive by a form service one day, choose one with spam protection and put its address in `formEndpoint`
 - [ ] Two-step sign-in for the email, GitHub and Cloudflare accounts
 
+# Touch and motion (branch `ui-redesign`)
+
+- [x] Stage 1: touch feel, shared motion code and the complete home page on phone, tablet and desktop
+- [ ] Stage 2: all other pages, page changes, speed work and final checks
+- [ ] New words, stage 1: only the count "1/3" under the three plans on a phone. It is hidden from screen readers. No other text changed
+- [ ] On a real Android phone: does each buzz fit (service, step, business type, swipe, sheet, form)? Strengths: `src/scripts/haptic.ts`
+- [ ] On a real iPhone, in Safari: swiping the scenes and plans, pulling the contact sheet down, the bar of the browser coming and going.
+      There is no vibration for websites there
+
 # Before going live
 
 - [x] No [PLACEHOLDER] left: `grep -rn PLACEHOLDER dist --include=*.html -l`

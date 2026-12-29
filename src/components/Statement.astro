@@ -5,10 +5,10 @@ const words = (['was', 'now'] as const).flatMap((part) => statement[part].split(
 const real = clients.length > 0;
 ---
 <section class="wrap" aria-label="What Tafika is">
-  <p class="big" data-lit>{words.map(({ w, part }, i) => <><span class={part} style={`--i:${i}`}>{w}</span>{' '}</>)}</p>
-  <div class="row">
+  <p class="big" data-lit style={`--n:${words.length}`}>{words.map(({ w, part }, i) => <><span class={part} style={`--i:${i}`}>{w}</span>{' '}</>)}</p>
+  <div class="row ruled" data-r="fade">
     <h2 class="label">{real ? 'People we work with' : 'Where we can work for you'}</h2>
-    <ul>{real ? clients.map((c) => <li>{c.logo ? <img src={c.logo} alt={c.name} height="32" loading="lazy" /> : c.name}</li>) : channels.map((c) => <li>{c}</li>)}</ul>
+    <ul data-r="cards">{real ? clients.map((c) => <li>{c.logo ? <img src={c.logo} alt={c.name} height="32" loading="lazy" /> : c.name}</li>) : channels.map((c) => <li>{c}</li>)}</ul>
   </div>
 </section>
 
@@ -22,7 +22,13 @@ const real = clients.length > 0;
   .was { color: var(--dim); }
   /* Without the script every word is simply lit */
   .big[data-live] span { opacity: clamp(.22, calc(var(--lit) - var(--i)), 1); }
-  .row { margin-top: calc(var(--section) * .9); padding-top: 18px; border-top: 1px solid var(--rule); }
+  /* Where the browser has scroll timelines the words light up without a script. The same way for all: from 12% above the lower edge until the text has reached the middle. */
+  @supports (animation-timeline: view()) {
+    :global(.motion) .big { view-timeline: --big; --way: calc(100% - 68svh); }
+    :global(.motion) .big span { /* long form, see .melt in ui.css */ animation-name: lit; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --big; animation-range: cover calc(12svh + var(--way) * var(--i) / var(--n)) cover calc(12svh + var(--way) * (var(--i) + 1.5) / var(--n)); }
+  }
+  @keyframes lit { from { opacity: .22; } }
+  .row { margin-top: calc(var(--section) * .9); padding-top: 18px; }
   h2 { color: var(--quiet); }
   ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; margin-top: 18px; font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; letter-spacing: -.02em; }
   @media (max-width: 1279px) { ul { justify-content: flex-start; } }
