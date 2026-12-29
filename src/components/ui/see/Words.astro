@@ -15,5 +15,6 @@ const words = [['friendly', 74], ['careful', 61], ['local', 55], ['slow', 32], [
   li span { font-size: calc(1.1rem + var(--n) * .135cqw); font-weight: 500; line-height: 1.12; letter-spacing: -.055em; } li:nth-child(-n+3) span { color: var(--indigo); }
   small { font: 400 .8125rem/1.25rem var(--mono); letter-spacing: 0; color: var(--quiet); white-space: nowrap; }
   .so { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 1.0625rem; line-height: 1.4; } .so b { display: block; font-weight: 500; font-size: 1.25rem; }
+  @media (max-height: 760px) and (min-width: 1024px) { .s { gap: 14px; padding-top: 20px; padding-bottom: 46px; } li span { font-size: calc(.9rem + var(--n) * .095cqw); } .so { font-size: 1rem; line-height: 1.35; } }
   @container (max-width: 560px) { .so { gap: 16px; font-size: .9375rem; } }
 </style>

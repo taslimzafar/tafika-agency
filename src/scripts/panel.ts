@@ -1,4 +1,5 @@
 /** The list in a service panel: each row is a link that becomes a tab, and brings in its scene. */
+const narrow = matchMedia('(max-width: 1023px)');
 for (const panel of document.querySelectorAll<HTMLElement>('[data-panel]')) {
   const list = panel.querySelector<HTMLElement>('[data-list]')!;
   const picks = [...panel.querySelectorAll<HTMLAnchorElement>('[data-pick]')];
@@ -11,6 +12,8 @@ for (const panel of document.querySelectorAll<HTMLElement>('[data-panel]')) {
     if (i === now) return;
     now = i;
     views.forEach((v, n) => { v.toggleAttribute('data-on', n === i); v.toggleAttribute('data-new', n === i); });
+    // On a phone the picture is above the list, and may have been scrolled away.
+    if (narrow.matches) views[i].parentElement!.scrollIntoView({ block: 'nearest', behavior: document.documentElement.classList.contains('motion') ? 'smooth' : 'auto' });
   };
 
   list.setAttribute('role', 'tablist');
@@ -33,4 +36,15 @@ for (const panel of document.querySelectorAll<HTMLElement>('[data-panel]')) {
     });
   });
   pick(0);
+
+  // While the next sheet slides over this one, nothing at its lower end may stay hidden.
+  const hold = () => panel.style.setProperty('--stick', `${Math.min(0, innerHeight - panel.offsetHeight)}px`);
+  new ResizeObserver(hold).observe(panel);
+  addEventListener('resize', hold);
+
+  // The keyboard may go back to a sheet that is already covered: uncover it first.
+  panel.addEventListener('focusin', (e) => {
+    const next = panel.nextElementSibling, spot = panel.previousElementSibling;
+    if (next && spot && next.getBoundingClientRect().top < (e.target as Element).getBoundingClientRect().bottom) spot.scrollIntoView();
+  });
 }

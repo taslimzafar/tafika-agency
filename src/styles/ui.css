@@ -1,4 +1,4 @@
-/* The new design system. In stage 2 it replaces tokens.css and base.css. */
+/* The design system. Pages that still use the old frame load tokens.css and base.css instead; both go in stage 4. */
 @font-face {
   font-family: 'Mona Sans'; font-style: normal; font-weight: 200 900; font-display: swap;
   src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2');
@@ -15,7 +15,6 @@
   --hero: clamp(3rem, 9.5vw, 8.75rem);
   --h2: clamp(2.25rem, 4.8vw, 4.25rem);
   --closing: clamp(3rem, 7.8vw, 7rem);
-  --verb: clamp(8.5rem, 21vw, 19rem);
 
   /* Colour. The three service colours are used flat, in large areas. */
   --white: #ffffff;
@@ -24,14 +23,17 @@
   --indigo: #5048e5;
   --lime: #b2fb3c;
   --coral: #ff6b4a;
-  --quiet: #5f616b;       /* smaller text on white and grey */
-  --rule: #d8d8d4;        /* lines on white and grey */
-  --on-ink: #b9bac4;      /* smaller text on ink */
-  --rule-ink: #33353f;    /* lines on ink */
 
-  /* What the page is made of. Look B turns these round. */
-  --page: var(--white);
-  --fg: var(--ink);
+  /* What a surface is made of. The page itself is ink; the .on-… classes below change all of these together. */
+  --page: var(--ink);
+  --fg: var(--white);
+  --quiet: #b9bac4;       /* smaller text */
+  --dim: #8f919d;         /* the second tone of a two-tone heading */
+  --rule: #33353f;        /* thin lines */
+  --field: #7d7f8b;       /* the line under a form field */
+  --mark: var(--lime);    /* focus and hover */
+  --bad: #ff8468;
+  --good: var(--lime);
 
   /* Shape */
   --r-panel: 28px;
@@ -76,6 +78,17 @@ img, svg { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
 ::selection { background: var(--lime); color: var(--ink); }
 
+/* ---------- Surfaces ---------- */
+.on-ink, .on-white, .on-grey, .on-indigo, .on-lime, .on-coral { background: var(--page); color: var(--fg); }
+.on-white, .on-grey { --page: var(--white); --fg: var(--ink); --quiet: #5f616b; --dim: #6b6d78; --rule: #d8d8d4; --field: #85878f; --mark: var(--indigo); --bad: #b8330f; --good: #1d6b2c; }
+.on-grey { --page: var(--grey); --rule: #cfcfca; }
+.on-ink, .on-indigo { --page: var(--ink); --fg: var(--white); --quiet: #b9bac4; --dim: #8f919d; --rule: #33353f; --mark: var(--lime); }
+.on-indigo { --page: var(--indigo); --quiet: #e9e8fd; --dim: #cbc8fa; --rule: rgb(255 255 255 / .38); }
+.on-lime { --page: var(--lime); }
+.on-coral { --page: var(--coral); }
+.on-lime, .on-coral { --fg: var(--ink); --quiet: #23251f; --dim: #3d3f33; --rule: rgb(11 12 18 / .32); --mark: var(--ink); }
+.on-coral { --quiet: #2a1512; }
+
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
 .label { font: 400 .8125rem/1.25rem var(--mono); letter-spacing: 0; }
 
@@ -89,7 +102,27 @@ img, svg { display: block; max-width: 100%; }
 .btn:focus-visible { border-radius: var(--r-pill); }
 .btn--ink { background: var(--ink); color: var(--white); } .btn--ink:hover { background: var(--indigo); }
 .btn--white { background: var(--white); color: var(--ink); } .btn--white:hover { background: var(--lime); }
+.btn--indigo { background: var(--indigo); color: var(--white); } .btn--indigo:hover { background: var(--ink); }
 .btn--line { border-color: currentColor; } .btn--line:hover { background: var(--fg); border-color: var(--fg); color: var(--page); }
+
+h2 .dim, h1 .dim { color: var(--dim); }
+.ph { padding: 0 .3em; border: 1px dashed currentColor; border-radius: 6px; font: 400 .875em/1.5 var(--mono); }
+
+/* ---------- Forms: large answers on a line. Works on ink and on white. ---------- */
+.form { display: grid; gap: 28px; }
+.form label { display: block; font-size: 1rem; line-height: 1.5rem; color: var(--quiet); }
+.form :is(input, select, textarea) {
+  display: block; width: 100%; height: 48px; padding: 0; appearance: none; background: none; border: 0; border-bottom: 1.5px solid var(--field); border-radius: 0;
+  color: inherit; font: 500 1.375rem/1.3 var(--sans); letter-spacing: -.025em; transition: border-color var(--fast) var(--ease-color);
+}
+.form textarea { height: 84px; padding-block: 10px; resize: vertical; } .form select { padding-right: 36px; cursor: pointer; } .form option, .form optgroup { background: var(--white); color: var(--ink); font-size: 1rem; }
+.form ::placeholder { color: var(--quiet); opacity: 1; }
+.form :is(input, select, textarea):hover { border-color: currentColor; }
+.form :is(input, select, textarea):focus-visible { outline: none; border-color: var(--mark); box-shadow: 0 1.5px 0 var(--mark); }
+.form [aria-invalid] { border-color: var(--bad); } .form .error { margin-top: 8px; font-size: 1rem; line-height: 1.5rem; color: var(--bad); }
+.form .btn { justify-self: start; } .form .btn[disabled] { opacity: .55; cursor: default; }
+.form .status { min-height: 1.5rem; margin-top: -12px; font-size: 1rem; line-height: 1.5rem; color: var(--quiet); } .form .status[data-kind='bad'] { color: var(--bad); } .form .status[data-kind='good'] { color: var(--good); }
+.form .status a, .form .small a { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 14px 22px; background: var(--ink); color: var(--white); border-radius: var(--r-pill); }
@@ -131,3 +164,9 @@ html:not([data-ready]) *, html:not([data-ready]) *::before, html:not([data-ready
 ::view-transition-group(top) { animation: none; }
 ::view-transition-old(top) { display: none; }
 ::view-transition-new(top) { animation: none; }
+
+/* ---------- Sample scenes: the pictures inside the service panels ---------- */
+.scene { height: 100%; padding: clamp(16px, 3.6cqw, 32px); font-size: 1rem; line-height: 1.35; letter-spacing: -.01em; }
+:where(.scene) h4 { margin: 0; font-weight: 500; letter-spacing: -.03em; line-height: 1.12; }
+:where(.scene) b { font-weight: 500; }
+:where(.scene) small { font-size: .875rem; color: var(--quiet); }

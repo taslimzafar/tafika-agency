@@ -1,0 +1,11 @@
+---
+/** The four signs beside the example: a boot, a tooth, a bowl and a tap. */
+interface Props { name: string }
+const { name } = Astro.props;
+---
+<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {name === 'shop' && <><path d="M24 12h32v32c0 7 4 11 11 13l6 2c11 3 15 10 15 20v9H60v-9H42v9H24z" /><path d="M24 26h14M24 38h14" /></>}
+  {name === 'clinic' && <path d="M50 24c-8-7-16-10-24-6-13 6-12 23-7 34 5 10 6 34 14 36 8 1 7-25 17-25s9 26 17 25c8-2 9-26 14-36 5-11 6-28-7-34-8-4-16-1-24 6Zm0 0c4 4 8 6 13 6" />}
+  {name === 'restaurant' && <><path d="M12 50h76c0 21-14 34-30 34H42C26 84 12 71 12 50ZM34 92h32" /><path d="M36 38c-6-8 6-12 0-22M52 38c-6-8 6-12 0-22" /><path d="m66 50 22-34" /></>}
+  {name === 'services' && <><path d="M12 40h36c22 0 38 12 38 34H68c0-10-7-15-20-15H12z" /><path d="M42 40V24M26 24h32M12 32v35" /><path d="M77 84c4 5 5 6 5 9a5 5 0 0 1-10 0c0-3 1-4 5-9Z" fill="currentColor" stroke="none" /></>}
+</svg>

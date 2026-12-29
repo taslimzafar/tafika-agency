@@ -1,0 +1,35 @@
+---
+/** Video: the upright film, its shots, and the edit. */
+import Shoe from '../Shoe.astro';
+const shots = [['0:00', 'The worn heel, close up'], ['0:03', '“In by noon”, on the counter'], ['0:07', 'The repair, in three quick cuts'], ['0:12', 'Shoes on, out of the door']];
+const tracks = [['Picture', [20, 27, 33, 20]], ['Captions', [16, 24, 14, 30]], ['Sound', [100]]] as const;
+---
+<div class="scene s">
+  <div class="film"><span class="top">0:03 / 0:15</span><Shoe /><b>In by noon?</b><i class="play"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.500v13l11-6.500z" /></svg></i><span class="run"></span></div>
+  <div class="plan">
+    <h4>Four shots, fifteen seconds</h4>
+    <ol>{shots.map(([t, x], i) => <li class:list={[i === 1 && 'on']}><span>{t}</span>{x}</li>)}</ol>
+    <p>Show the product before the name.</p>
+  </div>
+  <div class="edit">
+    {tracks.map(([n, parts], k) => <div class="track"><small>{n}</small><div>{k === 2 ? <svg viewBox="0 0 300 24" preserveAspectRatio="none" stroke="currentColor" stroke-width="2">{Array.from({ length: 60 }, (_, i) => { const h = 3 + Math.abs(Math.sin(i * .9) * Math.cos(i * .23)) * 9; return <path d={`M${i * 5 + 2} ${(12 - h).toFixed(1)}v${(2 * h).toFixed(1)}`} />; })}</svg> : parts.map((w) => <i style={`flex:${w}`}></i>)}</div></div>)}
+    <span class="head"></span>
+  </div>
+</div>
+
+<style>
+  .s { display: grid; grid-template: 1fr auto / auto 1fr; gap: clamp(16px, 3.4cqw, 28px) clamp(18px, 4.4cqw, 36px); padding-bottom: 50px; }
+  .film { position: relative; display: grid; place-items: center; width: 37cqw; height: 100%; min-height: 320px; overflow: hidden; background: var(--coral); border-radius: 20px; }
+  .film > :global(svg) { width: 118%; max-width: none; transform: rotate(-10deg); } .film b { position: absolute; left: 14px; right: 14px; bottom: 58px; font-size: clamp(1.625rem, 5cqw, 2.375rem); line-height: .95; letter-spacing: -.055em; }
+  .top { position: absolute; left: 14px; top: 12px; font: 400 .8125rem/1.25rem var(--mono); } .run { position: absolute; left: 14px; right: 14px; bottom: 18px; height: 4px; background: rgb(11 12 18 / .28); border-radius: 9px; } .run::before { content: ""; display: block; width: 22%; height: 100%; background: var(--ink); border-radius: 9px; }
+  .play { position: absolute; right: 12px; top: 10px; display: grid; place-items: center; width: 36px; height: 36px; background: var(--ink); color: var(--white); border-radius: 50%; } .play svg { width: 16px; margin-left: 2px; }
+  .plan { display: flex; flex-direction: column; justify-content: center; min-width: 0; } h4 { margin-bottom: clamp(10px, 2.6cqw, 22px); font-size: clamp(1.25rem, 3.8cqw, 1.875rem); text-wrap: balance; }
+  ol li { display: grid; grid-template-columns: 52px 1fr; padding: clamp(8px, 1.6cqw, 13px) 10px; border-top: 1px solid var(--rule); font-size: clamp(1rem, 2.2cqw, 1.125rem); } ol span { font: 400 .8125rem/1.5rem var(--mono); color: var(--quiet); } ol .on { background: var(--lime); border-color: transparent; border-radius: 10px; } ol .on span { color: inherit; } ol .on + li { border-color: transparent; }
+  .plan p { margin-top: 16px; padding-left: 10px; color: var(--quiet); }
+  .edit { position: relative; grid-column: 1 / -1; display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--rule); }
+  .track { display: grid; grid-template-columns: 76px 1fr; align-items: center; } .track div { display: flex; gap: 3px; height: 26px; } .track i { background: var(--indigo); border-radius: 5px; } .track:nth-child(2) i { background: var(--ink); } .track:nth-child(2) i:nth-child(odd) { background: #dcdcd7; } .track svg { width: 100%; height: 100%; color: #8f919d; }
+  .head { position: absolute; left: calc(76px + (100% - 76px) * .22); top: 8px; bottom: 0; width: 2px; background: var(--coral); } .head::before { content: ''; position: absolute; left: -5px; top: -2px; width: 12px; height: 12px; border-radius: 50%; background: inherit; }
+  @media (max-height: 760px) and (min-width: 1024px) { .film { width: min(37cqw, 34svh); min-height: 240px; } .film > :global(svg) { width: 100%; margin-top: -48px; } .film b { bottom: 40px; font-size: 1.75rem; } .track div { height: 16px; } .plan p { display: none; } }
+  @media (max-width: 1023px) { .film { aspect-ratio: 9 / 16; } }
+  @container (max-width: 560px) { .s { grid-template-columns: 150px 1fr; } .film { width: 150px; height: 267px; min-height: 0; aspect-ratio: auto; } .film b { font-size: 1.5rem; bottom: 40px; } .plan p, .play { display: none; } ol li { grid-template-columns: 1fr; padding-inline: 8px; font-size: .9375rem; line-height: 1.25; } ol span { line-height: 1.25rem; } }
+</style>

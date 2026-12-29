@@ -1,0 +1,23 @@
+---
+/** Reporting: plain words first, then one line, then what went badly. */
+const weeks = [22, 25, 23, 30, 34, 31, 42, 47], max = 52, W = 640, H = 170;
+const pts = weeks.map((v, i) => [Math.round((i / (weeks.length - 1)) * W), Math.round(H - (v / max) * H)]);
+const rows = [['We did', 'Wrote a price page and corrected the hours on the map.'], ['Went badly', 'The long video. Most people left before the shop appeared.'], ['We suggest', 'Stop that video. Write two more pages. Your call.']];
+---
+<div class="scene s">
+  <h4>More people asked for a repair. <span>The video did not help.</span></h4>
+  <div class="chart">
+    <svg viewBox={`-6 -10 ${W + 12} ${H + 20}`} fill="none"><g stroke="var(--rule)">{[0, 1, 2, 3].map((n) => <path d={`M0 ${Math.round((H / 3) * n)}H${W}`} />)}</g><path d={`M${pts.map((p) => p.join(' ')).join('L')}`} stroke="var(--indigo)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />{pts.map(([x, y], i) => <circle cx={x} cy={y} r={i === 3 ? 9 : 5} fill={i === 3 ? 'var(--coral)' : 'var(--indigo)'} />)}</svg>
+    <p><small>Enquiries per week, week 1 to 8</small><small><i></i>Price page goes live</small></p>
+  </div>
+  <dl>{rows.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+</div>
+
+<style>
+  .s { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 3cqw, 28px); padding-bottom: 46px; }
+  h4 { max-width: 13em; font-size: clamp(1.75rem, 6.2cqw, 3.125rem); line-height: .98; letter-spacing: -.055em; } h4 span { color: var(--dim); }
+  .chart svg { width: 100%; height: auto; overflow: visible; } .chart p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin-top: 10px; } .chart i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: var(--coral); }
+  dl div { display: grid; grid-template-columns: 1fr 2.6fr; gap: 16px; padding: clamp(9px, 1.8cqw, 14px) 0; border-top: 1px solid var(--rule); font-size: 1.0625rem; line-height: 1.35; } dt { font-weight: 500; }
+  @media (max-height: 760px) and (min-width: 1024px) { .chart svg { height: 110px; } h4 { font-size: 2rem; } }
+  @container (max-width: 560px) { dl div { grid-template-columns: 84px 1fr; gap: 10px; font-size: .9375rem; padding: 8px 0; } }
+</style>

@@ -1,0 +1,15 @@
+---
+/** See, Make, Run: three sheets of colour, each sliding over the last. On phones, and with little motion, they simply follow each other. */
+import ServicePanel from './ServicePanel.astro';
+import { groups } from '../../data/services';
+---
+<div class="trio">
+  {/* The # targets stand between the sheets, because a sheet that is held in place has no fixed position of its own. */}
+  {groups.map((g, i) => <><div class="spot" id={g.id}></div><ServicePanel at={i} /></>)}
+</div>
+
+<style>
+  .trio { position: relative; }
+  .spot { scroll-margin-top: calc(-1 * var(--header) - 8px); }
+  .spot:not(:first-child) { margin-top: calc(-1 * var(--r-panel)); }
+</style>

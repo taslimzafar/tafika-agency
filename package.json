@@ -7,7 +7,7 @@
     "dev": "astro dev --port 4331",
     "build": "astro build",
     "preview": "astro preview --port 4332",
-    "pack": "astro build && rm -f tafika-site.zip && cd dist && zip -qr ../tafika-site.zip . -x 'logo-options/*' 'hero-geist/*' 'look-a/*' 'look-b/*'"
+    "pack": "astro build && rm -f tafika-site.zip && cd dist && zip -qr ../tafika-site.zip . -x 'logo-options/*' 'hero-geist/*'"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.1",

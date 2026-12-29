@@ -1,0 +1,39 @@
+---
+/** Websites & landing pages: one page with one next step, on a desk and in a hand. */
+import Mark from '../Mark.astro';
+---
+<div class="scene s">
+  <div class="web">
+    <div class="url"><i></i><i></i><i></i><span>yourshop.example/book</span></div>
+    <div class="nav"><Mark /><b>Your shop</b><span>Prices</span><span>Find us</span></div>
+    <div class="body">
+      <h4>Drop them in. We take it from there.</h4>
+      <div class="pick"><p>What needs fixing?</p><div><span class="on">Heels</span><span>Soles</span><span>Stitching</span><span>A zip</span></div></div>
+      <div class="pick"><p>When will you come?</p><div><span>Today</span><span class="on">Tomorrow</span><span>Saturday</span></div></div>
+      <span class="go">Book a repair</span>
+    </div>
+  </div>
+  <div class="phone">
+    <div class="pn"><Mark /><b>Your shop</b></div>
+    <h4>Drop them in.</h4>
+    <div class="pick"><div><span class="on">Heels</span><span>Soles</span></div></div>
+    <svg class="thumb" viewBox="0 0 200 160" fill="none" stroke="var(--indigo)" stroke-width="2.500" stroke-dasharray="6 7"><path d="M8 160C8 66 90 14 200 12" /></svg>
+    <span class="go">Book a repair</span>
+  </div>
+  <p class="note"><b>One clear next step</b><br /><small>Reachable with a thumb</small></p>
+</div>
+
+<style>
+  .s { position: relative; padding: clamp(14px, 3cqw, 26px) clamp(14px, 3cqw, 26px) 0; overflow: hidden; background: #dcdcd7; }
+  .web { width: 84%; height: 90%; min-height: 380px; background: var(--white); border-radius: 14px; overflow: hidden; }
+  .url { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--ink); } .url i { width: 10px; height: 10px; border-radius: 50%; background: #5a5c68; } .url span { margin: 0 auto; padding: 3px 18px; background: #2a2c36; color: var(--white); border-radius: 99px; font-size: .875rem; }
+  .nav { display: flex; align-items: center; gap: 8px; padding: 14px 22px; } .nav :global(svg), .pn :global(svg) { width: 24px; height: 24px; color: var(--indigo); } .nav span { font-size: .9375rem; } .nav span:first-of-type { margin-left: auto; } .nav span + span { margin-left: 12px; }
+  .body { height: 100%; padding: clamp(16px, 4cqw, 34px) 22px; background: var(--lime); } .body h4 { max-width: 8em; font-size: clamp(2rem, 7.6cqw, 4rem); line-height: .94; letter-spacing: -.06em; }
+  .pick { margin-top: clamp(14px, 2.8cqw, 24px); } .pick p { margin-bottom: 8px; font-weight: 500; } .pick div { display: flex; flex-wrap: wrap; gap: 6px; } .pick span { padding: 7px 15px; border: 1.5px solid var(--ink); border-radius: 99px; font-size: .9375rem; } .pick .on { background: var(--ink); color: var(--white); }
+  .go { display: inline-block; margin-top: 24px; padding: 13px 26px; background: var(--indigo); color: var(--white); border-radius: 99px; font-weight: 500; }
+  .phone { position: absolute; right: clamp(14px, 4cqw, 36px); bottom: 52px; display: flex; flex-direction: column; width: clamp(150px, 31cqw, 236px); aspect-ratio: 9 / 17; padding: 18px 16px 16px; background: var(--white); border-radius: 30px; box-shadow: 0 0 0 7px var(--ink), var(--lift); } .phone h4 { margin-top: 20px; font-size: clamp(1.75rem, 6cqw, 2.75rem); line-height: .92; letter-spacing: -.06em; } .pn { display: flex; align-items: center; gap: 7px; }
+  .thumb { position: absolute; right: 0; bottom: 0; width: 100%; border-radius: 0 0 30px 0; } .phone .go { position: relative; margin-top: auto; padding-inline: 10px; text-align: center; }
+  .note { position: absolute; left: clamp(14px, 3cqw, 26px); bottom: 14px; padding: 9px 16px; background: var(--white); border-radius: 12px; line-height: 1.25; } .note small { font-size: .875rem; }
+  @media (max-height: 760px) and (min-width: 1024px) { .web { min-height: 340px; } .body h4 { font-size: clamp(2rem, 6cqw, 3rem); } .phone { width: 190px; } .phone h4 { font-size: 2rem; margin-top: 14px; } .body .go, .nav span { display: none; } }
+  @container (max-width: 560px) { .web { width: 100%; } .body .pick:nth-child(3), .body .go, .nav span { display: none; } .body .pick div { max-width: 160px; } .phone { width: 146px; padding: 14px 12px 12px; right: 14px; border-radius: 24px; } .phone .pick { display: none; } .phone h4 { font-size: 1.875rem; } .phone .go { font-size: .9375rem; } }
+</style>

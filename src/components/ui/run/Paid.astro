@@ -1,0 +1,25 @@
+---
+/** Paid ads: where the month's money goes, the ad itself, and why something was changed. */
+const split = [['Search', 45], ['Social', 35], ['Video', 20]] as const;
+const log = [['Mon', 'Moved some budget from video to search', 'More calls start there'], ['Wed', 'Paused the ad for new shoes', 'You do not sell them'], ['Fri', 'Added “open now” to the evening ads', 'People search on the way home']];
+---
+<div class="scene s">
+  <div class="head"><h4>This month’s split</h4><small>In 100 of what you spend</small></div>
+  <ul class="split">{split.map(([n, v]) => <li style={`flex:${v}`}><b>{v}</b><span>{n}</span></li>)}</ul>
+  <div class="two">
+    <div class="ad"><p><b>Sponsored</b><br /><small>yourshop.example</small></p><h4>Shoe repair, ready the same day</h4><p class="d">Heels from noon to six. Open now, two streets from the station.</p><span>Call</span><span>Directions</span></div>
+    <div class="log"><b>What we changed, and why</b><ul>{log.map(([d, w, y]) => <li><small>{d}</small><p>{w}<br /><small>{y}</small></p></li>)}</ul></div>
+  </div>
+</div>
+
+<style>
+  .s { display: flex; flex-direction: column; gap: clamp(14px, 2.8cqw, 24px); padding-bottom: 46px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; } .head h4 { font-size: clamp(1.25rem, 3.4cqw, 1.75rem); }
+  .split { flex: 1; display: flex; gap: 6px; min-height: 130px; } .split li { display: flex; flex-direction: column; justify-content: space-between; padding: 12px 16px; border-radius: 12px; background: var(--indigo); color: var(--white); } .split li:nth-child(2) { background: var(--lime); color: var(--ink); } .split li:nth-child(3) { background: var(--ink); }
+  .split b { font-size: clamp(2.75rem, 12cqw, 6.5rem); line-height: .9; letter-spacing: -.07em; margin-left: -.04em; } .split span { font-size: 1.0625rem; font-weight: 500; }
+  .two { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(18px, 4cqw, 36px); }
+  .ad { align-self: start; padding: 18px; border: 1.5px solid var(--ink); border-radius: var(--r-card); } .ad p { font-size: .9375rem; line-height: 1.35; } .ad h4 { margin: 14px 0 8px; font-size: 1.5rem; color: var(--indigo); text-wrap: balance; } .ad .d { color: var(--quiet); } .ad span { display: inline-block; margin: 14px 8px 0 0; padding: 6px 16px; border: 1px solid var(--rule); border-radius: 99px; font-size: .9375rem; font-weight: 500; }
+  .log ul { margin-top: 10px; } .log li { display: grid; grid-template-columns: 44px 1fr; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.35; } .log li > small { line-height: 1.35rem; }
+  @media (max-height: 760px) and (min-width: 1024px) { .split { min-height: 96px; } .log li:nth-child(3), .ad .d { display: none; } }
+  @container (max-width: 560px) { .two { grid-template-columns: 1fr; } .log { display: none; } .split li { padding: 10px 12px; } .split span { font-size: .9375rem; } .ad h4 { font-size: 1.375rem; } }
+</style>

@@ -5,7 +5,7 @@ import Icon from '../../components/Icon.astro';
 import Mock from '../../components/Mock.astro';
 import { allServices, details, findService, serviceHref } from '../../data/services';
 import { crumbs, organisation } from '../../data/schema';
-import Base from '../../layouts/Base.astro';
+import Base from '../../layouts/Old.astro';
 
 export function getStaticPaths() {
   return allServices.map((s) => {

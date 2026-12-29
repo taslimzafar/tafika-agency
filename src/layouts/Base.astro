@@ -1,14 +1,11 @@
 ---
 /** `title` is the page's own part; the name is added here. `data` is schema.org data that needs full addresses. */
-import '../styles/tokens.css';
-import '../styles/base.css';
-import serif from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
-import sans from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-import ArtDefs from '../components/ArtDefs.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import '../styles/ui.css';
+import sans from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
 import HeadScript from '../components/HeadScript.astro';
-import TalkDialog from '../components/TalkDialog.astro';
+import Footer from '../components/ui/Footer.astro';
+import Header from '../components/ui/Header.astro';
+import TalkDialog from '../components/ui/TalkDialog.astro';
 import { site } from '../data/site';
 
 interface Props { title: string; description: string; noindex?: boolean; data?: (abs: (path: string) => string) => object[] }
@@ -28,7 +25,7 @@ const graph = live && data ? JSON.stringify({ '@context': 'https://schema.org', 
     <meta name="description" content={description} />
     {/* Without a domain this is a trial copy: search engines should wait for the real address. */}
     {!live && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="theme-color" content="#5048e5" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={full} />
@@ -48,12 +45,10 @@ const graph = live && data ? JSON.stringify({ '@context': 'https://schema.org', 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <ArtDefs />
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />

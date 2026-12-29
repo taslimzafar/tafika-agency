@@ -57,11 +57,14 @@ Fill these in `src/data/site.ts` unless another file is named. Until then the si
 
 # New design (branch `ui-redesign`, not online)
 
-Stage 1 is two looks on the same system: `/look-a` (light) and `/look-b` (bold). One of them becomes the site.
+- [x] 1. Two looks to choose from. Look B (bold) was chosen on 29 December 2026.
+- [x] 2. The new system, the shared parts and the complete home page
+- [ ] 3. All other pages. Until then they keep the old design (`src/layouts/Old.astro`).
+- [ ] 4. Checks, and removal of what is left of the old design: `src/layouts/Old.astro`, `src/styles/` except `ui.css`, the
+      parts in `src/components/` that no page uses, the old fonts, `options` in `src/data/home.ts`, `/hero-geist` and
+      `/logo-options`. The link preview picture (`preview.jpg`) must be drawn again, it still shows the old design.
 
-To choose:
-
-- [ ] Look A or look B
+The trial pages `/look-a` and `/look-b` are already gone (kept in commit 8892082).
 
 New or changed words that need your yes:
 
@@ -70,6 +73,13 @@ New or changed words that need your yes:
 - [ ] The four loose ends in the opening picture (`loose` in `src/data/home.ts`): "Old website", "Random posts",
       "Boosted ads", "Unanswered messages"
 - [ ] The closing line "Tell us what you want more of." (already in the contact window) now ends every page
+- [ ] After the opening (`statement` in `src/data/home.ts`): "One supplier does the logo, another the website, a third the ads.
+      Nobody checks that the parts fit. Tafika is one team for all of it, working from one plan that you have read and agreed."
+- [ ] The comparison (`choices` in `src/data/home.ts`), shortened, with an honest line for every choice, Tafika too: "We are four
+      people. For one small task a freelancer may be enough; for many markets at once, a large agency has more hands."
+- [ ] Small labels: "Good at" and "Asks of you" in the comparison, "Compare the three" above the folded price table
+- [ ] How we work: "What this looks like for" above the switch Shop / Clinic / Restaurant / Services
+- [ ] Phones: "Talk to us" sits in the header after scrolling, in place of the floating button
 
 Made-up examples inside the pictures. All carry "[Sample]" and speak about "Your shop", "Shop A", "Shop B", "Shop C":
 
@@ -80,6 +90,18 @@ Made-up examples inside the pictures. All carry "[Sample]" and speak about "Your
 - [ ] AI search visibility (`Answer.astro`): "Which shoe repair shop is open on Sunday?", "You are not named."
 - [ ] Competitor research (`Compare.astro`): "What each shop tells a buyer", "An opening."
 - [ ] Brand research (`Words.astro`): "How buyers describe you", with the made-up figures the site already used
+- [ ] Brand identity (`src/components/ui/make/Identity.astro`): a boot mark, colours "Sole, Thread, Heel, Polish", a repair ticket
+- [ ] Ad creatives (`Ads.astro`): "In by noon. Home by six." in four routes and four sizes
+- [ ] Video (`Film.astro`): "In by noon?", four shots in fifteen seconds
+- [ ] Creator campaigns (`Creators.astro`): "Creator A" to "Creator D" with a made-up share of nearby followers
+- [ ] Paid ads (`src/components/ui/run/Paid.astro`): "This month's split" 45 / 35 / 20 and three changes with their reasons
+- [ ] Social media (`Social.astro`): a calendar of three weeks, "Two posts need your yes by Friday"
+- [ ] Websites (`Site.astro`): "Drop them in. We take it from there."
+- [ ] E-commerce (`Shop.astro`): "Leather care kit" and a listing check
+- [ ] Email (`Mail.astro`): "Good as new. Here is how to keep them that way."
+- [ ] Reporting (`Report.astro`): "More people asked for a repair. The video did not help." The line has no numbers on purpose.
+- [ ] How we work (`examples` in `src/data/work.ts`): 24 lines, six for each of a shoe repair shop, a dental clinic, a family
+      restaurant and a plumbing firm. The block carries "[Example, not a client]".
 
 Real photos that would help (the design is complete without them):
 

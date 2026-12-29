@@ -1,0 +1,30 @@
+---
+/** Three sentences that light up word by word as they are scrolled past, and the places we can work. */
+import { channels, clients, statement } from '../../data/home';
+const words = (['was', 'now'] as const).flatMap((part) => statement[part].split(' ').map((w) => ({ w, part })));
+const real = clients.length > 0;
+---
+<section class="wrap" aria-label="What Tafika is">
+  <p class="big" data-lit>{words.map(({ w, part }, i) => <><span class={part} style={`--i:${i}`}>{w}</span>{' '}</>)}</p>
+  <div class="row">
+    <h2 class="label">{real ? 'People we work with' : 'Where we can work for you'}</h2>
+    <ul>{real ? clients.map((c) => <li>{c.logo ? <img src={c.logo} alt={c.name} height="32" loading="lazy" /> : c.name}</li>) : channels.map((c) => <li>{c}</li>)}</ul>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/lit';
+</script>
+
+<style>
+  section { padding-block: var(--section) calc(var(--section) * .8); }
+  .big { max-width: 21em; margin-inline: auto; font-size: clamp(2rem, 3.9vw, 3.5rem); line-height: 1.08; font-weight: 500; letter-spacing: -.045em; text-wrap: pretty; }
+  .was { color: var(--dim); }
+  /* Without the script every word is simply lit */
+  .big[data-live] span { opacity: clamp(.22, calc(var(--lit) - var(--i)), 1); }
+  .row { margin-top: calc(var(--section) * .9); padding-top: 18px; border-top: 1px solid var(--rule); }
+  h2 { color: var(--quiet); }
+  ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; margin-top: 18px; font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; letter-spacing: -.02em; }
+  @media (max-width: 1279px) { ul { justify-content: flex-start; } }
+  @media (max-width: 639px) { ul { gap: 2px 18px; font-size: 1.0625rem; } }
+</style>

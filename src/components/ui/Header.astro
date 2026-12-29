@@ -58,7 +58,7 @@ const tel = site.phone?.replace(/[^+\d]/g, '');
 </script>
 
 <style>
-  .top { --bar: var(--white); --bar-ink: var(--ink); --logo-accent: var(--indigo); position: fixed; inset: 0 0 auto; z-index: 50; container-type: inline-size; pointer-events: none; color: var(--bar-ink); view-transition-name: top; }
+  .top { --bar: var(--indigo); --bar-ink: var(--white); --logo-accent: var(--lime); position: fixed; inset: 0 0 auto; z-index: 50; container-type: inline-size; pointer-events: none; color: var(--bar-ink); view-transition-name: top; }
   /* Only clip-path, transform and opacity move, so the bar never changes size. */
   .top > * {
     --inset: 14px; --round: calc((var(--header) - 2 * var(--inset)) / 2);
@@ -66,12 +66,13 @@ const tel = site.phone?.replace(/[^+\d]/g, '');
     --move: calc(var(--gap) + 24px - max(var(--pad), (100cqw - var(--wrap)) / 2 + var(--pad)));
   }
   .shape { position: absolute; inset: 0; background: var(--bar); clip-path: inset(0 0 0 0 round 0px); pointer-events: auto; transition: clip-path var(--slow) var(--ease), background-color var(--base) var(--ease-color), opacity var(--base) var(--ease-color); }
-  .ring { position: absolute; inset: var(--inset) var(--gap); border: 1px solid var(--rule); border-radius: var(--round); opacity: 0; transition: opacity var(--fast) var(--ease-color); }
+  .ring { position: absolute; inset: var(--inset) var(--gap); border: 1px solid #33353f; border-radius: var(--round); opacity: 0; transition: opacity var(--fast) var(--ease-color); }
   .bar { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: var(--header); }
   .bar > * { pointer-events: auto; }
   .home { justify-self: start; transition: transform var(--slow) var(--ease); }
-  .talk { justify-self: end; height: 44px; padding: 0 22px; background: var(--bar-ink); color: var(--bar); font-size: 1rem; transition: transform var(--slow) var(--ease), background-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color); }
-  .talk:hover { background: var(--indigo); color: var(--white); }
+  .talk { justify-self: end; height: 44px; padding: 0 22px; background: var(--bar-ink); color: var(--ink); font-size: 1rem; transition: transform var(--slow) var(--ease), background-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color); }
+  .talk:hover { background: var(--lime); }
+  .top[data-scrolled] { --bar: var(--ink); }
   .top[data-scrolled]:not([data-sheet-open]) .shape { clip-path: inset(var(--inset) var(--gap) var(--inset) var(--gap) round var(--round)); }
   .top[data-scrolled]:not([data-sheet-open]) .ring { opacity: 1; transition: opacity var(--slow) var(--ease-color) var(--fast); }
   .top[data-scrolled]:not([data-sheet-open]) .home { transform: translateX(var(--move)); }
@@ -109,14 +110,10 @@ const tel = site.phone?.replace(/[^+\d]/g, '');
 
   .burger, .sheet { display: none; }
 
-  /* ---------- Look B: white on indigo, then an ink pill ---------- */
-  :global([data-look='b']) .top { --bar: var(--indigo); --bar-ink: var(--white); --logo-accent: var(--lime); }
-  :global([data-look='b']) .top[data-scrolled] { --bar: var(--ink); }
-  :global([data-look='b']) .talk { color: var(--ink); }
-  :global([data-look='b']) .talk:hover { background: var(--lime); }
-
   @media (max-width: 1023px) {
-    .desk, .talk { display: none; }
+    .desk { display: none; }
+    .talk { height: 40px; margin-left: auto; margin-right: 10px; padding: 0 18px; opacity: 0; visibility: hidden; transition: opacity var(--base) var(--ease), visibility var(--base), transform var(--slow) var(--ease); }
+    .top[data-scrolled]:not([data-sheet-open]) .talk { opacity: 1; visibility: visible; transform: translateX(calc(-1 * var(--move))); }
     .top > * { --inset: 8px; }
     .top > * { --gap: var(--edge); --move: calc(var(--edge) + 20px - var(--pad)); }
     .bar { display: flex; justify-content: space-between; }
@@ -127,8 +124,7 @@ const tel = site.phone?.replace(/[^+\d]/g, '');
     .burger[aria-expanded='true'] i:nth-child(1) { transform: translateY(4px) rotate(45deg); }
     .burger[aria-expanded='true'] i:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
 
-    .top[data-sheet-open] { color: var(--white); --logo-accent: var(--lime); }
-    .top[data-sheet-open] .shape { opacity: 0; }
+        .top[data-sheet-open] .shape { opacity: 0; }
     .sheet {
       position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
       padding: calc(var(--header) + 20px) var(--pad) 24px; background: var(--ink); color: var(--white);
@@ -146,7 +142,7 @@ const tel = site.phone?.replace(/[^+\d]/g, '');
     .group a { display: block; padding: 9px 0; font-weight: 500; line-height: 1.625rem; }
     .foot { margin-top: auto; padding-top: 40px; }
     .foot .btn { width: 100%; }
-    .foot p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin-top: 16px; font-size: 1rem; color: var(--on-ink); }
+    .foot p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin-top: 16px; font-size: 1rem; color: #b9bac4; }
     .foot p a { padding: 8px 0; }
   }
 </style>

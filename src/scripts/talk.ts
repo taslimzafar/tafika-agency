@@ -1,5 +1,5 @@
 const dialog = document.querySelector<HTMLDialogElement>('[data-dialog]')!;
-const pill = document.querySelector<HTMLElement>('[data-pill]')!;
+const pill = document.querySelector<HTMLElement>('[data-pill]');
 const about = dialog.querySelector<HTMLElement>('[data-about]')!;
 const topic = dialog.querySelector<HTMLInputElement>('[data-topic]')!;
 let opener: HTMLElement | null = null;
@@ -52,10 +52,12 @@ dialog.addEventListener('keydown', (e) => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
-// Step aside where a contact form is already on screen.
-const near = new Set<Element>();
-const watch = new IntersectionObserver((entries) => {
-  for (const x of entries) x.isIntersecting ? near.add(x.target) : near.delete(x.target);
-  pill.toggleAttribute('data-away', near.size > 0);
-}, { rootMargin: '0px 0px -80px' });
-document.querySelectorAll('[data-hide-pill]').forEach((el) => watch.observe(el));
+// The old frame's floating button steps aside where a contact form is already on screen.
+if (pill) {
+  const near = new Set<Element>();
+  const watch = new IntersectionObserver((entries) => {
+    for (const x of entries) x.isIntersecting ? near.add(x.target) : near.delete(x.target);
+    pill.toggleAttribute('data-away', near.size > 0);
+  }, { rootMargin: '0px 0px -80px' });
+  document.querySelectorAll('[data-hide-pill]').forEach((el) => watch.observe(el));
+}

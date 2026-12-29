@@ -1,0 +1,27 @@
+---
+/** Brand identity: the mark, the letters, the colours and where they are used. */
+import Mark from '../Mark.astro';
+const inks = [['Sole', '#0b0c12'], ['Thread', '#5048e5'], ['Heel', '#ff6b4a'], ['Polish', '#b2fb3c']];
+---
+<div class="scene s">
+  <div class="t mark"><svg class="lines" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor"><path d="M0 48h400M0 252h400M122 0v300M298 0v300M0 0l400 300M400 0 0 300" /><circle cx="210" cy="150" r="102" /><circle cx="210" cy="150" r="46" /></svg><Mark /></div>
+  <div class="t type"><b>Aa</b><p>Headings, medium<br />Text, regular</p></div>
+  <ul class="t inks">{inks.map(([n, c]) => <li style={`background:${c}`}><span>{n}</span></li>)}</ul>
+  <div class="t sizes"><Mark /><Mark /><Mark /><Mark /><p>Still reads on a pen</p></div>
+  <div class="t use"><div class="tag"><i></i><Mark /><p><b>Your shop</b><br />Ready Tuesday</p></div></div>
+</div>
+
+<style>
+  .s { display: grid; grid-template: 1.55fr 1fr / 1.25fr .75fr .75fr; grid-template-areas: 'mark type inks' 'sizes use use'; gap: clamp(8px, 1.6cqw, 14px); padding: clamp(10px, 2cqw, 18px); padding-bottom: 46px; }
+  .t { position: relative; min-width: 0; border-radius: 12px; overflow: hidden; }
+  .mark { grid-area: mark; display: grid; place-items: center; background: var(--ink); color: var(--lime); } .mark > :global(svg) { width: 46%; } .mark .lines { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--white); opacity: .22; }
+  .type { grid-area: type; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px; background: var(--coral); } .type b { font-size: clamp(3.5rem, 13cqw, 6.5rem); line-height: 1; letter-spacing: -.07em; } .type p { font-size: .9375rem; }
+  .inks { grid-area: inks; display: flex; flex-direction: column; } .inks li { flex: 1; display: flex; align-items: flex-end; padding: 8px 12px; font-size: .9375rem; color: var(--white); } .inks li:nth-child(n+3) { color: var(--ink); }
+  .sizes { grid-area: sizes; display: flex; align-items: center; gap: 5%; padding: 16px; background: var(--grey); } .sizes p { position: absolute; left: 16px; bottom: 12px; font-size: .9375rem; color: var(--quiet); }
+  .sizes :global(svg) { flex: none; margin-top: -20px; width: 28%; max-width: 92px; } .sizes :global(svg:nth-child(2)) { width: 15%; max-width: 48px; } .sizes :global(svg:nth-child(3)) { width: 8%; max-width: 26px; } .sizes :global(svg:nth-child(4)) { width: 4%; max-width: 13px; }
+  .use { grid-area: use; display: grid; place-items: center; background: var(--indigo); }
+  .tag { display: flex; align-items: center; gap: 14px; padding: 16px 28px 16px 18px; background: var(--white); border-radius: 10px 60px 60px 10px; transform: rotate(-7deg); line-height: 1.25; } .tag :global(svg) { width: 44px; } .tag i { order: 3; width: 14px; height: 14px; margin-left: 6px; background: var(--indigo); border-radius: 50%; }
+  @container (max-width: 560px) {
+    .s { grid-template: 1.5fr 1fr .8fr / 1fr 1fr; grid-template-areas: 'mark mark' 'type inks' 'use use'; } .sizes { display: none; } .mark > :global(svg) { width: auto; height: 130px; } .type { padding: 10px 14px; }
+  }
+</style>

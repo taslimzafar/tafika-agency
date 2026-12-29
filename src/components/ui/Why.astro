@@ -1,0 +1,31 @@
+---
+/** A fair comparison: what each choice is best for, good at, and what it asks of you. */
+import { choices } from '../../data/home';
+---
+<section class="on-white" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title" data-r="head">There are other good ways <span class="dim">to get this done.</span></h2>
+    <ul>
+      {choices.map((c) => (
+        <li class:list={[c.us && 'us on-indigo']} data-r="fade">
+          <div class="who"><h3>{c.name}</h3><p>Best for: {c.best[0].toLowerCase() + c.best.slice(1)}</p></div>
+          <p class="cell"><b>Good at</b>{c.good}</p>
+          <p class="cell"><b>Asks of you</b>{c.asks}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section { position: relative; margin-top: calc(-1 * var(--r-panel)); padding-block: var(--section) calc(var(--section) + var(--r-panel)); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  h2 { max-width: 12em; }
+  ul { margin-top: clamp(48px, 7vw, 104px); }
+  li { display: grid; grid-template-columns: 6fr 3fr 3fr; gap: 16px 40px; align-items: start; padding: clamp(24px, 2.8vw, 40px) 0; border-top: 1px solid var(--rule); }
+  h3 { font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: .96; letter-spacing: -.055em; }
+  .who p { margin-top: 12px; font-size: 1.125rem; line-height: 1.5rem; color: var(--quiet); }
+  .cell { padding-top: 6px; font-size: 1.125rem; line-height: 1.5625rem; text-wrap: pretty; } b { display: block; margin-bottom: 4px; font-weight: 400; font-size: 1rem; color: var(--quiet); }
+  .us { margin-inline: calc(-1 * clamp(20px, 2.4vw, 32px)); padding-inline: clamp(20px, 2.4vw, 32px); border: 0; border-radius: var(--r-panel); }
+  @media (max-width: 1023px) { li { grid-template-columns: 1fr 1fr; } .who { grid-column: 1 / -1; } }
+  @media (max-width: 639px) { li { grid-template-columns: 1fr; gap: 14px; } .us { margin-inline: calc(var(--edge) - var(--pad)); padding-inline: calc(var(--pad) - var(--edge)); } }
+</style>

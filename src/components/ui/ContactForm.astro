@@ -1,0 +1,64 @@
+---
+/** The full form: in the contact window, and on the contact page. `prefix` keeps ids unique when a page holds both. */
+import Icon from '../Icon.astro';
+import Ph from '../Ph.astro';
+import { groups } from '../../data/services';
+import { site } from '../../data/site';
+interface Props { prefix: string; cta: string }
+const { prefix, cta } = Astro.props;
+const mode = site.formEndpoint ? 'send' : site.email ? 'mail' : 'off';
+const id = (x: string) => `${prefix}-${x}`;
+---
+<form aria-label="Contact" class="form full" method="post" action={site.formEndpoint ?? undefined} data-contact data-mode={mode} data-email={site.email}>
+  <input type="hidden" name="Plan" data-topic />
+  <div>
+    <label for={id('name')}>Your name</label>
+    <input id={id('name')} name="Name" autocomplete="name" required data-missing="Please tell us your name." aria-describedby={id('name-error')} />
+    <p class="error" id={id('name-error')} hidden></p>
+  </div>
+  <div>
+    <label for={id('email')}>Work email</label>
+    <input id={id('email')} name="Email" type="email" autocomplete="email" required data-missing="We need an email to reply to." aria-describedby={id('email-error')} />
+    <p class="error" id={id('email-error')} hidden></p>
+  </div>
+  <div>
+    <label for={id('company')}>Company (optional)</label>
+    <input id={id('company')} name="Company" autocomplete="organization" />
+  </div>
+  <div>
+    <label for={id('role')}>Your role (optional)</label>
+    <input id={id('role')} name="Role" autocomplete="organization-title" />
+  </div>
+  <div class="wide one">
+    <label for={id('service')}>Where would you like to start?</label>
+    <select id={id('service')} name="Service">
+      <option value="">Not sure yet</option>
+      {groups.map((g) => <optgroup label={g.title}>{g.services.map((s) => <option>{s.name}</option>)}</optgroup>)}
+    </select>
+    <Icon name="down" size={20} />
+  </div>
+  <div class="wide">
+    <label for={id('message')}>What you sell, and what you want more of (optional)</label>
+    <textarea id={id('message')} name="Message" rows="2"></textarea>
+  </div>
+  {/* Turned on by the script. Without it, only a real endpoint can accept the form. */}
+  <button class="btn btn--indigo wide" type="submit" disabled={mode !== 'send'}>{cta} <Icon name="arrow" /></button>
+  <p class="status wide" data-status role="status">
+    {mode === 'off' && <>This form is not connected yet, so nothing will be sent. <Ph what="contact email" /></>}
+    {mode === 'mail' && 'This opens your email app with your message filled in.'}
+  </p>
+  <p class="small wide">We use these details only to reply to you. See our <a href="/privacy">privacy page</a>.</p>
+</form>
+
+<script>
+  import '../../scripts/forms';
+</script>
+
+<style>
+  .full { grid-template-columns: 1fr 1fr; gap: 24px 28px; }
+  .wide { grid-column: 1 / -1; }
+  .one { position: relative; } .one :global(svg) { position: absolute; right: 4px; bottom: 14px; pointer-events: none; }
+  .full .btn { margin-top: 4px; }
+  .small { margin-top: -16px; font-size: 1rem; line-height: 1.5rem; color: var(--quiet); }
+  @media (max-width: 639px) { .full { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+</style>

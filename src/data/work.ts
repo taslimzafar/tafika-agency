@@ -20,3 +20,35 @@ export const steps = [
   { name: 'Report', tag: 'We explain', text: 'What we did, what changed and what we would do next, including what went badly.',
     you: 'Choose the next step', keep: 'A report in plain words' },
 ];
+
+/** Made-up examples for the switch on the home page: one line for each step above, in the same order. Always shown with the word "Example". */
+export const examples: { id: string; name: string; who: string; lines: string[] }[] = [
+  { id: 'shop', name: 'Shop', who: 'A shoe repair shop', lines: [
+    'The owner says the phone goes quiet after six, just when people finish work.',
+    'The map still shows last year’s hours, and no page names a price.',
+    'Correct the map first, then write a price page, then try one small search ad.',
+    'Two versions of the price page, read and marked up by the owner.',
+    'The ad runs in the evening, when people search on the way home.',
+    'The price page was read a lot. The ad was not worth its cost, so it stops.' ] },
+  { id: 'clinic', name: 'Clinic', who: 'A dental clinic', lines: [
+    'Patients ask the same three questions on the phone all day.',
+    'The website answers none of them, and the booking link is broken.',
+    'Repair the booking link, then write one page for each question.',
+    'The dentists read and correct every medical sentence.',
+    'The pages go live one at a time, so it is clear which one helps.',
+    'Fewer calls about parking. Booking on a phone still takes too many steps.' ] },
+  { id: 'restaurant', name: 'Restaurant', who: 'A family restaurant', lines: [
+    'Full on Saturday, half empty on Tuesday.',
+    'The menu online is a photo that nobody can read on a phone.',
+    'A menu people can read, new photos, then posts about the weekday dishes.',
+    'One morning of filming in the kitchen. The cook picks the shots.',
+    'Posts go out before lunch, and somebody answers the messages.',
+    'The menu page was read most. The long video was skipped, so the next one is short.' ] },
+  { id: 'services', name: 'Services', who: 'A plumbing firm', lines: [
+    'Most calls come from streets that are too far away to serve.',
+    'The ads run across the whole city, day and night.',
+    'Fewer streets, fewer hours, and a page for each kind of job.',
+    'Three short ads, each for one job. The owner drops the third.',
+    'The ads run only where the vans go.',
+    'Fewer calls, but more of them from the right streets. One ad still needs work.' ] },
+];

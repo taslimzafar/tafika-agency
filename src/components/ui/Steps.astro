@@ -1,0 +1,107 @@
+---
+/** Six steps on one line. Choosing a step moves the dot; choosing a business changes the example. */
+import Icon from '../Icon.astro';
+import Sign from './Sign.astro';
+import { examples, steps } from '../../data/work';
+---
+<section aria-labelledby="steps-title" data-steps>
+  <div class="wrap">
+    <h2 id="steps-title" data-r="head">Six steps, <span class="dim">and you can stop at any of them.</span></h2>
+
+    <div class="way">
+      <div class="rail" aria-hidden="true"><i data-r="line"></i><b data-done></b><em data-dot></em></div>
+      <ol>
+        {steps.map((s, i) => (
+          <li data-step data-on={i === 0 ? '' : undefined}>
+            <h3><button type="button" id={`step-${i}`} aria-controls={`step-${i}-more`} aria-expanded={i === 0 ? 'true' : 'false'}>{s.name}</button></h3>
+            <div class="more" id={`step-${i}-more`}>
+              <div class="what">
+                <p>{s.text}</p>
+                {i < steps.length - 1 && <button class="next" type="button" data-next={i + 1}>Next: {steps[i + 1].name} <Icon name="arrow" /></button>}
+              </div>
+              <dl><div><dt>You do</dt><dd>{s.you}</dd></div><div><dt>You keep</dt><dd>{s.keep}</dd></div></dl>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="eg on-indigo" data-r="body">
+      <fieldset>
+        <legend>What this looks like for</legend>
+        <div class="kinds">{examples.map((x, i) => <label><input type="radio" name="kind" value={x.id} checked={i === 0} />{x.name}</label>)}</div>
+      </fieldset>
+      <div class="lines" aria-live="polite">
+        {examples.map((x, k) => (
+          <div class="kind" data-kind={x.id} data-on={k === 0 ? '' : undefined}>
+            <Sign name={x.id} />
+            <p class="who">{x.who}</p>
+            <ol>{x.lines.map((l, i) => <li data-line={i} data-on={i === 0 ? '' : undefined}>{l}</li>)}</ol>
+          </div>
+        ))}
+      </div>
+      <p class="tag">[Example, not a client]</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/steps';
+</script>
+
+<style>
+  section { position: relative; margin-top: calc(-1 * var(--r-panel)); padding-block: var(--section) calc(var(--section) + var(--r-panel)); background: var(--page); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  h2 { max-width: 13em; }
+  .way { position: relative; margin-top: clamp(64px, 7.5vw, 108px); }
+  ol { padding: 0; }
+  h3 { font-size: clamp(2rem, 4.1vw, 3.75rem); line-height: 1; letter-spacing: -.055em; }
+  h3 button { padding: 26px 12px 10px 0; font-weight: 500; letter-spacing: inherit; color: var(--dim); text-align: left; transition: color var(--base) var(--ease-color); }
+  h3 button:hover, [data-on] h3 button { color: var(--fg); }
+  .rail { position: absolute; left: 0; top: 0; }
+  .rail i, .rail b { position: absolute; display: block; background: var(--rule); } .rail b { background: var(--lime); transition: transform var(--long) var(--ease); }
+  .rail em { position: absolute; left: -9px; top: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 7px var(--page); transition: transform var(--long) var(--ease); }
+  .what p { max-width: 19em; font-size: clamp(1.375rem, 2.3vw, 2rem); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; text-wrap: pretty; }
+  .next { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 6px 0; font-size: 1.0625rem; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; } .next:hover { color: var(--lime); } .next :global(svg) { transition: transform var(--base) var(--ease); } .next:hover :global(svg) { transform: translateX(4px); }
+  dt { font-size: 1rem; line-height: 1.5rem; color: var(--quiet); } dd { margin-top: 2px; font-size: 1.25rem; line-height: 1.625rem; font-weight: 500; letter-spacing: -.025em; text-wrap: pretty; }
+  dl div { padding: 16px 0 20px; border-top: 1px solid var(--rule); }
+
+  /* ---------- Wide: six names on one line, one explanation under them ---------- */
+  @media (min-width: 1024px) {
+    :global(.js) .way { min-height: 306px; }
+    .way > ol { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 24px; }
+    .rail { right: 0; } .rail i { left: 0; right: 0; top: 0; height: 2px; } .rail b { left: 0; top: 0; width: 100%; height: 2px; transform-origin: left; transform: scaleX(var(--done, 0)); }
+    :global(.js) .way > ol > li { display: contents; }
+    :global(.js) h3 { grid-row: 1; }
+    :global(.js) .more { grid-area: 2 / 1 / 3 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; visibility: hidden; }
+    :global(.js) [data-on] > .more { visibility: visible; }
+    :global(.motion) [data-new] > .more { animation: r-body var(--slow) var(--ease); }
+    :global(.js) dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    /* Without the script: every step in its own column */
+    :global(html:not(.js)) h3 button { font-size: 2.5rem; } :global(html:not(.js)) .what p { font-size: 1.0625rem; line-height: 1.5rem; letter-spacing: -.01em; font-weight: 400; } :global(html:not(.js)) dl { margin-top: 20px; } :global(html:not(.js)) dd { font-size: 1.0625rem; line-height: 1.5rem; }
+  }
+  :global(html:not(.js)) :is(.next, .rail b, .rail em) { display: none; } :global(html:not(.js)) h3 button { color: inherit; }
+
+  /* ---------- Narrow: the line stands upright and the chosen step opens in place ---------- */
+  @media (max-width: 1023px) {
+    .way { padding-left: 40px; margin-top: 56px; }
+    .rail { left: 9px; bottom: 0; } .rail i { left: 0; top: 0; bottom: 0; width: 2px; } .rail b { left: 0; top: 0; width: 2px; height: 100%; transform-origin: top; transform: scaleY(var(--done, 0)); }
+    h3 { font-size: clamp(2.5rem, 10.6vw, 4rem); } h3 button { padding: 10px 0; width: 100%; }
+    :global(.js) .way li:not([data-on]) > .more { display: none; } :global(.motion) [data-new] > .more { animation: r-body var(--slow) var(--ease); }
+    .more { padding: 10px 0 36px; } dl { margin-top: 24px; } dl div { padding: 12px 0 14px; }
+  }
+
+  /* ---------- The example ---------- */
+  .eg { position: relative; display: grid; grid-template-columns: 5fr 7fr; gap: 40px; margin-top: 40px; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-panel); }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } legend { padding: 0; font-size: 1.25rem; font-weight: 500; letter-spacing: -.025em; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .kinds label { position: relative; display: flex; align-items: center; height: 48px; padding: 0 22px; border: 1.5px solid rgb(255 255 255 / .5); border-radius: var(--r-pill); font-weight: 500; cursor: pointer; transition: background-color var(--fast) var(--ease-color), color var(--fast) var(--ease-color), border-color var(--fast) var(--ease-color); }
+  .kinds input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .kinds label:hover { border-color: var(--white); } .kinds label:has(:checked) { background: var(--white); border-color: var(--white); color: var(--indigo); } .kinds label:has(:focus-visible) { outline: 2px solid var(--white); outline-offset: 3px; }
+  .lines { display: grid; } .kind { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr auto; gap: 4px 32px; min-height: 11.5rem; align-content: start; } .kind :global(svg) { grid-area: 1 / 2 / 3 / 3; width: clamp(120px, 14vw, 184px); height: auto; padding: 22px; background: var(--lime); color: var(--ink); border-radius: var(--r-card); } .who { font-size: 1.25rem; line-height: 1.5; font-weight: 500; letter-spacing: -.025em; }
+  .lines li { margin-top: 14px; max-width: 17em; font-size: clamp(1.625rem, 2.9vw, 2.5rem); line-height: 1.08; font-weight: 500; letter-spacing: -.045em; text-wrap: pretty; }
+  :global(.js) .kind:not([data-on]), :global(.js) .lines li:not([data-on]) { display: none; }
+  :global(.motion) .lines [data-new] { animation: r-body var(--slow) var(--ease); }
+  :global(html:not(.js)) .kind:not([data-on]) { display: none; } :global(html:not(.js)) .lines li { font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.3; }
+  :global(html:not(.js)) fieldset { display: none; } :global(html:not(.js)) .eg { display: block; padding-bottom: 76px; } :global(html:not(.js)) .lines ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 8px 32px; }
+  .tag { position: absolute; left: clamp(24px, 2.6vw, 36px); bottom: clamp(20px, 2.2vw, 32px); font: 400 .8125rem/1.25rem var(--mono); letter-spacing: 0; color: var(--quiet); }
+  @media (max-width: 899px) { .eg { grid-template-columns: 1fr; gap: 28px; padding-bottom: 60px; } .kind { grid-template-columns: 1fr; min-height: 17rem; } .kind :global(svg) { grid-area: auto; width: 92px; padding: 14px; margin-bottom: 14px; } .kinds label { padding: 0 16px; height: 44px; } }
+</style>
